@@ -26,9 +26,11 @@
 | **Rechnet wie du** | Viertelnoten, Dezimalnoten (z. B. Pflege) oder Notenpunkte. Gewichtung schriftlich/mündlich, Jahresschnitt oder Ausgabe je Halbjahr. All das lässt sich pro Klasse einstellen. |
 | **Pädagogischer Spielraum** | Jede Halbjahres- und Zeugnisnote lässt sich manuell festlegen. Weicht sie von der Rundung ab, warnt NotiQ, und die Note bleibt sichtbar markiert. |
 | **Aus Excel einfügen** | Namenslisten (auf Wunsch mit Noten) aus Excel kopieren, einfügen, Spalten zuordnen, fertig. Vorhandene Namen werden erkannt. |
-| **Export** | Druckfertige PDF-Vorlagen (Zeugnisliste, alle Einzelnoten, Einzelblatt pro Schüler:in) sowie eine voll funktionsfähige Excel-Datei mit Formeln. |
+| **Export** | Druckfertige PDF-Vorlagen (Zeugnisliste, alle Einzelnoten im Hoch- oder Querformat mit automatischer Empfehlung, Einzelblatt pro Schüler:in) sowie eine voll funktionsfähige Excel-Datei mit Formeln. Für Konferenzen: mehrere Klassen auf einmal – ein Druckauftrag oder eine Excel-Datei mit einem Blatt je Klasse. |
 | **Mehrere Schuljahre** | Neues Schuljahr anlegen, Klassen samt Einstellungen (und auf Wunsch Namen) übernehmen und hochstufen. Ältere Jahre bleiben als schreibgeschütztes Archiv abrufbar. |
 | **Klassen weiterführen** | Eine Klasse mit einem Klick ins nächste Schuljahr übernehmen, Abgänge abwählen, Neuzugänge ergänzen. Schüler:innen jederzeit hinzufügen, umbenennen oder entfernen. |
+| **Korrektur** | Klassenarbeiten auswerten wie in der persönlichen Notenberechnungs-Excel: Deutsch (Abzug Sprache, Note final, Fehler pro Seite), Englisch (zwei Zähler, Berechnung Inhalt/Sprache), Pflege (Einzel- und Gesamtwertung mit KuK). Notenschlüssel 2BFS, BK Viertel/Zehntel, BG Eingangsklasse, Kursstufe, Pflege 3BFP. Notenverteilung, Druck/PDF jeder Auswertung (einzeln oder alle eines Schuljahres, Hoch-/Querformat automatisch), Punkteverteilung zum Drucken, Export im Excel-Aufbau, Übernahme ins Notenbuch mit Vorschau. Neue Auswertungen entstehen aus einer Klasse des Notenbuchs (Namen automatisch) mit fester Zielspalte (z. B. KA 2 · 1. HJ). Die Auswertung bleibt als Original erhalten; ändert sich später eine Note, fragt NotiQ nach, bevor genau diese Zelle im Notenbuch aktualisiert wird. Auswertungen sind getrennt vom Notenbuch gespeichert: Wird eine Klasse gelöscht, bleiben die Einzelleistungen erhalten und die Klasse lässt sich daraus neu anlegen. Löschen von Klassen, Schüler:innen und Auswertungen immer mit Ja/Nein-Sicherheitsfrage. |
+| **Biometrie** | Entsperren mit Face ID, Touch ID, Fingerabdruck oder Windows Hello. Ein Passkey (WebAuthn-PRF) schaltet einen gerätegebundenen Schlüssel frei, mit dem das Passwort verschlüsselt auf dem Gerät liegt. Einrichten unter App-Einstellungen; das Passwort bleibt der Hauptschlüssel. Unterstützt u. a. iOS/iPadOS 18+, macOS 15+, Android (Chrome), Windows Hello (Chrome/Edge). |
 | **Korrektur-Timer** | Pomodoro-Timer für Korrekturstapel: Arbeiten, Stapelgröße und Minuten pro Arbeit, abhakbare Stapel, Pausenhinweis, Restzeit, Überzeit, Ticken und Endsignal mit Klangauswahl. Läuft als kleines Fenster unten rechts, minimiert oder rechts angedockt. |
 | **Verschlüsselt** | Passwortschutz mit AES-256, automatische Sperre nach einstellbarer Zeit (oder aus). |
 | **Hell und dunkel** | Folgt der Systemeinstellung oder wird per Schalter gewählt. |
@@ -109,7 +111,8 @@ assets/                Bilder für diese Seite
 - [x] Mehrere Schuljahre mit Archiv, Klassen ins nächste Jahr übernehmen
 - [x] Korrektur-Timer (Pomodoro) als Begleitfenster
 - [ ] Direkter Abgleich mit OneDrive, Google Drive und Dropbox (nur die verschlüsselte Datei)
-- [ ] Bereich **Notenerstellung**: Klassenarbeiten auswerten und mit einem Klick ins Notenbuch übernehmen
+- [x] Bereich **Korrektur**: Klassenarbeiten auswerten und mit einem Klick ins Notenbuch übernehmen
+- [x] Entsperren mit Face ID / Touch ID / Fingerabdruck / Windows Hello (Passkey mit PRF)
 - [ ] Individuell anpassbare Exportvorlagen speichern
 
 ## Danksagung

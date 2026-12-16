@@ -100,6 +100,10 @@ dialog::backdrop{background:rgba(10,15,15,.45)}
 .prev th select{font-size:11.5px;padding:3px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .tpl{border:1px solid var(--line2);padding:12px;border-radius:4px;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--bg);text-align:left}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+.seg button{border:none;background:var(--bg);color:var(--mut);padding:5px 10px;font-size:12.5px;cursor:pointer;border-right:1px solid var(--line2)}
+.seg button:last-child{border-right:none}.seg button.on{background:var(--pet);color:var(--on-pet);font-weight:600}
+.fitnote{font-size:12.5px;padding:4px 9px;border-radius:3px}.fitnote.ok{background:var(--pet-l);color:var(--pet)}.fitnote.warn{background:var(--warn-l);color:var(--warn)}.fitnote.bad{background:var(--red-l);color:var(--red);font-weight:600}
 .tpl.on{border-color:var(--pet);box-shadow:inset 0 0 0 1px var(--pet)}
 .tpl b{font-weight:600}
 .lock{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg2);padding:20px}
@@ -116,6 +120,59 @@ dialog::backdrop{background:rgba(10,15,15,.45)}
 .g tbody tr:focus-within td.name{box-shadow:inset 3px 0 0 var(--pet)}
 .g tbody tr:focus-within td.name .nm{color:var(--pet)}
 .g tbody tr:focus-within td.tend{background:var(--hon-l);box-shadow:inset 0 0 0 999px rgba(62,92,90,.08)}
+/* ---------- Korrektur ---------- */
+:root{--lil:#F1ECF8;--lilt:#5B3F99;--ok-l:#E3F1EC}
+[data-theme="dark"]{--lil:#251F33;--lilt:#C9B6F2;--ok-l:#17302A}
+.klist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px}
+.kitem{display:grid;grid-template-columns:minmax(200px,2fr) minmax(150px,1.2fr) 80px minmax(150px,1fr);gap:18px;align-items:center;padding:12px 14px;border:none;border-bottom:1px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;color:var(--ink)}
+.kitem:last-child{border-bottom:none}.kitem:hover{background:var(--row-h)}
+.kt,.kprog,.kav{display:flex;flex-direction:column;gap:3px;min-width:0}.kt b{font-weight:600;font-size:14px}
+.kav b{font-size:18px;font-weight:600}
+.kbar{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}.kbar i{display:block;height:100%;background:var(--hon-b)}
+.kst{font-size:11.5px;color:var(--mut);justify-self:end;text-align:right}.kst.on{color:var(--pet);font-weight:600}
+.kst.on::before{content:"✓ "}
+.ktypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.kstrip{display:flex;gap:10px;flex-wrap:wrap}
+.kpbox{border:1px solid var(--line);border-top:3px solid var(--pet);padding:8px 12px;display:flex;flex-direction:column;gap:3px;min-width:170px}
+.kpbox b{font-size:20px;font-weight:600}
+.kpbox input.ksus{width:44px;font:inherit;font-size:13px;padding:1px 5px;border:1px dashed var(--line2);border-radius:3px;background:var(--inp);color:var(--ink);text-align:center}
+.kpbox input.ksus:hover,.kpbox input.ksus:focus{border-style:solid;border-color:var(--pet);outline:none}.kpbox b small{font-size:12px;color:var(--mut);font-weight:400}
+.kpbox.ok{border-top-color:var(--pet)}.kpbox.warn{border-top-color:var(--red)}.kpbox.warn b{color:var(--red)}
+.kg td.name,.kg th.name{min-width:250px;width:1%}
+.kg .v.over{color:var(--red);font-weight:600}
+.kg input.nmi{border:none;background:transparent;height:31px;padding:0 6px;width:110px;font-weight:600;color:var(--ink)}
+.kg input.nmi{text-align:left}.kg input.nmi.v{font-weight:400;color:var(--mut);width:96px}
+.kg input.nmi:focus{background:var(--hon-l);outline:2px solid var(--hon-b);outline-offset:-2px}
+.kg input.nmi::placeholder{color:var(--faint);font-weight:400}
+.kg td.lil{background:var(--lil)}.kg td.lil input.c{color:var(--lilt);font-weight:600}
+.kg thead th.lil{color:var(--lilt);border-bottom-color:var(--lilt)}
+.kg thead th.nt{background:var(--hon-l);color:var(--hon)}
+.kg td.kok{background:var(--ok-l)}.kg td.kmiss{background:var(--red-l)}.kg td.kwarn{background:var(--warn-l)}
+.kg td .v{min-width:52px}
+.kg tr.kavg td{border-top:1.5px solid var(--pet);background:var(--bg2)!important}.kg tr.kavg .v{color:var(--ink);font-weight:600}
+.kg input:disabled{color:var(--mut)}
+.kpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;align-items:start;margin-top:6px}
+.kpanels section{display:flex;flex-direction:column;gap:10px}
+.kdist{display:grid;grid-template-columns:120px 1fr;gap:5px 10px;align-items:center;font-size:12.5px}
+.kdl{color:var(--mut)}.kdl b{color:var(--ink);display:inline-block;width:12px}
+.kdb{display:flex;flex-direction:column;gap:2px}.kdb span{display:flex;align-items:center;gap:6px;height:14px}
+.kdb i{display:block;height:12px;min-width:2px;border-radius:1px}.kdb em{font-style:normal;font-size:11.5px;color:var(--mut)}
+table.kns{border-collapse:collapse;font-size:12.5px}
+table.kns th,table.kns td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line);text-align:right}
+table.kns th{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--pet);border-bottom:1.5px solid var(--pet);font-weight:600}
+table.kns td:first-child,table.kns th:first-child{text-align:left;font-weight:600}
+table.kns tr.bad td{color:var(--red)}
+.kf{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.kf input,.kf select{border:1px solid var(--line2);border-radius:4px;padding:6px 8px;background:var(--inp);color:var(--ink);font-size:13px;width:100%}
+.kfr{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.kfr .kf{width:86px}.kadd .kf{width:62px}
+.kres{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:var(--pet-l);font-size:13px;border-radius:3px;color:var(--ink)}
+.kres b{font-size:15px}
+.kkey tbody tr.bad .v{color:var(--red)}
+td.kts{font-size:12px}td.kts.ok{color:var(--pet)}td.kts.warn{color:var(--warn)}td.kts.bad{color:var(--red);font-weight:600}
+@media (max-width:820px){.kitem{grid-template-columns:1fr 1fr;gap:8px}.kst{justify-self:start;text-align:left}}
+.ksync{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:45;background:var(--bg);border:1px solid var(--line2);border-top:4px solid var(--hon-b);border-radius:8px;box-shadow:0 14px 40px -16px rgba(10,30,28,.5);padding:12px 16px;display:flex;flex-direction:column;gap:7px;width:min(460px,calc(100vw - 24px));font-size:13.5px}
+.ksync .ksv{font-size:16px;color:var(--pet)}
+.kswarn{background:var(--warn-l);color:var(--warn);padding:6px 10px;font-size:12.5px;border-radius:3px}
 /* ---------- Korrektur-Timer ---------- */
 .tmr{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--bg);border:1px solid var(--line2);border-radius:10px;box-shadow:0 14px 40px -16px rgba(10,30,28,.45);color:var(--ink)}
 .tmr.mini{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;font-size:13px}
@@ -157,6 +214,7 @@ body.tdocked main{padding-right:290px}
   body *{visibility:hidden}
   #print,#print *{visibility:visible}
   #print{display:block;position:absolute;left:0;top:0;width:100%}
+  #root,dialog,.toast,#ksync,.tmr{display:none!important}
   @page{margin:12mm}
   [data-theme="dark"]{--ink:#1E2524}
 }
@@ -172,7 +230,10 @@ body.tdocked main{padding-right:290px}
 .pp thead th{font-size:7pt;letter-spacing:.05em;text-transform:uppercase;color:#3E5C5A;border-bottom:1.2pt solid #3E5C5A;vertical-align:bottom}
 .pp tbody tr:nth-child(5n) td{border-bottom-color:#7E9593}
 .pp .l{text-align:left}
+.pp th,.pp td{white-space:nowrap}
+.pp td.bem{white-space:normal;min-width:90pt;max-width:150pt}
 .pp .t{background:#FCEFCF;font-weight:600}
+.pp tr.avg td{border-top:1.2pt solid #3E5C5A;background:#F6F8F7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pp .z{text-align:center}
 .pp .z span{display:inline-block;min-width:22pt;background:#3E5C5A;color:#fff;font-weight:700;border-radius:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pp .z span.b{background:#8E1B1B}
@@ -293,6 +354,63 @@ function applyTheme(){
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 
+/* ================== Biometrie (Passkey mit PRF) ================== */
+/* Face ID, Touch ID, Fingerabdruck oder Windows Hello schalten ein gerätegebundenes Geheimnis frei.
+   Damit wird nur dein Passwort verschlüsselt auf diesem Gerät abgelegt; ohne Biometrie ist es nicht lesbar. */
+const BIO="notiq.bio";
+const bioLabel=()=>{const u=navigator.userAgent;return /iPhone|iPad|Macintosh/.test(u)?"Face ID / Touch ID":/Windows/.test(u)?"Windows Hello":"Fingerabdruck / Gesicht"};
+const bioData=()=>{try{return JSON.parse(ls.get(BIO)||"null")}catch(e){return null}};
+async function bioAvailable(){
+  try{if(!window.PublicKeyCredential||!crypto?.subtle||!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return false;
+    if(PublicKeyCredential.getClientCapabilities){const c=await PublicKeyCredential.getClientCapabilities();if(c&&c["extension:prf"]===false)return false}
+    return true}catch(e){return false}
+}
+async function bioKey(prf){const base=await crypto.subtle.importKey("raw",prf,"HKDF",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:new TextEncoder().encode("NotiQ-bio-v1"),info:new TextEncoder().encode("Passwort-Schluessel")},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function bioGet(credId,salt){
+  const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,userVerification:"required",timeout:60000,
+    allowCredentials:[{type:"public-key",id:credId}],extensions:{prf:{eval:{first:salt}}}}});
+  const r=a&&a.getClientExtensionResults().prf;if(!r||!r.results||!r.results.first)throw new Error("noprf");return r.results.first;
+}
+async function bioSetup(pw){
+  const salt=crypto.getRandomValues(new Uint8Array(32));
+  const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"NotiQ",id:location.hostname},
+    user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"NotiQ",displayName:"NotiQ – Notenbuch"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000,attestation:"none",
+    extensions:{prf:{eval:{first:salt}}}}});
+  const ext=cred.getClientExtensionResults().prf;
+  if(ext&&ext.enabled===false)throw new Error("noprf");
+  let prf=ext&&ext.results&&ext.results.first;
+  if(!prf)prf=await bioGet(cred.rawId,salt); // manche Geräte liefern das Geheimnis erst bei der ersten Anmeldung
+  const k=await bioKey(prf),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(pw));
+  ls.set(BIO,JSON.stringify({id:b64(cred.rawId),salt:b64(salt),iv:b64(iv),ct:b64(ct),at:Date.now(),label:bioLabel()}));
+}
+async function bioUnlock(){
+  const b=bioData();if(!b)throw new Error("none");
+  const prf=await bioGet(unb64(b.id),unb64(b.salt));
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(b.iv)},await bioKey(prf),unb64(b.ct));
+  return new TextDecoder().decode(pt);
+}
+const bioErr=e=>e&&e.name==="NotAllowedError"?"Abgebrochen oder nicht erkannt.":e&&e.message==="noprf"?"Dieses Gerät oder dieser Browser unterstützt die biometrische Entsperrung für Web-Apps noch nicht.":e&&e.name==="InvalidStateError"?"Auf diesem Gerät ist schon ein Zugang eingerichtet.":e&&e.name==="SecurityError"?"Biometrie geht nur über https (z. B. GitHub Pages), nicht über eine lokale Datei.":"Hat nicht geklappt"+(e&&e.name?` (${e.name})`:"")+".";
+function openBio(){
+  const b=bioData();
+  dialog(`<h2>Entsperren mit ${bioLabel()}</h2>
+  <p style="margin:0;color:var(--mut);line-height:1.55">Statt das Passwort zu tippen, entsperrst du NotiQ auf <b>diesem Gerät</b> mit Gesicht oder Fingerabdruck. Dafür legt NotiQ einen Passkey an. Dein Passwort wird damit verschlüsselt auf dem Gerät abgelegt und ist nur nach erfolgreicher Erkennung lesbar. Weder dein Gesicht noch dein Fingerabdruck gelangen in die App.</p>
+  <p class="note" style="margin:0">Das Passwort bleibt der Hauptschlüssel: Du brauchst es auf jedem neuen Gerät, nach dem Öffnen einer Sicherung mit anderem Passwort und falls du die Biometrie entfernst.</p>
+  ${b?`<div style="background:var(--pet-l);padding:10px 14px;font-size:13px;border-left:3px solid var(--pet)"><b>Eingerichtet</b> seit ${new Date(b.at).toLocaleDateString("de-DE")} · ${esc(b.label||bioLabel())}</div>
+  <div class="row" style="justify-content:space-between"><button class="btn" id="bdel" style="color:var(--red)">Auf diesem Gerät entfernen</button><button class="btn pri" id="bx">Fertig</button></div>`
+  :`<label>Zur Bestätigung dein Passwort<input type="password" id="bpw" autocomplete="current-password"></label><div class="err" id="berr"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="bx">Abbrechen</button><button class="btn pri" id="bgo">Einrichten</button></div>`}`,d=>{
+    const q=s=>d.querySelector(s);q("#bx").onclick=()=>d.close();
+    if(b){q("#bdel").onclick=()=>{ls.del(BIO);d.close();toast("Biometrische Entsperrung entfernt");renderStatus()};return}
+    const go=async()=>{const pw=q("#bpw").value;q("#berr").textContent="";
+      try{await decryptStr(ls.get(STORE),pw)}catch(e){q("#berr").textContent="Passwort falsch.";return}
+      try{q("#bgo").disabled=true;await bioSetup(pw);d.close();toast(`${bioLabel()} eingerichtet`);renderStatus()}catch(e){q("#berr").textContent=bioErr(e)}finally{if(q("#bgo"))q("#bgo").disabled=false}};
+    q("#bgo").onclick=go;q("#bpw").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>q("#bpw").focus(),50);
+  });
+}
+
 /* ================== Sperre ================== */
 function renderLock(){
   applyTheme();
@@ -305,6 +423,7 @@ function renderLock(){
   ${exists?"":`<input id="pw2" type="password" placeholder="Passwort wiederholen" autocomplete="new-password">`}
   <div class="err" id="perr"></div>
   <button class="btn pri" id="go" style="justify-content:center;padding:10px">${exists?"Entsperren":"Einrichten"}</button>
+  ${exists&&bioData()?`<button class="btn" id="bioGo" style="justify-content:center;padding:10px;border-color:var(--pet);color:var(--pet);font-weight:600">${I.face}Mit ${bioLabel()} entsperren</button>`:""}
   <button class="btn" id="demoGo" style="justify-content:center;padding:10px">Erst mal ansehen – Demo mit Musterdaten</button>
   <p class="note" style="margin:-4px 0 0;text-align:center">In der Demo wird nichts gespeichert. <a href="about.html" style="color:var(--pet);font-weight:600">Was ist NotiQ?</a></p>
   <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
@@ -323,11 +442,15 @@ function renderLock(){
     }
   };
   $("#go").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};
+  const bg=$("#bioGo");if(bg)bg.onclick=async()=>{$("#perr").textContent="";let pw;
+    try{pw=await bioUnlock()}catch(e){$("#perr").textContent=bioErr(e);return}
+    try{const r=await decryptStr(ls.get(STORE),pw);DB=r.obj;KEY=r.key;SALT=r.salt;start()}
+    catch(e){ls.del(BIO);$("#perr").textContent="Das Passwort hat sich geändert – bitte einmal mit Passwort entsperren und die Biometrie neu einrichten.";bg.remove()}};
   const p2=$("#pw2");if(p2)p2.onkeydown=e=>{if(e.key==="Enter")go()};
   $("#imp").onclick=()=>openBackup(true);
   $("#demoGo").onclick=startDemo;
-  const rs=$("#reset");if(rs)rs.onclick=()=>{if(confirm("Wirklich alle lokalen Daten löschen? Das lässt sich nicht rückgängig machen.")){ls.del(STORE);renderLock()}};
-  $("#pw").focus();
+  const rs=$("#reset");if(rs)rs.onclick=()=>{if(confirm("Wirklich alle lokalen Daten löschen? Das lässt sich nicht rückgängig machen.")){ls.del(STORE);ls.del(BIO);renderLock()}};
+  if(!bioData())$("#pw").focus();
 }
 function lock(){unmountTimer();KEY=null;DB=null;DEMO=false;renderLock()}
 function bumpLock(){clearTimeout(lockTimer);const l=lockCfg();if(l.on)lockTimer=setTimeout(lock,l.min*60000)}
@@ -349,6 +472,9 @@ const I={
  clock:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>',
  users:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
  next:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>',
+ key:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16M9 3v18"/></svg>',
+ face:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9.5 16a3.5 3.5 0 0 0 5 0"/></svg>',
+ print:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></svg>',
  plus:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
@@ -364,8 +490,9 @@ function render(){
   <nav class="side" aria-label="Navigation">
     <div class="logo">${wordmark(22)}</div>
     <div class="navs" style="display:flex;flex-direction:column;gap:2px">
-      <button class="navbtn ${view.mode==="erst"?"on":""}" data-mode="erst">${I.calc}Notenerstellung</button>
       <button class="navbtn ${view.mode==="buch"?"on":""}" data-mode="buch">${I.book}Notenbuch</button>
+      <button class="navbtn ${view.mode==="erst"?"on":""}" data-mode="erst">${I.calc}Korrektur</button>
+      <button class="navbtn ${view.mode==="exp"?"on":""}" data-mode="exp">${I.exp}Export</button>
       <button class="navbtn" id="tmrbtn">${I.clock}Korrektur-Timer${DB.timer&&DB.timer.on?' <span style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--hon-b)"></span>':""}</button>
     </div>
     <div class="clist" style="display:flex;flex-direction:column;gap:2px">
@@ -384,12 +511,13 @@ function render(){
   $("#addcls").onclick=()=>{if(RO())return toast("Archiviertes Schuljahr – erst Bearbeitung freigeben");openSettings(null)};
   $("#ysel").onchange=e=>{const v=e.target.value;if(v==="__new"){e.target.value=DB.cur;openNewYear();return}DB.cur=v;view.cls=Y().classes[0]?.id;save();render()};
   renderStatus();
-  if(view.mode==="erst")renderErst();else if(c)renderBook(c);
+  if(view.mode!=="erst"){const ks=document.getElementById("ksync");if(ks)ks.remove()}
+  if(view.mode==="erst")renderErst();else if(view.mode==="exp")renderExport();else if(c)renderBook(c);
 }
 const short=f=>({"Englisch":"E","Deutsch":"D","Literatur und Theater":"LuT","Pflege":""}[f]??f);
 function renderStatus(){
   const el=$("#status");if(!el)return;
-  el.innerHTML=DEMO?`<span style="display:flex;align-items:center;gap:6px">${I.lock}Demo · nichts wird gespeichert</span><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="th" style="padding:4px 6px;font-size:12px" aria-label="Hell/Dunkel umschalten">${I.moon}</button><button class="btn ghost" id="lk" style="padding:4px 6px;font-size:12px">Demo beenden</button></div>`:`<span style="display:flex;align-items:center;gap:6px">${I.lock}verschlüsselt · ${lockCfg().on?"Sperre nach "+lockCfg().min+" min":"automatische Sperre aus"}</span>
+  el.innerHTML=DEMO?`<span style="display:flex;align-items:center;gap:6px">${I.lock}Demo · nichts wird gespeichert</span><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="th" style="padding:4px 6px;font-size:12px" aria-label="Hell/Dunkel umschalten">${I.moon}</button><button class="btn ghost" id="lk" style="padding:4px 6px;font-size:12px">Demo beenden</button></div>`:`<span style="display:flex;align-items:center;gap:6px">${I.lock}verschlüsselt · ${lockCfg().on?"Sperre nach "+lockCfg().min+" min":"automatische Sperre aus"}${bioData()?" · "+bioLabel():""}</span>
   <span style="display:flex;align-items:center;gap:6px">${I.cloud}${lastSaved?"lokal gespeichert "+lastSaved.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):"lokal gespeichert"}</span>
   <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">
    <button class="btn ghost" id="bk" style="padding:4px 0;font-size:12px">Sicherung …</button>
@@ -405,12 +533,639 @@ function renderStatus(){
 }
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
-/* ================== Notenerstellung (Platzhalter) ================== */
+/* ================== Korrektur (Notenrechner) ================== */
+/* Rechenkern unverändert aus dem Notenrechner übernommen (gegen die persönliche Excel mit 3240 Fällen geprüft) */
+const NR=(function(){
+
+  const SCALES = {"2BFS":[[1,0.975],[1.25,0.945],[1.5,0.895],[1.75,0.845],[2,0.795],[2.25,0.745],[2.5,0.695],[2.75,0.645],[3,0.595],[3.25,0.545],[3.5,0.495],[3.75,0.445],[4,0.395],[4.25,0.345],[4.5,0.295],[4.75,0.245],[5,0.195],[5.25,0.145],[5.5,0.095],[5.75,0.045],[6,0.0]],"BK: Viertelnoten":[[1,0.966666666666667],[1.25,0.922222222222222],[1.5,0.877777777777778],[1.75,0.833333333333333],[2,0.788888888888889],[2.25,0.744444444444445],[2.5,0.7],[2.75,0.655555555555556],[3,0.611111111111111],[3.25,0.566666666666667],[3.5,0.511111111111111],[3.75,0.466666666666667],[4,0.411111111111111],[4.25,0.366666666666667],[4.5,0.311111111111111],[4.75,0.266666666666667],[5,0.211111111111111],[5.25,0.166666666666667],[5.5,0.111111111111111],[5.75,0.0666666666666667],[6,0.0]],"BK: Zehntelnoten":[[1,1.0],[1.1,0.983333333333333],[1.2,0.966666666666667],[1.3,0.933333333333333],[1.4,0.916666666666667],[1.5,0.9],[1.6,0.883333333333333],[1.7,0.866666666666667],[1.8,0.833333333333333],[1.9,0.816666666666667],[2,0.8],[2.1,0.783333333333333],[2.2,0.766666666666667],[2.3,0.733333333333333],[2.4,0.716666666666667],[2.5,0.7],[2.6,0.683333333333333],[2.7,0.666666666666667],[2.8,0.633333333333333],[2.9,0.616666666666667],[3,0.6],[3.1,0.583333333333333],[3.2,0.566666666666667],[3.3,0.533333333333333],[3.4,0.516666666666667],[3.5,0.5],[3.6,0.483333333333333],[3.7,0.466666666666667],[3.8,0.433333333333333],[3.9,0.416666666666667],[4,0.4],[4.1,0.383333333333333],[4.2,0.366666666666667],[4.3,0.333333333333333],[4.4,0.316666666666667],[4.5,0.3],[4.6,0.283333333333333],[4.7,0.266666666666667],[4.8,0.233333333333333],[4.9,0.216666666666667],[5,0.2],[5.1,0.183333333333333],[5.2,0.166666666666667],[5.3,0.133333333333333],[5.4,0.116666666666667],[5.5,0.1],[5.6,0.0833333333333333],[5.7,0.0666666666666667],[5.8,0.0333333333333333],[5.9,0.0166666666666667],[6,0.0]],"BG: Eingangsklasse":[[1,0.9],[1.25,0.86],[1.5,0.83],[1.75,0.79],[2,0.75],[2.25,0.71],[2.5,0.68],[2.75,0.64],[3,0.6],[3.25,0.56],[3.5,0.53],[3.75,0.49],[4,0.45],[4.25,0.41],[4.5,0.38],[4.75,0.34],[5,0.3],[5.25,0.26],[5.5,0.23],[5.75,0.2],[6,0.0]],"BG: Kursstufe":[[15,0.95],[14,0.9],[13,0.85],[12,0.8],[11,0.75],[10,0.7],[9,0.65],[8,0.6],[7,0.55],[6,0.5],[5,0.45],[4,0.4],[3,0.33],[2,0.27],[1,0.2],[0,0.0]],"Pflege: 3BFP":[[1,0.933],[1.1,0.918],[1.2,0.902],[1.3,0.887],[1.4,0.871],[1.5,0.856],[1.6,0.84],[1.7,0.824],[1.8,0.809],[1.9,0.793],[2,0.778],[2.1,0.761],[2.2,0.744],[2.3,0.728],[2.4,0.711],[2.5,0.694],[2.6,0.678],[2.7,0.661],[2.8,0.644],[2.9,0.628],[3,0.611],[3.1,0.596],[3.2,0.58],[3.3,0.564],[3.4,0.549],[3.5,0.533],[3.6,0.518],[3.7,0.502],[3.8,0.487],[3.9,0.471],[4,0.456],[4.1,0.428],[4.2,0.4],[4.3,0.372],[4.4,0.344],[4.5,0.317],[4.6,0.289],[4.7,0.261],[4.8,0.233],[4.9,0.206],[5,0.178],[5.1,0.16],[5.2,0.142],[5.3,0.124],[5.4,0.107],[5.5,0.089],[5.6,0.071],[5.7,0.053],[5.8,0.036],[5.9,0.018],[6,0.0]]};
+  const TYPES = Object.keys(SCALES);
+
+  const round = (x, d) => { const f = Math.pow(10, d); return Math.round((x + Number.EPSILON * Math.sign(x)) * f) / f; };
+  // Excel MROUND(ROUND(x,6),step)
+  function mround(x, step) { const v = round(x, 6); return Math.floor(v / step + 0.5 + 1e-9) * step; }
+
+  function limits(type, max, step) {
+    const rows = SCALES[type]; if (!rows || !(max > 0)) return [];
+    const kurs = type === "BG: Kursstufe";
+    return rows.map(([g, pct]) => {
+      const worst = kurs ? g === 0 : g === 6;
+      return { g, pct, lim: worst ? 0 : mround(pct * max, step) };
+    });
+  }
+  // Excel: INDEX(Note, MATCH(MAXIFS(Lim, Lim, "<="&P), Lim, 0))
+  function gradeFor(lims, P) {
+    if (typeof P !== "number" || isNaN(P) || !lims.length) return null;
+    let best = null;
+    for (const r of lims) if (r.lim <= P && (best === null || r.lim > best)) best = r.lim;
+    if (best === null) return null;
+    return lims.find(r => r.lim === best).g;
+  }
+  const num = v => (typeof v === "number" && isFinite(v)) ? v : null;
+  function sum(arr) { const v = arr.filter(x => num(x) !== null); return v.length ? v.reduce((a, b) => a + b, 0) : null; }
+
+  // Notenstufe 1-6 für die Verteilung
+  function stufe(v, type, tie) {
+    if (num(v) === null) return null;
+    let k;
+    if (type === "BG: Kursstufe") {
+      const r = Math.round(v);
+      k = r >= 13 ? 1 : r >= 10 ? 2 : r >= 7 ? 3 : r >= 4 ? 4 : r >= 1 ? 5 : 6;
+    } else {
+      const w = round(v, 2);
+      k = tie === "schlechter" ? Math.round(w + 1e-9) : Math.ceil(w - 0.5 - 1e-9);
+    }
+    return Math.max(1, Math.min(6, k));
+  }
+  function finalGrade(note, abz, type) {
+    if (num(note) === null || num(abz) === null) return null;
+    const a = Math.abs(abz);
+    return round(type === "BG: Kursstufe" ? Math.max(0, note - a) : Math.min(6, note + a), 2);
+  }
+  function fmtGrade(g, type) {
+    if (num(g) === null) return "";
+    if (type === "BG: Kursstufe") return String(Math.round(g));
+    if (type === "Pflege: 3BFP" || type === "BK: Zehntelnoten") return g.toFixed(1).replace(".", ",");
+    let s = round(g, 2).toFixed(2); if (s.endsWith("0")) s = s.slice(0, -1);
+    return s.replace(".", ",");
+  }
+  function fmtNum(v, dec) {
+    if (num(v) === null) return "";
+    let s = round(v, dec).toString(); return s.replace(".", ",");
+  }
+  function parseNum(s) {
+    if (s === null || s === undefined) return null;
+    s = String(s).trim().replace(/\s/g, "").replace(",", ".");
+    if (s === "" || s === "-" || s === ".") return null;
+    const v = Number(s); return isFinite(v) ? v : null;
+  }
+  const api = { SCALES, TYPES, limits, gradeFor, stufe, finalGrade, fmtGrade, fmtNum, parseNum, sum, round, mround, num };
+  
+return api;})();
+const KTYPE={deutsch:"Deutsch",englisch:"Englisch",pflege:"Pflege"};
+const KDESC={deutsch:"Abzug Sprache, Note final, Fehler pro Seite, Additionshilfe",englisch:"zwei Zähler (Teil 1 und 2), Berechnung Inhalt und Sprache",pflege:"Einzelwertung (mein Teil) und Gesamtwertung mit KuK 1–2"};
+const STEPN={1:"ganze Punkte",0.5:"halbe Punkte"};
+const KL=()=>{const y=Y();if(!y.korr)y.korr=[];return y.korr};
+const kRow=(k="",v="",sid=null)=>({k,v,sid,a:Array(8).fill(null),abz:null,mdl:null,k1:null,k2:null});
+const kUsed=r=>!!(r.k||r.v||r.a.some(x=>x!==null)||r.abz!==null||r.mdl!==null||r.k1!==null||r.k2!==null);
+function newKorr(name,type,rows,cls,schulart){
+  const pf=type==="pflege";
+  return {id:uid(),name,type,created:Date.now(),cls:cls||null,schulart:schulart||(pf?"Pflege: 3BFP":"BG: Eingangsklasse"),max:pf?21:100,step:.5,
+    schulartG:"Pflege: 3BFP",maxG:45,stepG:.5,tasks:type==="englisch"?[3,7]:[3],tie:"besser",nA:8,rows,
+    tools:{pages:null,errors:null,add:Array(10).fill(null),eng:[null,null,null]},sent:null};
+}
+const typeFromFach=f=>/engl/i.test(f)?"englisch":/pflege/i.test(f)?"pflege":"deutsch";
+const schulartFromClass=(c,type)=>c.set.system==="NP"?"BG: Kursstufe":type==="pflege"||c.set.system==="Dezimal"?"Pflege: 3BFP":"BG: Eingangsklasse";
+function kCompute(L){
+  const lim=NR.limits(L.schulart,L.max,L.step),limG=L.type==="pflege"?NR.limits(L.schulartG,L.maxG,L.stepG):[];
+  const rows=L.rows.map(r=>{
+    const sum=NR.sum(r.a),note=sum===null?null:NR.gradeFor(lim,sum),c={sum,note};
+    if(L.type==="deutsch"){c.fin=NR.finalGrade(note,r.abz,L.schulart);c.eff=c.fin!==null?c.fin:note;c.st=NR.stufe(c.eff,L.schulart,L.tie)}
+    else{c.eff=note;c.st=NR.stufe(note,L.schulart,L.tie)}
+    if(L.type==="pflege"){c.own=sum;const has=NR.num(r.k1)!==null||NR.num(r.k2)!==null;
+      c.tot=(sum!==null&&has)?sum+(r.k1||0)+(r.k2||0):null;c.noteG=c.tot===null?null:NR.gradeFor(limG,c.tot);c.stG=NR.stufe(c.noteG,L.schulartG,L.tie)}
+    return c;
+  });
+  const cnt=t=>L.rows.filter(r=>NR.num(r.a[t-1])!==null).length;
+  const dist=k=>{const d=[0,0,0,0,0,0];rows.forEach(r=>{if(r[k]!=null)d[r[k]-1]++});return d};
+  return {lim,limG,rows,cnt,dist};
+}
+const kAvg=a=>{const v=a.filter(x=>NR.num(x)!==null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+const kf=(v,d)=>NR.fmtNum(v,d==null?2:d);
+const kFail=(g,t,tie)=>g!=null&&NR.stufe(g,t,tie||"besser")>=5;
+function kCols(L){
+  const c=[];for(let i=0;i<L.nA;i++)c.push({k:"a"+i,h:"A"+(i+1),in:true,grp:i===0?"Aufgaben":""});
+  c.push({k:"sum",h:"Punkte",sep:true},{k:"note",h:L.type==="pflege"?"Note Einzel":L.schulart==="BG: Kursstufe"?"NP":"Note",note:true});
+  if(L.type==="deutsch")c.push({k:"abz",h:"Abzug Sprache",in:true,abz:true},{k:"fin",h:"Note final",note:true},{k:"mdl",h:"mdl. Note",in:true,lil:true});
+  if(L.type==="englisch")c.push({k:"mdl",h:"mdl. Note",in:true,lil:true});
+  if(L.type==="pflege")c.push({k:"mdl",h:"mdl. Note",in:true,lil:true},{k:"k1",h:"Pkt. KuK 1",in:true,sep:true,grp:"Gesamtwertung"},{k:"k2",h:"Pkt. KuK 2",in:true},{k:"own",h:"mein Teil"},{k:"tot",h:"Pkt. gesamt"},{k:"noteG",h:"Note gesamt",note:true});
+  return c;
+}
+const kGet=(r,f)=>f[0]==="a"&&f!=="abz"?r.a[+f.slice(1)]:r[f];
+function kSet(r,f,v){if(f[0]==="a"&&f!=="abz")r.a[+f.slice(1)]=v;else r[f]=v}
+
+/* ---------- Übersicht ---------- */
 function renderErst(){
-  $("#content").innerHTML=`<div class="head"><div><div class="rubric">Notenerstellung</div><h1>Arbeit auswerten</h1></div></div>
-  <div class="placeholder"><b>Hier zieht dein bestehender Notenrechner ein.</b>
-  <p style="margin:0;color:var(--mut);line-height:1.55">Sobald ich den Code habe, wird der Notenrechner zu diesem Bereich. Nach dem Auswerten einer Arbeit gibt es den Knopf <b>„Ins Notenbuch übernehmen“</b>: Klasse und Spalte wählen (z. B. KA 2 · 1. HJ), die Namen werden automatisch zugeordnet, Abweichungen zeigt die App vorher an.</p>
-  <p style="margin:0;color:var(--mut);line-height:1.55">Bis dahin geht dasselbe über <b>Notenbuch → Aus Excel einfügen</b>: zwei Spalten (Name, Note) kopieren und als Zielspalte z. B. „KA 2 · 1. HJ“ wählen.</p></div>`;
+  setTimeout(kDrawSync,0);
+  if(view.ksub==="key")return renderKeyView();
+  const L=view.kid&&KL().find(k=>k.id===view.kid);
+  if(L)return renderKEditor(L);
+  view.kid=null;
+  const list=KL();
+  $("#content").innerHTML=`<div class="head"><div><div class="rubric">Korrektur · Schuljahr ${esc(Y().name)}</div><h1>Arbeiten auswerten</h1>
+    <p class="note" style="margin:0">Punkte pro Aufgabe eintragen, Note und Notenverteilung rechnen sich sofort. Fertige Noten übernimmst du mit einem Klick ins Notenbuch.</p></div>
+    <div class="tools">${list.length?`<button class="btn" id="kall">${I.print}Alle drucken / PDF</button>`:""}<button class="btn" id="kkey">${I.key}Notenschlüssel</button><button class="btn pri" id="knew">${I.plus}Neue Auswertung</button></div></div>
+  ${list.length?`<div class="klist">${list.map(L=>{const C=kCompute(L),t=L.tasks[0],d=C.cnt(t),n=kSus(L),cl=L.cls&&Y().classes.find(c=>c.id===L.cls);
+    const nk=L.type==="pflege"?"noteG":"eff",av=kAvg(C.rows.map(r=>r[nk]));
+    const sent=L.sent&&Y().classes.find(c=>c.id===L.sent.cid);
+    return `<button class="kitem" data-k="${L.id}"><span class="kt"><b>${esc(L.name)}</b><span class="note">${KTYPE[L.type]} · ${esc(L.schulart)} · ${kf(L.max)} P.${cl?` · ${esc(cl.name)} ${esc(short(cl.fach))}`:""}</span></span>
+      <span class="kprog"><span class="note">${d} von ${n} korrigiert</span><span class="kbar"><i style="width:${n?d/n*100:0}%"></i></span></span>
+      <span class="kav"><span class="note">Ø ${L.type==="pflege"?"gesamt":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b></span>
+      <span class="kst ${sent?"on":""}">${L.cls&&!cl?`<span style="color:var(--warn);font-weight:600">Klasse im Notenbuch gelöscht – Daten hier erhalten</span>`:sent?`im Notenbuch · ${esc(L.sent.name)}`:"noch nicht übernommen"}</span></button>`}).join("")}</div>`
+  :`<div class="empty"><b>Noch keine Auswertung in ${esc(Y().name)}.</b><span style="color:var(--mut);line-height:1.55">Lege eine Auswertung für Deutsch, Englisch oder Pflege an. Wählst du dabei eine Klasse aus dem Notenbuch, stehen die Namen schon drin und die Noten lassen sich später direkt übernehmen.</span>
+    <div class="tools"><button class="btn pri" id="knew2">${I.plus}Neue Auswertung</button><button class="btn" id="kkey2">${I.key}Notenschlüssel ansehen</button></div></div>`}`;
+  const nw=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openNewKorr()};
+  $("#knew").onclick=nw;const ka=$("#kall");if(ka)ka.onclick=()=>openKPrint(KL());if($("#knew2"))$("#knew2").onclick=nw;
+  const ky=()=>{view.ksub="key";renderErst()};$("#kkey").onclick=ky;if($("#kkey2"))$("#kkey2").onclick=ky;
+  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{view.kid=b.dataset.k;renderErst()});
+}
+function kTargetsFor(c,hj){ // Notenbuch-Spalten einer Klasse für ein Halbjahr, verständlich benannt
+  const out=[];for(const k of KEYS(c.set)){if(k.t==="vok")continue;
+    const l=k.t==="ka"&&k.k==="gfs"?"GFS":k.t==="ka"?"Klassenarbeit "+k.k.slice(2):k.t==="test"?"Vokabeltest "+k.k.slice(1):"mündliche Note "+k.k.slice(1);
+    out.push({key:hj+k.k,l,short:k.l,t:k.t})}return out;
+}
+const kKeyLabel=(c,key)=>{if(!c||!key)return "";const t=kTargetsFor(c,+key[0]).find(x=>x.key===key);return t?`${t.short} · ${key[0]}. HJ`:key};
+const kSus=L=>L.sus>0?L.sus:L.rows.length;
+const kSrcMain=L=>L.type==="pflege"?"noteG":L.type==="deutsch"?"eff":"note";
+function openNewKorr(){
+  const y=Y(),cls=y.classes.filter(c=>c.students.length);
+  if(!cls.length){toast("Lege zuerst im Notenbuch eine Klasse mit Schüler:innen an");return}
+  const hjNow=(new Date().getMonth()+1)>=2&&(new Date().getMonth()+1)<=7?2:1;
+  dialog(`<h2>Neue Auswertung</h2>
+  <p style="margin:0;color:var(--mut)">Die Namen kommen aus dem Notenbuch. Die Noten landen später genau in der Spalte, die du hier wählst.</p>
+  <div class="row"><label style="flex:1;min-width:200px">Klasse<select id="nc">${cls.map(c=>`<option value="${c.id}" ${c.id===view.cls?"selected":""}>${esc(c.name)} ${esc(c.fach)} (${c.students.length})</option>`).join("")}<option value="">Ohne Klasse – Namen selbst eintragen</option></select></label>
+  <label style="width:150px" id="nhw">Halbjahr<select id="nh"><option value="1" ${hjNow===1?"selected":""}>1. Halbjahr</option><option value="2" ${hjNow===2?"selected":""}>2. Halbjahr</option></select></label>
+  <label style="flex:1;min-width:200px" id="nkw">Art der Arbeit → Spalte im Notenbuch<select id="nk"></select></label>
+  <label id="nsw" style="width:110px;display:none">Anzahl SuS<input type="number" id="ns" min="1" max="40" value="25"></label></div>
+  <div class="ktypes">${Object.keys(KTYPE).map(t=>`<button class="tpl" data-ty="${t}"><b>${KTYPE[t]}</b><span class="note">${KDESC[t]}</span></button>`).join("")}</div>
+  <div class="row"><label style="flex:2;min-width:200px">Bezeichnung<input type="text" id="nn"></label>
+  <label style="flex:1;min-width:180px">Notenschlüssel<select id="nsa">${NR.TYPES.map(t=>`<option>${t}</option>`).join("")}</select></label><label style="width:110px">Gesamtpunkte<input type="number" id="nm" min="1" step="0.5" value="100"></label>
+  <label style="width:140px">Schrittweite<select id="nst"><option value="0.5">halbe Punkte</option><option value="1">ganze Punkte</option></select></label>
+  <label style="width:100px">Aufgaben<input type="number" id="nna" min="1" max="8" value="6"></label></div>
+  <p class="note" id="npf" style="margin:0"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Abbrechen</button><button class="btn pri" id="no">Anlegen</button></div>`,d=>{
+    let type="deutsch",touched=false;const q=s=>d.querySelector(s);
+    const C=()=>cls.find(c=>c.id===q("#nc").value);
+    const fillK=()=>{const c=C();q("#nhw").style.display=q("#nkw").style.display=c?"":"none";q("#nsw").style.display=c?"none":"";if(!c)return;
+      const opts=kTargetsFor(c,+q("#nh").value),prev=q("#nk").value;
+      const free=opts.find(o=>o.t==="ka"&&!c.students.some(s=>num(s.g[o.key])))||opts[0];
+      q("#nk").innerHTML=opts.map(o=>{const n=c.students.filter(s=>num(s.g[o.key])).length;return `<option value="${o.key}">${o.l}${n?` · ${n} Noten vorhanden`:""}</option>`}).join("");
+      q("#nk").value=opts.some(o=>o.key===prev)?prev:free.key};
+    const upd=()=>{d.querySelectorAll("[data-ty]").forEach(b=>b.classList.toggle("on",b.dataset.ty===type));const c=C();
+      q("#npf").textContent=type==="pflege"?"Gesamtwertung: Pflege: 3BFP, 45 Punkte – änderbar in den Einstellungen der Auswertung.":"";
+      if(!touched)q("#nn").value=c?`${c.name} ${short(c.fach)||c.fach} · ${kKeyLabel(c,q("#nk").value)}`:""};
+    const setType=t=>{type=t;const c=C();q("#nsa").value=c?schulartFromClass(c,t):t==="pflege"?"Pflege: 3BFP":"BG: Eingangsklasse";q("#nm").value=t==="pflege"?21:100;upd()};
+    q("#nc").onchange=()=>{fillK();const c=C();setType(c?typeFromFach(c.fach):type)};
+    q("#nh").onchange=()=>{fillK();upd()};q("#nk").onchange=upd;
+    d.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>setType(b.dataset.ty));
+    q("#nn").oninput=()=>touched=true;
+    fillK();const c0=C();setType(c0?typeFromFach(c0.fach):"deutsch");
+    q("#nx").onclick=()=>d.close();
+    q("#no").onclick=()=>{const c=C();
+      if(c){const key=q("#nk").value,n=c.students.filter(s=>num(s.g[key])).length;
+        if(n&&!confirm(`In ${c.name} · ${kKeyLabel(c,key)} stehen schon ${n} Noten. Trotzdem diese Spalte als Ziel verwenden? (Vorhandene Noten werden erst nach Rückfrage überschrieben.)`))return}
+      const rows=c?kClassRows(c):Array.from({length:Math.max(1,Math.min(40,+q("#ns").value||25))},()=>kRow());
+      const L=newKorr(q("#nn").value.trim()||"Neue Auswertung "+(KL().length+1),type,rows,c&&c.id,q("#nsa").value);
+      if(c){L.target={cid:c.id,key:q("#nk").value};L.clsName=c.name;L.clsFach=c.fach}
+      const mx=NR.parseNum(q("#nm").value);if(mx>0)L.max=mx;L.step=+q("#nst").value;
+      const na=parseInt(q("#nna").value,10);L.nA=na>=1&&na<=8?na:8;L.tasks=L.tasks.map(t=>Math.min(t,L.nA));if(L.type==="englisch"&&L.tasks[1]===L.tasks[0]&&L.nA>1)L.tasks[0]=Math.max(1,L.nA-1);
+      KL().unshift(L);save();d.close();view.kid=L.id;renderErst()};
+  });
+}
+const kClassRows=c=>[...c.students].sort((a,b)=>(a.n+" "+a.v).localeCompare(b.n+" "+b.v,"de")).map(s=>kRow(s.n,s.v,s.id));
+function kSyncStudents(L){ // neue Schüler:innen der Klasse ergänzen, Namen aktuell halten
+  const c=L.cls&&Y().classes.find(x=>x.id===L.cls);if(!c||RO())return 0;let n=0;
+  for(const s of c.students){const r=L.rows.find(r=>r.sid===s.id);if(r){r.k=s.n;r.v=s.v}else{L.rows.push(kRow(s.n,s.v,s.id));n++}}
+  if(n)save();return n;
+}
+
+/* ---------- Änderungen nach der Übernahme: Rückfrage statt automatischem Überschreiben ---------- */
+const KS={pend:new Map(),L:null,synced:new Set()};
+function kTargetCheck(L){ // prüft, dass Klasse, Spalte und Notensystem noch zur Übernahme passen
+  const t=L.sent;if(!t)return null;const c=Y().classes.find(x=>x.id===t.cid);if(!c)return null;
+  if(!targets(c).some(x=>x[0]===t.key))return null;return c;
+}
+function kValFor(L,i,C,c){const src=(L.sent&&L.sent.src)||kSrcMain(L);const r=L.rows[i];
+  const raw=src==="mdl"?r.mdl:C.rows[i][src];if(!num(raw))return null;
+  const typ=src==="noteG"?L.schulartG:L.schulart;
+  const cv=src==="mdl"?(()=>{const p=parseGrade(String(raw),c.set.system);return p.ok?{v:p.v}:{err:1}})():kConvert(raw,typ,c.set.system);
+  return cv.err?null:cv.v;
+}
+function kCheckRows(L,idx){
+  if(!L.sent||RO())return;const c=kTargetCheck(L);if(!c)return;const C=kCompute(L);
+  if(!L.sent.vals)L.sent.vals={};if(!L.sent.skip)L.sent.skip={};
+  for(const i of idx){const r=L.rows[i];if(!r||!r.sid)continue;const s=c.students.find(x=>x.id===r.sid);if(!s)continue;
+    const v=kValFor(L,i,C,c);const old=L.sent.vals[r.sid];
+    if(v==null||(num(old)&&Math.abs(old-v)<1e-9)||(num(L.sent.skip[r.sid])&&Math.abs(L.sent.skip[r.sid]-v)<1e-9)||(num(s.g[L.sent.key])&&Math.abs(s.g[L.sent.key]-v)<1e-9&&!num(old))){KS.pend.delete(r.sid);continue}
+    KS.pend.set(r.sid,{i})}
+  KS.L=L;kDrawSync();
+}
+function kDrawSync(){
+  let el=document.getElementById("ksync");const L=KS.L;
+  if(!L||!KS.pend.size||view.mode!=="erst"||view.kid!==L.id){if(el)el.remove();return}
+  const c=kTargetCheck(L);if(!c){KS.pend.clear();if(el)el.remove();return}
+  const C=kCompute(L),[sid,p]=[...KS.pend.entries()][0],r=L.rows[p.i],s=c.students.find(x=>x.id===sid);
+  if(!s||!r){KS.pend.delete(sid);return kDrawSync()}
+  const v=kValFor(L,p.i,C,c),old=L.sent.vals[sid],nb=s.g[L.sent.key];
+  if(v==null){KS.pend.delete(sid);return kDrawSync()}
+  const hand=num(nb)&&num(old)&&Math.abs(nb-old)>1e-9;
+  if(!el){el=document.createElement("div");el.id="ksync";el.className="ksync";el.setAttribute("role","alertdialog");document.body.appendChild(el)}
+  const more=KS.pend.size-1;
+  el.innerHTML=`<div class="rubric">Ins Notenbuch übernehmen?</div>
+   <div><b>${esc(s.n)}, ${esc(s.v)}</b> · neue Note <b class="ksv">${fmtG(v)}</b>${num(old)?` <span class="note">(übernommen war ${fmtG(old)})</span>`:num(nb)?"":` <span class="note">(bisher keine Note)</span>`}</div>
+   <div class="note">Ziel: <b style="color:var(--ink)">${esc(c.name)} ${esc(c.fach)} · ${esc(kKeyLabel(c,L.sent.key))}</b>${num(nb)?` · dort steht jetzt ${fmtG(nb)}`:""}</div>
+   ${hand?`<div class="kswarn">Achtung: Die Note wurde im Notenbuch von Hand geändert (${fmtG(old)} → ${fmtG(nb)}).</div>`:""}
+   <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${more?`<button class="btn" id="ksa">Alle ${KS.pend.size} übernehmen</button>`:""}<button class="btn" id="ksn">Nein</button><button class="btn pri" id="ksy">Ja, übernehmen</button></div>
+   ${more?`<div class="note" style="text-align:right">noch ${more} weitere Änderung${more>1?"en":""}</div>`:""}`;
+  const apply=(sid,p)=>{const c2=kTargetCheck(L);if(!c2)return false;const s2=c2.students.find(x=>x.id===sid);const r2=L.rows[p.i];
+    if(!s2||!r2||r2.sid!==sid)return false;const v2=kValFor(L,p.i,kCompute(L),c2);if(v2==null)return false;
+    s2.g[L.sent.key]=v2;L.sent.vals[sid]=v2;delete L.sent.skip[sid];return {s:s2,v:v2}};
+  el.querySelector("#ksy").onclick=()=>{const a=apply(sid,p);KS.pend.delete(sid);save();
+    if(a)toast(`${a.s.n}: ${fmtG(a.v)} in ${c.name} · ${kKeyLabel(c,L.sent.key)} eingetragen`);kDrawSync()};
+  el.querySelector("#ksn").onclick=()=>{L.sent.skip[sid]=v;KS.pend.delete(sid);save();kDrawSync()};
+  const all=el.querySelector("#ksa");if(all)all.onclick=()=>{let n=0;for(const [sd,pp] of [...KS.pend.entries()]){if(apply(sd,pp))n++;KS.pend.delete(sd)}save();toast(`${n} Noten in ${c.name} · ${kKeyLabel(c,L.sent.key)} aktualisiert`);kDrawSync()};
+}
+
+/* ---------- Editor ---------- */
+function renderKEditor(L){
+  if(!KS.synced.has(L.id)){KS.synced.add(L.id);const n=kSyncStudents(L);if(n)toast(`${n} neue Schüler:innen aus dem Notenbuch ergänzt`)}
+  const ro=RO(),cols=kCols(L),pf=L.type==="pflege";
+  const cl=L.cls&&Y().classes.find(c=>c.id===L.cls);
+  const chip=(t,a)=>`<button class="chip" data-kset ${a||""}>${t}</button>`;
+  let h=`<div class="head"><div><button class="btn ghost" id="kback" style="padding:2px 0;margin-bottom:6px;color:var(--mut)">← Alle Auswertungen</button>
+    <div class="rubric">Korrektur · ${KTYPE[L.type]}${cl?` · ${esc(cl.name)} ${esc(cl.fach)}`:""}</div><h1>${esc(L.name)}</h1>
+    <div class="chips">${(()=>{const tc=L.target&&Y().classes.find(c=>c.id===L.target.cid);return tc?`<span class="chip" style="border-color:var(--pet);color:var(--pet);font-weight:600;cursor:default">→ Notenbuch: ${esc(tc.name)} · ${esc(kKeyLabel(tc,L.target.key))}</span>`:""})()}${chip(esc(L.schulart))}${chip(`${L.nA} Aufgabe${L.nA>1?"n":""}`)}${chip(`${kf(L.max)} Punkte · ${STEPN[L.step]}`)}${pf?chip(`Gesamt: ${esc(L.schulartG)} · ${kf(L.maxG)} P.`):""}${chip(`x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note`)}${chip(I.cog+" Einstellungen")}</div></div>
+    <div class="tools"><button class="btn" id="ktm">${I.clock}Timer</button><button class="btn" id="kpr">${I.print}Drucken / PDF</button><button class="btn" id="kxl">${I.exp}Excel</button><button class="btn" id="kmore" aria-label="Weitere Aktionen">⋯</button><button class="btn pri" id="ktr">${I.next}${L.sent?"Mit Notenbuch abgleichen":"Ins Notenbuch übernehmen"}</button></div></div>
+  ${ro?`<div style="background:var(--hon-l);border-left:3px solid var(--hon-b);padding:10px 14px;font-size:13px"><b>Archiv ${esc(Y().name)}</b> · nur lesen.</div>`:""}
+  ${L.cls&&!cl?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--warn-l);border-left:3px solid var(--warn);padding:10px 14px;font-size:13px"><span><b>${esc(L.clsName||"Die Klasse")} gibt es im Notenbuch nicht mehr.</b> Alle Einzelleistungen dieser Arbeit sind hier vollständig erhalten.</span>${ro?"":`<button class="btn" id="krest">Klasse daraus neu anlegen</button>`}</div>`:""}
+  <div class="kstrip" id="kstrip"></div>
+  <div class="gridwrap"><table class="g kg"><thead><tr class="cols"><th class="name" style="padding-left:38px;text-align:left">Name</th>`;
+  cols.forEach(c=>{h+=`<th class="${c.sep?"sep ":""}${c.lil?"lil ":""}${c.note?"nt ":""}${c.in?"":"cl"}">${c.h}${c.grp?`<div style="font-size:9px;color:var(--mut);letter-spacing:.08em">${c.grp}</div>`:""}</th>`});
+  h+=`</tr></thead><tbody>`;
+  L.rows.forEach((r,i)=>{
+    h+=`<tr><td class="name"><span style="display:flex;align-items:center"><span class="nr" style="display:inline-block;width:30px;text-align:right;padding-right:8px;color:var(--faint)">${i+1}</span>${r.sid&&L.cls?`<span class="nm">${esc(r.k)}</span><span style="color:var(--mut);margin-left:6px">${esc(r.v)}</span>`:`<input class="nmi" data-i="${i}" data-f="k" value="${esc(r.k)}" placeholder="Nachname" aria-label="Nachname ${i+1}" ${ro?"disabled":""}><input class="nmi v" data-i="${i}" data-f="v" value="${esc(r.v)}" placeholder="Vorname" aria-label="Vorname ${i+1}" ${ro?"disabled":""}>`}</span></td>`;
+    cols.forEach(c=>{
+      if(c.in){const v=kGet(r,c.k[0]==="a"&&c.k!=="abz"?c.k:c.k);h+=`<td class="${c.sep?"sep ":""}${c.lil?"lil":""}" id="kt-${c.k}-${i}"><input class="c" data-i="${i}" data-f="${c.k}" inputmode="decimal" value="${v===null?"":kf(v)}" aria-label="${c.h} ${i+1}" ${ro?"disabled":""}></td>`}
+      else h+=`<td class="${c.sep?"sep ":""}${c.note?"tend":""}"><span class="v" id="kc-${c.k}-${i}"></span></td>`;
+    });
+    h+=`</tr>`;
+  });
+  h+=`<tr class="kavg"><td class="name"><span style="padding-left:38px;font-weight:600">Ø Klasse</span></td>${cols.map(c=>`<td class="${c.sep?"sep":""}"><span class="v" id="ka-${c.k}"></span></td>`).join("")}</tr></tbody></table></div>
+  ${ro?"":`<div class="tools"><button class="btn ghost" id="kadd">${I.plus}Zeile</button><button class="btn ghost" id="kdel">− letzte Zeile</button></div>`}
+  <div class="kpanels">
+    <section><div class="rubric">Notenverteilung · Skala 1–6</div><div id="kdist"></div></section>
+    <section><div class="rubric">Notenschlüssel · Punkte-Untergrenzen</div><div id="kns"></div></section>
+    ${L.type!=="pflege"?`<section><div class="rubric">Hilfen</div><div id="ktools"></div></section>`:""}
+  </div>`;
+  $("#content").innerHTML=h;
+  bindKEditor(L);kTools(L);kKeyTables(L);kRefresh(L);
+}
+function bindKEditor(L){
+  const box=$("#content");
+  box.oninput=e=>{const t=e.target;if(!t.dataset||!t.dataset.f||t.closest("#ktools"))return;const r=L.rows[+t.dataset.i],f=t.dataset.f;
+    if(f==="k"||f==="v")r[f]=t.value;else kSet(r,f,NR.parseNum(t.value));save();kRefresh(L)};
+  box.onchange=e=>{const t=e.target;
+    if(t.classList&&t.classList.contains("ksus")){const x=parseInt(t.value,10);L.sus=(x>0&&x<=99&&x!==L.rows.length)?x:null;save();kRefresh(L);
+      if(DB.timer&&DB.timer.label===L.name&&!DB.timer.cur){DB.timer.total=kSus(L);save();mountTimer()}return}
+    if(!t.dataset||!t.dataset.f||t.dataset.f==="k"||t.dataset.f==="v"||t.closest("#ktools"))return;const v=kGet(L.rows[+t.dataset.i],t.dataset.f);t.value=v===null?"":kf(v);kCheckRows(L,[+t.dataset.i])};
+  box.onkeydown=e=>{const t=e.target;if(e.key==="Enter"&&t.classList&&t.classList.contains("ksus")){t.blur();return}if(e.key!=="Enter"||!t.dataset||!t.dataset.f||t.closest("#ktools"))return;e.preventDefault();
+    const n=box.querySelector(`input[data-f="${t.dataset.f}"][data-i="${+t.dataset.i+(e.shiftKey?-1:1)}"]`);if(n){n.focus();n.select()}};
+  $("#kback").onclick=()=>{view.kid=null;renderErst()};
+  document.querySelectorAll("[data-kset]").forEach(b=>b.onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKSettings(L)});
+  $("#ktr").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKTransfer(L)};
+  $("#kxl").onclick=()=>kExport(L,"xlsx");
+  $("#kpr").onclick=()=>openKPrint([L]);
+  $("#ktm").onclick=()=>{const fresh=!DB.timer||!DB.timer.cur;openTimer();if(fresh){const C=kCompute(L);DB.timer.label=L.name;DB.timer.total=kSus(L);DB.timer.done=Math.min(...L.tasks.map(t=>C.cnt(t)),kSus(L));save();mountTimer()}render()};
+  $("#kmore").onclick=()=>openKMore(L);
+  const kr=$("#krest");if(kr)kr.onclick=async()=>{
+    const named=L.rows.filter(r=>r.k||r.v);
+    if(!(await askYesNo("Klasse neu anlegen?",`NotiQ legt <b>${esc(L.clsName||L.name)}</b> mit ${named.length} Schüler:innen aus dieser Auswertung im Notenbuch an. Danach kannst du die Noten wie gewohnt übertragen. Einstellungen wie Gewichtung prüfst du anschließend im Notenbuch.`,"Ja, anlegen",false)))return;
+    const c=newClass(L.clsName||L.name.split(" ·")[0],L.clsFach||KTYPE[L.type],{});
+    named.forEach(r=>{const st=newStudent(r.k,r.v);c.students.push(st);r.sid=st.id});
+    Y().classes.push(c);L.cls=c.id;L.sent=null;if(L.target)L.target.cid=c.id;save();render();openKTransfer(L)};
+  const add=$("#kadd");if(add){add.onclick=()=>{if(L.rows.length>=40)return toast("Maximal 40 Zeilen");L.rows.push(kRow());save();renderKEditor(L)};
+    $("#kdel").onclick=()=>{if(L.rows.length<=1)return;if(kUsed(L.rows[L.rows.length-1])&&!confirm("Die letzte Zeile enthält Einträge. Trotzdem löschen?"))return;L.rows.pop();save();renderKEditor(L)}}
+}
+function kRefresh(L){
+  const C=kCompute(L),cols=kCols(L),fg=(g,t)=>NR.fmtGrade(g,t);
+  const set=(id,t,bad)=>{const e=document.getElementById(id);if(e){e.textContent=t;e.classList.toggle("bad",!!bad)}};
+  L.rows.forEach((r,i)=>{const c=C.rows[i];
+    set(`kc-sum-${i}`,kf(c.sum));{const e=document.getElementById(`kc-sum-${i}`);if(e){const o=c.sum!=null&&c.sum>L.max+1e-9;e.classList.toggle("over",o);e.title=o?"Mehr Punkte als die Gesamtpunktzahl":""}}set(`kc-note-${i}`,fg(c.note,L.schulart),kFail(c.note,L.schulart,L.tie));
+    if(L.type==="deutsch"){set(`kc-fin-${i}`,fg(c.fin,L.schulart),kFail(c.fin,L.schulart,L.tie));
+      const td=document.getElementById(`kt-abz-${i}`);if(td){const done=NR.num(r.a[L.tasks[0]-1])!==null,has=r.abz!==null;td.className=done?(has?"kok":"kmiss"):(has?"kwarn":"")}}
+    if(L.type==="pflege"){set(`kc-own-${i}`,kf(c.own));set(`kc-tot-${i}`,kf(c.tot));set(`kc-noteG-${i}`,fg(c.noteG,L.schulartG),kFail(c.noteG,L.schulartG,L.tie))}
+  });
+  cols.forEach(c=>{const vals=L.rows.map((r,i)=>["sum","note","fin","own","tot","noteG"].includes(c.k)?C.rows[i][c.k]:kGet(r,c.k));const a=kAvg(vals);
+    set(`ka-${c.k}`,a===null?"":(c.note||c.k==="mdl")?NR.fmtNum(a,2):kf(a,1))});
+  // Fortschritt
+  const n=kSus(L),ro=RO();let s="";
+  L.tasks.forEach((t,i)=>{const d=C.cnt(t),o=Math.max(0,n-d);
+    s+=`<div class="kpbox"><span class="note">${L.type==="englisch"?`Teil ${i+1} · `:""}Aufgabe ${t} korrigiert</span><b>${d} <small>von</small> <input class="ksus" inputmode="numeric" value="${n}" title="Anzahl der Arbeiten (z. B. ohne Fehlende) – Ausgangswert ist die Klassengröße" aria-label="Anzahl der Arbeiten" ${ro?"disabled":""}></b><span class="kbar"><i style="width:${n?Math.min(100,d/n*100):0}%"></i></span><span class="note">${o===0?"alle fertig ✓":o+" offen"}${L.sus>0&&L.sus!==L.rows.length?` · Klasse: ${L.rows.length}`:""}</span></div>`});
+  const nk=L.type==="pflege"?"noteG":"eff",av=kAvg(C.rows.map(r=>r[nk])),tp=L.type==="pflege"?L.schulartG:L.schulart;
+  const fails=C.rows.filter(r=>kFail(r[nk],tp,L.tie)).length;
+  s+=`<div class="kpbox"><span class="note">Ø ${L.type==="pflege"?"Note gesamt":L.type==="deutsch"?"Note final":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b><span class="note">${fails?`<span style="color:var(--red);font-weight:600">${fails} × nicht ausreichend</span>`:"keine 5 oder 6"}</span></div>`;
+  if(L.type==="deutsch"){const t=L.tasks[0],done=C.cnt(t),ab=L.rows.filter(r=>r.abz!==null).length;
+    if(done>0)s+=`<div class="kpbox ${done===ab?"ok":"warn"}"><span class="note">Abzug Sprache</span><b>${done===ab?"vollständig ✓":ab<done?`fehlt bei ${done-ab}`:`${ab-done} ohne Aufgabe`}</b><span class="note">${ab} von ${done} eingetragen</span></div>`}
+  $("#kstrip").innerHTML=s;
+  // Verteilung
+  const names=["sehr gut","gut","befriedigend","ausreichend","mangelhaft","ungenügend"];
+  const series=L.type==="pflege"?[["Einzel",C.dist("st"),"var(--pet)"],["Gesamt",C.dist("stG"),"var(--hon-b)"]]:[["",C.dist("st"),"var(--pet)"]];
+  const mx=Math.max(1,...series.flatMap(x=>x[1]));
+  let d=series.length>1?`<div class="note" style="display:flex;gap:14px;margin-bottom:4px">${series.map(x=>`<span><i style="display:inline-block;width:10px;height:10px;background:${x[2]};margin-right:5px;vertical-align:-1px"></i>${x[0]}</span>`).join("")}</div>`:"";
+  d+=`<div class="kdist">${names.map((nm,i)=>`<span class="kdl"><b>${i+1}</b> ${nm}</span><span class="kdb">${series.map(x=>`<span><i style="width:${x[1][i]/mx*100}%;background:${i>=4?"var(--red)":x[2]}"></i><em>${x[1][i]}</em></span>`).join("")}</span>`).join("")}</div>`;
+  d+=`<p class="note" style="margin:8px 0 0">${L.type==="deutsch"?"Grundlage: Note final, sonst Note. ":""}x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note.${L.schulart==="BG: Kursstufe"?" Kursstufe: 13–15 NP = 1, 10–12 = 2, 7–9 = 3, 4–6 = 4, 1–3 = 5, 0 = 6.":""}</p>`;
+  $("#kdist").innerHTML=d;
+  kToolsResults(L);
+}
+function kKeyTables(L){
+  const C=kCompute(L);
+  const tbl=(lims,type)=>`<table class="kns"><thead><tr><th>${type==="BG: Kursstufe"?"NP":"Note"}</th><th>ab Punkte</th></tr></thead><tbody>${lims.map((r,i)=>(i&&lims[i-1].lim===r.lim)?"":`<tr class="${kFail(r.g,type)?"bad":""}"><td>${NR.fmtGrade(r.g,type)}</td><td>${kf(r.lim)}</td></tr>`).join("")}</tbody></table>`;
+  $("#kns").innerHTML=L.type==="pflege"?`<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start"><div><div class="note" style="margin-bottom:4px"><b>Einzel</b> · ${kf(L.max)} P.</div>${tbl(C.lim,L.schulart)}</div><div><div class="note" style="margin-bottom:4px"><b>Gesamt</b> · ${kf(L.maxG)} P.</div>${tbl(C.limG,L.schulartG)}</div></div>`
+    :`<div class="note" style="margin-bottom:4px">${esc(L.schulart)} · ${kf(L.max)} Punkte · ${STEPN[L.step]}</div>${tbl(C.lim,L.schulart)}`;
+}
+function kTools(L){
+  const el=$("#ktools");if(!el)return;const T=L.tools,ro=RO()?"disabled":"";
+  const f=(id,lab,v)=>`<label class="kf">${lab}<input id="${id}" inputmode="decimal" value="${v===null?"":kf(v)}" ${ro}></label>`;
+  if(L.type==="deutsch")el.innerHTML=`<div class="note" style="font-weight:600;color:var(--ink)">Fehler pro Seite</div><div class="kfr">${f("t-pages","Seiten",T.pages)}${f("t-err","Fehler",T.errors)}<span class="kres" id="t-avg"></span></div>
+    <div class="note" style="font-weight:600;color:var(--ink);margin-top:12px">Additionshilfe</div><div class="kfr kadd">${T.add.map((v,i)=>f("t-add"+i,i?"+":"Wert",v)).join("")}</div><span class="kres" id="t-sum" style="margin-top:6px"></span>`;
+  else el.innerHTML=`<div class="note" style="font-weight:600;color:var(--ink)">Berechnung Englisch</div><div class="kfr">${f("t-e0","Inhalt",T.eng[0])}${f("t-e1","Ausdruck",T.eng[1])}${f("t-e2","Korrektheit",T.eng[2])}</div>
+    <div class="kfr" style="margin-top:8px"><span class="kres" id="t-es"></span><span class="kres" id="t-eg"></span></div><p class="note" style="margin:6px 0 0">Sprache = Ø aus Ausdruck und Korrektheit, Gesamt = Inhalt + Sprache.</p>`;
+  el.oninput=e=>{const id=e.target.id,v=NR.parseNum(e.target.value);
+    if(id==="t-pages")T.pages=v;else if(id==="t-err")T.errors=v;else if(id.startsWith("t-add"))T.add[+id.slice(5)]=v;else if(/^t-e\d$/.test(id))T.eng[+id[3]]=v;save();kToolsResults(L)};
+}
+function kToolsResults(L){
+  const T=L.tools,set=(id,t)=>{const e=document.getElementById(id);if(e)e.innerHTML=t};
+  if(L.type==="deutsch"){set("t-avg",`Ø <b>${(NR.num(T.pages)!==null&&T.pages>0&&NR.num(T.errors)!==null)?kf(T.errors/T.pages,1):"–"}</b> Fehler/Seite`);const s=NR.sum(T.add);set("t-sum",`Summe <b>${s===null?"–":kf(s)}</b>`)}
+  else if(L.type==="englisch"){const e=T.eng,sp=(NR.num(e[1])!==null&&NR.num(e[2])!==null)?NR.round((e[1]+e[2])/2,1):null;
+    set("t-es",`Sprache <b>${sp===null?"–":kf(sp)}</b>`);set("t-eg",`Gesamt <b>${(sp!==null&&NR.num(e[0])!==null)?kf(e[0]+sp):"–"}</b>`)}
+}
+function openKSettings(L){
+  const pf=L.type==="pflege";
+  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
+  const TO=NR.TYPES.map(t=>[t,t]),SO=[[0.5,"halbe Punkte"],[1,"ganze Punkte"]];
+  dialog(`<h2>Einstellungen · ${esc(L.name)}</h2>
+  <div class="row"><label style="flex:1;min-width:220px">Bezeichnung<input type="text" id="sn" value="${esc(L.name)}"></label><label style="width:150px">Fach / Vorlage${sel("sty",Object.entries(KTYPE),L.type)}</label></div>
+  <div class="rubric">${pf?"Einzelwertung · mein Teil":"Bewertung"}</div>
+  <div class="row"><label style="flex:1;min-width:200px">Notenschlüssel${sel("ssa",TO,L.schulart)}</label><label style="width:120px">Gesamtpunkte<input type="number" id="smx" step="0.5" min="1" value="${L.max}"></label><label style="width:150px">Schrittweite${sel("sst",SO,L.step)}</label></div>
+  ${pf?`<div class="rubric">Gesamtwertung · KuK 1–3</div><div class="row"><label style="flex:1;min-width:200px">Notenschlüssel${sel("ssaG",TO,L.schulartG)}</label><label style="width:120px">Gesamtpunkte<input type="number" id="smxG" step="0.5" min="1" value="${L.maxG}"></label><label style="width:150px">Schrittweite${sel("sstG",SO,L.stepG)}</label></div>`:""}
+  <div class="rubric">Zählen und Anzeige</div>
+  <div class="row">${L.tasks.map((t,i)=>`<label style="width:150px">Zähler${L.type==="englisch"?" Teil "+(i+1):""}: Aufgabe<input type="number" id="stk${i}" min="1" max="8" value="${t}"></label>`).join("")}
+  <label style="width:150px">Aufgaben-Spalten<input type="number" id="sna" min="1" max="8" value="${L.nA}"></label>
+  <label style="width:170px">Arbeiten insgesamt<input type="number" id="ssu" min="1" max="99" value="${kSus(L)}" title="Ausgangswert: Klassengröße (${L.rows.length})"></label>
+  <label style="width:200px">x,5 zählt in der Verteilung zur${sel("sti",[["besser","besseren Note"],["schlechter","schlechteren Note"]],L.tie)}</label></div>
+  <p class="note" style="margin:0">Der Zähler zeigt, wie viele Arbeiten fertig sind: gezählt werden die Einträge in der gewählten Aufgabe (z. B. die letzte, die du korrigierst). „Arbeiten insgesamt“ startet mit der Klassengröße – verringere die Zahl, wenn jemand gefehlt hat; der Korrektur-Timer übernimmt sie. Ausgeblendete Aufgaben-Spalten behalten ihre Werte.</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="sx">Abbrechen</button><button class="btn pri" id="so">Übernehmen</button></div>`,d=>{
+    const q=s=>d.querySelector(s);q("#sx").onclick=()=>d.close();
+    q("#so").onclick=()=>{L.name=q("#sn").value.trim()||L.name;const nt=q("#sty").value;
+      if(nt!==L.type){L.type=nt;L.tasks=nt==="englisch"?[L.tasks[0],L.tasks[1]||7]:[L.tasks[0]]}
+      else L.tasks=L.tasks.map((t,i)=>{const x=parseInt(q("#stk"+i).value,10);return x>=1&&x<=8?x:t});
+      L.schulart=q("#ssa").value;const m=NR.parseNum(q("#smx").value);if(m>0)L.max=m;L.step=+q("#sst").value;
+      if(q("#ssaG")){L.schulartG=q("#ssaG").value;const g=NR.parseNum(q("#smxG").value);if(g>0)L.maxG=g;L.stepG=+q("#sstG").value}
+      const na=parseInt(q("#sna").value,10);L.nA=na>=1&&na<=8?na:L.nA;L.tie=q("#sti").value;
+      const su=parseInt(q("#ssu").value,10);L.sus=(su>0&&su<=99&&su!==L.rows.length)?su:null;
+      save();d.close();renderKEditor(L);kCheckRows(L,L.rows.map((_,i)=>i))};
+  });
+}
+function openKMore(L){
+  dialog(`<h2>${esc(L.name)}</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">
+   <button class="tpl" id="mcsv"><b>CSV exportieren</b><span class="note">Für andere Programme, Semikolon-getrennt</span></button>
+   <button class="tpl" id="mdup"><b>Duplizieren</b><span class="note">Gleiche Einstellungen und Namen, ohne Punkte</span></button>
+   <button class="tpl" id="mkey"><b>Notenschlüssel drucken</b><span class="note">Punktegrenzen dieser Arbeit, z. B. für die Rückgabe</span></button>
+   <button class="tpl" id="mdel"><b style="color:var(--red)">Auswertung löschen</b><span class="note">Mit Sicherheitsfrage; Noten im Notenbuch bleiben</span></button>
+  </div><div class="row" style="justify-content:flex-end"><button class="btn" id="mx">Schließen</button></div>`,d=>{
+    const q=s=>d.querySelector(s);q("#mx").onclick=()=>d.close();
+    q("#mcsv").onclick=()=>{d.close();kExport(L,"csv")};
+    q("#mkey").onclick=()=>{d.close();printKey(L.schulart,L.max,L.step,L.name,L.type==="pflege"?[L.schulartG,L.maxG,L.stepG]:null)};
+    q("#mdup").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");const c=JSON.parse(JSON.stringify(L));c.id=uid();c.name=L.name+" (Kopie)";c.created=Date.now();c.sent=null;
+      c.rows=L.rows.map(r=>kRow(r.k,r.v,r.sid));c.tools={pages:null,errors:null,add:Array(10).fill(null),eng:[null,null,null]};KL().unshift(c);save();d.close();view.kid=c.id;renderErst()};
+    q("#mdel").onclick=async()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");d.close();if(!(await askYesNo(`„${L.name}“ löschen?`,`Alle Punkte und Einzelleistungen dieser Auswertung gehen verloren. Die Noten im Notenbuch bleiben, wie sie sind – aber das Original zum Nachsehen ist dann weg.<br><br>Tipp: Vorher über „Excel“ exportieren.`,"Ja, Auswertung löschen")))return;Y().korr=KL().filter(x=>x.id!==L.id);save();d.close();view.kid=null;renderErst()};
+  });
+}
+
+/* ---------- Ins Notenbuch übernehmen ---------- */
+const kNorm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ß]/g,"");
+function kConvert(v,fromType,sys){ // Wert aus der Korrektur → Notensystem der Klasse
+  if(!num(v))return {v:null};
+  const kurs=fromType==="BG: Kursstufe";
+  if(sys==="NP"){if(!kurs)return {err:"Klasse rechnet in Notenpunkten"};return {v:Math.round(v)}}
+  if(kurs)return {err:"Notenpunkte, Klasse rechnet in Noten"};
+  let x=Math.round(v*100)/100;
+  if(sys==="Noten"&&Math.abs(x*4-Math.round(x*4))>1e-9){const y=rq(x,.25);return {v:y,info:`gerundet ${fmtG(x)} → ${fmtG(y)}`}}
+  if(sys==="Dezimal"&&Math.abs(x*10-Math.round(x*10))>1e-9&&Math.abs(x*4-Math.round(x*4))>1e-9){const y=rq(x,.1);return {v:y,info:`gerundet ${fmtG(x)} → ${fmtG(y)}`}}
+  return {v:x};
+}
+function openKTransfer(L){
+  const y=Y(),cls=y.classes.filter(c=>c.students.length);
+  if(!cls.length)return toast("Im Notenbuch gibt es noch keine Klasse mit Schüler:innen");
+  const srcs=L.type==="deutsch"?[["eff","Note final (ohne Abzug: Note)"],["note","Note ohne Abzug Sprache"],["mdl","mdl. Note"]]:L.type==="englisch"?[["note","Note"],["mdl","mdl. Note"]]:[["noteG","Note gesamt"],["note","Note Einzel (mein Teil)"],["mdl","mdl. Note"]];
+  const tg=L.sent||L.target;
+  const st={cid:(tg&&cls.find(c=>c.id===tg.cid))?tg.cid:(L.cls&&cls.find(c=>c.id===L.cls))?L.cls:cls[0].id,src:(L.sent&&L.sent.src)||srcs[0][0],key:tg&&tg.key||null,over:false,pick:{}};
+  const hjNow=(new Date().getMonth()+1)>=2&&(new Date().getMonth()+1)<=7?2:1;
+  const defKey=c=>{const ks=targets(c).map(t=>t[0]).filter(k=>/^[12]/.test(k));const want=st.src==="mdl"?"m":"ka";
+    for(const hj of [hjNow,hjNow===1?2:1])for(const k of ks)if(k[0]==hj&&k.slice(1).startsWith(want)&&!c.students.some(s=>num(s.g[k])))return k;return ks[0]};
+  dialog(`<h2>Ins Notenbuch übernehmen</h2><p style="margin:0;color:var(--mut)">${esc(L.name)} · Die Namen werden automatisch zugeordnet. Prüfe die Vorschau, bevor du übernimmst.</p>
+  <div class="row"><label style="flex:1;min-width:180px">Klasse<select id="tc">${cls.map(c=>`<option value="${c.id}">${esc(c.name)} ${esc(c.fach)}</option>`).join("")}</select></label>
+  <label style="flex:1;min-width:180px">Wert<select id="ts">${srcs.map(([a,b])=>`<option value="${a}">${b}</option>`).join("")}</select></label>
+  <label style="flex:1;min-width:180px">Zielspalte<select id="tk"></select></label></div>
+  <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="to"> vorhandene Noten in der Zielspalte überschreiben</label>
+  <div id="tp"></div>
+  <div class="row" style="justify-content:space-between"><span class="note" id="ti"></span><span class="row"><button class="btn" id="tx">Abbrechen</button><button class="btn pri" id="tg">Übernehmen</button></span></div>`,d=>{
+    const q=s=>d.querySelector(s);let plan=[];
+    q("#tc").value=st.cid;q("#ts").value=st.src;
+    const fillKeys=()=>{const c=cls.find(c=>c.id===st.cid);if(!st.key||!targets(c).some(t=>t[0]===st.key))st.key=defKey(c);
+      q("#tk").innerHTML=targets(c).filter(t=>/^[12]/.test(t[0])).map(([k,l])=>{const n=c.students.filter(s=>num(s.g[k])).length;return `<option value="${k}" ${k===st.key?"selected":""}>${l}${n?` (${n} belegt)`:""}</option>`}).join("")};
+    const build=()=>{
+      const c=cls.find(c=>c.id===st.cid),C=kCompute(L),sys=c.set.system;
+      const typ=st.src==="noteG"?L.schulartG:L.schulart;
+      const byId=new Map(c.students.map(s=>[s.id,s])),byName=new Map(),byN=new Map();
+      c.students.forEach(s=>{byName.set(kNorm(s.n)+"|"+kNorm(s.v),s);const k=kNorm(s.n);byN.set(k,byN.has(k)?null:s)});
+      plan=[];
+      L.rows.forEach((r,i)=>{
+        let raw=st.src==="mdl"?r.mdl:C.rows[i][st.src];if(!num(raw))return;
+        let s=st.pick[i]!==undefined?(st.pick[i]?byId.get(st.pick[i]):null):(r.sid&&byId.get(r.sid))||byName.get(kNorm(r.k)+"|"+kNorm(r.v))||(r.k&&byN.get(kNorm(r.k)))||null;
+        const cv=st.src==="mdl"?(()=>{const p=parseGrade(String(raw),sys);return p.ok?{v:p.v}:kConvert(raw,sys==="NP"?"BG: Kursstufe":"",sys)})():kConvert(raw,typ,sys);
+        const old=s?s.g[st.key]:null;
+        let stt,cl="";
+        if(cv.err){stt=cv.err;cl="bad"}else if(!s){stt="keine Zuordnung";cl="bad"}
+        else if(num(old)&&Math.abs(old-cv.v)<1e-9)stt="unverändert";
+        else if(num(old)&&!st.over){stt=`belegt (${fmtG(old)}) – bleibt`;cl="warn"}
+        else{stt=num(old)?`überschreibt ${fmtG(old)}`:"neu";if(cv.info)stt+=" · "+cv.info;cl=num(old)||cv.info?"warn":"ok"}
+        plan.push({i,r,s,v:cv.v,stt,cl,go:cl==="ok"||(cl==="warn"&&!/bleibt/.test(stt))});
+      });
+      const opts=s=>`<option value="">— nicht übernehmen —</option>`+c.students.map(x=>`<option value="${x.id}" ${s&&s.id===x.id?"selected":""}>${esc(x.n)}, ${esc(x.v)}</option>`).join("");
+      q("#tp").innerHTML=plan.length?`<div class="prev" style="max-height:340px"><table style="width:100%"><thead><tr><th style="text-align:left">Korrektur</th><th style="text-align:right">Wert</th><th style="text-align:left">→ Schüler:in im Notenbuch</th><th style="text-align:left">Status</th></tr></thead><tbody>${plan.map(p=>`<tr><td>${esc(p.r.k)}${p.r.v?", "+esc(p.r.v):""}</td><td style="text-align:right;font-weight:600">${p.v==null?"–":fmtG(p.v)}</td><td><select data-pk="${p.i}" style="font-size:12px;padding:3px;border:1px solid var(--line2);border-radius:3px;background:var(--inp);color:var(--ink)">${opts(p.s)}</select></td><td class="kts ${p.cl}">${esc(p.stt)}</td></tr>`).join("")}</tbody></table></div>`
+        :`<div class="empty" style="padding:16px">Noch keine Werte für „${esc(srcs.find(x=>x[0]===st.src)[1])}“ eingetragen.</div>`;
+      d.querySelectorAll("[data-pk]").forEach(s=>s.onchange=()=>{st.pick[+s.dataset.pk]=s.value;build()});
+      const go=plan.filter(p=>p.go).length,miss=c.students.filter(s=>!plan.some(p=>p.s&&p.s.id===s.id)).length;
+      q("#ti").textContent=`${go} von ${plan.length} Noten werden übernommen${miss?` · ${miss} Schüler:innen der Klasse ohne Wert`:""}`;
+      q("#tg").disabled=!go;
+    };
+    q("#tc").onchange=()=>{st.cid=q("#tc").value;st.pick={};st.key=null;fillKeys();build()};
+    q("#ts").onchange=()=>{st.src=q("#ts").value;st.key=defKey(cls.find(c=>c.id===st.cid));fillKeys();build()};
+    q("#tk").onchange=()=>{st.key=q("#tk").value;build()};
+    q("#to").onchange=()=>{st.over=q("#to").checked;build()};
+    q("#tx").onclick=()=>d.close();
+    q("#tg").onclick=()=>{const c=cls.find(c=>c.id===st.cid);const go=plan.filter(p=>p.go);
+      const same=L.sent&&L.sent.cid===c.id&&L.sent.key===st.key&&L.sent.src===st.src;
+      const vals=same?(L.sent.vals||{}):{};
+      go.forEach(p=>{p.s.g[st.key]=p.v;if(!p.r.sid)p.r.sid=p.s.id;vals[p.s.id]=p.v});
+      plan.filter(p=>p.s&&/unverändert/.test(p.stt)).forEach(p=>vals[p.s.id]=p.v);
+      const lab=(targets(c).find(t=>t[0]===st.key)||[0,st.key])[1];
+      L.sent={cid:c.id,key:st.key,src:st.src,name:`${c.name} · ${lab}`,at:Date.now(),n:go.length,vals,skip:{}};L.target={cid:c.id,key:st.key};if(!L.cls)L.cls=c.id;KS.pend.clear();
+      save();d.close();toast(`${go.length} Noten nach ${c.name} · ${lab} übernommen`);view.cls=c.id;view.mode="buch";view.kid=L.id;render()};
+    fillKeys();build();
+  });
+}
+
+/* ---------- Notenschlüssel (Übersicht, wie Tab 4) ---------- */
+function keyRows(type,max,step){
+  const lims=NR.limits(type,max,step);
+  return lims.map((r,i)=>{const up=i===0?max:lims[i-1].lim-step;return {g:r.g,pct:r.pct,lo:r.lim,hi:up,empty:up<r.lim-1e-9}});
+}
+function renderKeyView(){
+  if(!DB.kkey)DB.kkey={schulart:"BG: Eingangsklasse",max:100,step:.5};const K=DB.kkey;
+  const rows=keyRows(K.schulart,K.max,K.step);
+  $("#content").innerHTML=`<div class="head"><div><button class="btn ghost" id="kback" style="padding:2px 0;margin-bottom:6px;color:var(--mut)">← Alle Auswertungen</button>
+    <div class="rubric">Korrektur · Notenschlüssel</div><h1>Punkteverteilung</h1><p class="note" style="margin:0">Ober- und Untergrenze jeder Note – zum Planen oder zum Bekanntgeben der Arbeit. Unabhängig von den Auswertungen.</p></div>
+    <div class="tools"><button class="btn pri" id="kpr">Drucken / als PDF speichern</button></div></div>
+  <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+    <label class="kf" style="min-width:220px">Notenschlüssel<select id="ka">${NR.TYPES.map(t=>`<option ${t===K.schulart?"selected":""}>${t}</option>`).join("")}</select></label>
+    <label class="kf" style="width:130px">Gesamtpunkte<input id="km" inputmode="decimal" value="${kf(K.max)}"></label>
+    <label class="kf" style="width:160px">Schrittweite<select id="ks"><option value="0.5" ${K.step===.5?"selected":""}>halbe Punkte</option><option value="1" ${K.step===1?"selected":""}>ganze Punkte</option></select></label></div>
+  <div class="gridwrap" style="max-width:560px"><table class="g kkey"><thead><tr class="cols"><th style="text-align:left;padding-left:10px">${K.schulart==="BG: Kursstufe"?"NP":"Note"}</th><th>von Punkten</th><th>bis Punkten</th><th>ab Prozent</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr class="${kFail(r.g,K.schulart)?"bad":""}"><td style="text-align:left;padding-left:10px"><span class="plak ${kFail(r.g,K.schulart)?"bad":""}" style="cursor:default">${NR.fmtGrade(r.g,K.schulart)}</span></td><td><span class="v" style="color:var(--ink);font-weight:600">${r.empty?"–":kf(r.lo)}</span></td><td><span class="v">${r.empty?"–":kf(r.hi)}</span></td><td><span class="v">${NR.fmtNum(r.pct*100,1)} %</span></td></tr>`).join("")}</tbody></table></div>
+  <p class="note" style="margin:0">„–“: Bei wenigen Gesamtpunkten fallen manche Notenstufen zusammen; es zählt dann die bessere Note.</p>`;
+  $("#kback").onclick=()=>{view.ksub=null;renderErst()};
+  $("#ka").onchange=e=>{K.schulart=e.target.value;save();renderKeyView()};
+  $("#km").onchange=e=>{const x=NR.parseNum(e.target.value);if(x>0)K.max=x;save();renderKeyView()};
+  $("#ks").onchange=e=>{K.step=+e.target.value;save();renderKeyView()};
+  $("#kpr").onclick=()=>printKey(K.schulart,K.max,K.step,"");
+}
+function printKey(type,max,step,title,second){
+  const one=(type,max,step,lab)=>{const rows=keyRows(type,max,step);
+    return `<div style="flex:1"><div class="pr" style="margin-bottom:4pt">${lab||""}${esc(type)} · ${kf(max)} Punkte · ${STEPN[step]}</div><table><thead><tr><th class="l">${type==="BG: Kursstufe"?"NP":"Note"}</th><th>von</th><th>bis</th><th>ab %</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l ${kFail(r.g,type)?"b":""}" style="font-weight:600">${NR.fmtGrade(r.g,type)}</td><td>${r.empty?"–":kf(r.lo)}</td><td>${r.empty?"–":kf(r.hi)}</td><td>${NR.fmtNum(r.pct*100,1)}</td></tr>`).join("")}</tbody></table></div>`};
+  $("#print").innerHTML=`<style>@page{size:A4 portrait;margin:14mm}</style><div class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">NOTENSCHLÜSSEL</div><h3>${esc(title||"Punkteverteilung")}</h3></div><div class="pm">${esc(DB.teacher||"")}<br>${new Date().toLocaleDateString("de-DE")}</div></div>
+  <div style="display:flex;gap:18pt;align-items:flex-start">${one(type,max,step,second?"EINZEL · ":"")}${second?one(second[0],second[1],second[2],"GESAMT · "):""}</div>
+  <div class="foot"><span>Bei gleicher Untergrenze zählt die bessere Note.</span><span>NotiQ</span></div></div>`;
+  setTimeout(()=>window.print(),50);
+}
+
+/* ---------- Auswertung drucken / als PDF ---------- */
+function kPrintHTML(L,o){
+  const C=kCompute(L),cols=kCols(L),fg=(g,t)=>NR.fmtGrade(g,t);
+  const cl=L.cls&&Y().classes.find(c=>c.id===L.cls);
+  const rows=L.rows.map((r,i)=>({r,c:C.rows[i],i})).filter(x=>o.alle||kUsed(x.r)&&(x.r.a.some(v=>v!==null)||x.r.mdl!==null||x.r.k1!==null||x.r.k2!==null));
+  const date=new Date().toLocaleDateString("de-DE");
+  const val=(x,k)=>["sum","note","fin","own","tot","noteG"].includes(k)?x.c[k]:kGet(x.r,k);
+  const cell=(x,col)=>{const v=val(x,col.k);
+    if(col.k==="note")return `<td class="t ${kFail(v,L.schulart,L.tie)?"b":""}">${fg(v,L.schulart)}</td>`;
+    if(col.k==="fin")return `<td class="t ${kFail(v,L.schulart,L.tie)?"b":""}">${fg(v,L.schulart)}</td>`;
+    if(col.k==="noteG")return `<td class="t ${kFail(v,L.schulartG,L.tie)?"b":""}">${fg(v,L.schulartG)}</td>`;
+    if(col.k==="mdl")return `<td style="color:#5B3F99">${v==null?"":kf(v)}</td>`;
+    if(col.k==="sum")return `<td class="sp"><b>${kf(v)}</b></td>`;
+    return `<td class="${col.sep?"sp":""}">${v==null?"":kf(v)}</td>`};
+  const th=cols.map(c=>`<th class="${c.sep||c.k==="sum"?"sp ":""}${c.note?"t":""}">${c.h}</th>`).join("");
+  const avgRow=`<tr class="avg"><td></td><td class="l"><b>Ø Klasse</b></td>${cols.map(c=>{const a=kAvg(rows.map(x=>val(x,c.k)));return `<td class="${c.sep||c.k==="sum"?"sp ":""}${c.note?"t":""}"><b>${a==null?"":(c.note||c.k==="mdl")?NR.fmtNum(a,2):kf(a,1)}</b></td>`}).join("")}</tr>`;
+  const tb=rows.map((x,n)=>`<tr><td style="color:#8A9291">${n+1}</td><td class="l"><b>${esc(x.r.k)}</b>${x.r.v?", "+esc(x.r.v):""}</td>${cols.map(c=>cell(x,c)).join("")}</tr>`).join("");
+  const nk=kSrcMain(L),tp=nk==="noteG"?L.schulartG:L.schulart;
+  const fin=rows.map(x=>x.c[nk]).filter(v=>v!=null),dist=[1,2,3,4,5,6].map(g=>rows.filter(x=>x.c[nk==="noteG"?"stG":"st"]===g).length),mx=Math.max(1,...dist);
+  const keyT=(type,max,step,lab)=>{const lims=NR.limits(type,max,step).filter((r,i,a)=>!i||a[i-1].lim!==r.lim);const nc=lims.length>24?8:lims.length>12?6:4;
+    return `<div style="flex:1;min-width:0"><div class="pr" style="color:#3E5C5A;margin-bottom:4pt">NOTENSCHLÜSSEL${lab?" · "+lab:""} · ${kf(max)} P. · AB PUNKTEN</div><div style="display:grid;grid-template-columns:repeat(${nc},auto);gap:1.5pt 10pt;font-size:8pt;justify-content:start">${lims.map(r=>`<span style="white-space:nowrap;${kFail(r.g,type)?"color:#8E1B1B":""}"><b>${fg(r.g,type)}</b> <span style="color:#5E6766">${kf(r.lim)}</span></span>`).join("")}</div></div>`};
+  const tgt=L.sent&&Y().classes.find(c=>c.id===L.sent.cid);
+  const T=L.tools;let tools="";
+  if(L.type==="deutsch"&&NR.num(T.pages)!==null&&T.pages>0&&NR.num(T.errors)!==null)tools=`Fehler pro Seite: <b>${kf(T.errors/T.pages,1)}</b> (${kf(T.errors)} Fehler / ${kf(T.pages)} Seiten)`;
+  if(L.type==="englisch"&&NR.num(T.eng[1])!==null&&NR.num(T.eng[2])!==null){const sp=NR.round((T.eng[1]+T.eng[2])/2,1);tools=`Inhalt ${kf(T.eng[0])} · Sprache ${kf(sp)} · Gesamt <b>${NR.num(T.eng[0])!==null?kf(T.eng[0]+sp):"–"}</b>`}
+  return `<section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">AUSWERTUNG · ${esc(KTYPE[L.type].toUpperCase())}${cl||L.clsName?" · "+esc((cl?cl.name+" "+cl.fach:L.clsName)).toUpperCase():""} · SCHULJAHR ${esc(Y().name)}</div><h3>${esc(L.name)}</h3></div>
+  <div class="pm">${esc(DB.teacher||"")}<br>${esc(L.schulart)} · ${kf(L.max)} Punkte${L.type==="pflege"?`<br>Gesamt: ${esc(L.schulartG)} · ${kf(L.maxG)} Punkte`:""}<br>${tgt?`Notenbuch: ${esc(tgt.name)} · ${esc(kKeyLabel(tgt,L.sent.key))}<br>`:""}Stand ${date}</div></div>
+  <table${o._zoom&&o._zoom<0.999?` style="zoom:${o._zoom.toFixed(3)}"`:""}><thead><tr><th>Nr.</th><th class="l">Name</th>${th}</tr></thead><tbody>${tb}${avgRow}</tbody></table>
+  <div class="foot" style="align-items:flex-start">
+   ${o.dist?`<div><div class="pr" style="color:#3E5C5A;margin-bottom:4pt">NOTENVERTEILUNG${L.type==="pflege"?" · GESAMT":""}</div><div class="bars">${dist.map((n,i)=>`<div><i style="height:${Math.max(1,n/mx*28)}pt;${i>3?"background:#B8483A":""}"></i><b>${i+1}</b>${n}×</div>`).join("")}</div></div>`:""}
+   ${o.key?`<div style="display:flex;flex-direction:column;gap:8pt;flex:1;min-width:0">${keyT(L.schulart,L.max,L.step,L.type==="pflege"?"EINZEL":"")}${L.type==="pflege"?keyT(L.schulartG,L.maxG,L.stepG,"GESAMT"):""}</div>`:""}
+   <div style="display:flex;flex-direction:column;gap:4pt;align-items:flex-end;margin-left:auto">
+    <div>Arbeiten <b>${fin.length}</b>${kSus(L)!==fin.length?` von ${kSus(L)}`:""} · Ø <b>${fin.length?NR.fmtNum(kAvg(fin),2):"–"}</b> · nicht ausreichend <b style="color:#8E1B1B">${fin.filter(v=>kFail(v,tp,L.tie)).length}</b></div>
+    ${tools?`<div>${tools}</div>`:""}
+    <div style="color:#8A9291">x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note${L.type==="deutsch"?" · Note final = Note mit Abzug Sprache":""}</div>
+    ${o.sig?`<div class="sig" style="margin-top:14pt">Datum, Unterschrift</div>`:""}
+   </div></div></section>`;
+}
+function measureHTML(html,orient){
+  const P=PAGE[orient],box=document.createElement("div");
+  box.style.cssText=`position:absolute;left:-99999px;top:0;width:${P.w}px;visibility:hidden`;
+  box.innerHTML=`<style>.mz .pp table{width:auto!important}</style><div class="mz">${html}</div>`;
+  document.body.appendChild(box);const t=box.querySelector(".pp table"),sec=box.querySelector(".pp");
+  const w=t?t.scrollWidth:0,h=sec?sec.scrollHeight:0;box.remove();
+  let scale=w?Math.min(1,P.w/w):1;if(scale>0.99)scale=1;return {orient,scale,pages:Math.max(1,Math.ceil(h*scale/P.h)),need:w,avail:P.w};
+}
+function kChoose(L,o,fmt){
+  if(fmt==="hoch"||fmt==="quer")return measureHTML(kPrintHTML(L,{...o,_zoom:1}),fmt);
+  const h=measureHTML(kPrintHTML(L,{...o,_zoom:1}),"hoch");if(h.scale>=0.9)return h;
+  const q=measureHTML(kPrintHTML(L,{...o,_zoom:1}),"quer");return q.scale>h.scale?q:h;
+}
+const KPO={key:true,dist:true,sig:false,alle:false};
+function openKPrint(list){
+  const many=list.length>1;let fmt="auto";const o={...KPO};
+  dialog(`<h2>${many?`Alle Auswertungen drucken · ${esc(Y().name)}`:`Drucken · ${esc(list[0].name)}`}</h2>
+  <p style="margin:0;color:var(--mut)">${many?`${list.length} Auswertungen in einem Druckauftrag, jede auf einer neuen Seite – praktisch zum Sichern als PDF.`:"Die Auswertung mit allen Punkten, Noten und Schnitten."} Im Druckdialog „Als PDF speichern“ wählen.</p>
+  <div class="row" style="display:flex;gap:14px;flex-wrap:wrap">${[["key","Notenschlüssel"],["dist","Notenverteilung"],["sig","Unterschriftszeile"],["alle","auch Zeilen ohne Eintrag"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-po="${k}" ${o[k]?"checked":""}>${l}</label>`).join("")}</div>
+  <div class="row" id="pfmt" style="align-items:center;gap:12px"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="px">Schließen</button><button class="btn pri" id="pgo">Drucken / als PDF speichern</button></div>`,d=>{
+    const plan=()=>{if(!many){const m=kChoose(list[0],o,fmt);return {orient:m.orient,ms:{[list[0].id]:m},worst:list[0]}}
+      let orient=fmt;const ms={};
+      if(orient==="auto"){const hs=list.map(L=>[L,measureHTML(kPrintHTML(L,{...o,_zoom:1}),"hoch")]);orient=hs.every(([,m])=>m.scale>=0.9)?"hoch":"quer";if(orient==="hoch")hs.forEach(([L,m])=>ms[L.id]=m)}
+      list.forEach(L=>{if(!ms[L.id])ms[L.id]=measureHTML(kPrintHTML(L,{...o,_zoom:1}),orient)});
+      return {orient,ms,worst:list.reduce((a,L)=>ms[L.id].scale<ms[a.id].scale?L:a,list[0])}};
+    const upd=()=>{const P=plan(),m=P.ms[P.worst.id];const n=pageNote({...m,orient:P.orient,pages:many?list.length:m.pages},fmt);
+      if(many)n.t=n.t.replace(/ · \d+ Seiten?$/,` · ${list.length} Seiten`);
+      d.querySelector("#pfmt").innerHTML=`<span class="note" style="color:var(--ink)">Seitenformat</span>${fmtButtons(fmt)}<span class="fitnote ${n.cls}">${n.t}</span>`;
+      d.querySelectorAll("[data-fmt]").forEach(b=>b.onclick=()=>{fmt=b.dataset.fmt;upd()});return P};
+    d.querySelectorAll("[data-po]").forEach(cb=>cb.onchange=()=>{o[cb.dataset.po]=cb.checked;KPO[cb.dataset.po]=cb.checked;upd()});
+    upd();
+    d.querySelector("#px").onclick=()=>d.close();
+    d.querySelector("#pgo").onclick=()=>{const P=plan();
+      $("#print").innerHTML=`<style>@page{size:A4 ${P.orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+list.map(L=>kPrintHTML(L,{...o,_zoom:P.ms[L.id].scale})).join("");
+      d.close();setTimeout(()=>window.print(),80)};
+  });
+}
+
+/* ---------- Export (Aufbau wie die persönliche Excel: Kopf Zeile 8, Daten ab Zeile 9) ---------- */
+function kMatrix(L){
+  const C=kCompute(L),pf=L.type==="pflege",de=L.type==="deutsch",en=L.type==="englisch";
+  const cells=new Map(),put=(r,c,v,s)=>cells.set(r+","+c,{v,s:s||0});
+  const dest=de?"Auswertung Deutsch":en?"Auswertung Englisch":"Auswertung Pflege",H=7,D0=8;
+  put(0,0,dest,8);
+  const blocks=["D9:K38 → nach D9 (A1–A8)"];
+  if(de)blocks.push("N9:N38 → nach N9 (Abzug Sprache)","P9:P38 → nach P9 (mdl. Note)");
+  if(en)blocks.push("N9:N38 → nach N9 (mdl. Note)");
+  if(pf)blocks.push("N9:N38 → nach N9 (mdl. Note)","O9:P38 → nach O9 (Pkt. KuK 1/2)");
+  put(1,0,`Export ${new Date().toLocaleDateString("de-DE")} – ${L.name}  |  In die Excel kopieren: ${blocks.join("; ")}. Blaue Spalten (Formeln) in der Excel nicht überschreiben – hier nur zur Kontrolle.`,2);
+  if(pf){["Einstellungen","Einzel","Gesamt"].forEach((t,i)=>put(2,1+i,t,1));
+    put(3,1,"Schulart",9);put(3,2,L.schulart,3);put(3,3,L.schulartG,3);put(4,1,"Gesamtpunktzahl",9);put(4,2,L.max,3);put(4,3,L.maxG,3);
+    put(5,1,"Punkte-Schrittweite",9);put(5,2,STEPN[L.step],3);put(5,3,STEPN[L.stepG],3);put(6,3,"Einzelwertung – mein Teil",1);put(6,14,"Gesamtwertung – KuK 1–3",1)}
+  else{put(3,1,"Schulart",9);put(3,2,L.schulart,3);put(4,1,"Gesamtpunktzahl",9);put(4,2,L.max,3);put(5,1,"Punkte-Schrittweite",9);put(5,2,STEPN[L.step],3)}
+  const hd=(c,t,s)=>put(H,c,t,s||1);
+  hd(0,"Nr.");hd(1,"Nachname");hd(2,"Vorname");for(let i=0;i<8;i++)hd(3+i,"A"+(i+1));hd(11,"Gesamtpunkte");hd(12,"Note / NP");
+  if(de){hd(13,"Abzug Sprache");hd(14,"Note final");hd(15,"mdl. Note",6)}
+  if(en)hd(13,"mdl. Note",6);
+  if(pf){hd(13,"mdl. Note",6);hd(14,"Pkt. KuK 1");hd(15,"Pkt. KuK 2");hd(16,"Einzelwertung (übernommen)");hd(17,"Pkt. gesamt");hd(18,"Note gesamt")}
+  const rr=x=>x==null?"":NR.round(x,2);
+  for(let i=0;i<Math.max(30,L.rows.length);i++){const R=D0+i,r=L.rows[i],c=C.rows[i];
+    put(R,0,i+1,4);put(R,1,r?r.k:"",5);put(R,2,r?r.v:"",5);for(let j=0;j<8;j++)put(R,3+j,r?r.a[j]:null,3);put(R,11,c?c.sum:"",4);put(R,12,c?rr(c.note):"",4);
+    if(de){put(R,13,r?r.abz:null,3);put(R,14,c?rr(c.fin):"",4);put(R,15,r?r.mdl:null,7)}
+    if(en)put(R,13,r?r.mdl:null,7);
+    if(pf){put(R,13,r?r.mdl:null,7);put(R,14,r?r.k1:null,3);put(R,15,r?r.k2:null,3);put(R,16,c?c.own:"",10);put(R,17,c?c.tot:"",4);put(R,18,c?rr(c.noteG):"",4)}}
+  if(de){const T=L.tools;hd(17,"Fehler pro Seite");put(8,17,"Seitenzahl",9);put(8,18,T.pages,3);put(9,17,"Fehler insgesamt",9);put(9,18,T.errors,3);
+    put(10,17,"Ø Fehler pro Seite",9);put(10,18,(NR.num(T.pages)!==null&&T.pages>0&&NR.num(T.errors)!==null)?NR.round(T.errors/T.pages,2):"",4)}
+  if(en){hd(15,"Berechnung Englisch");["Inhalt","Ausdruck","Korrektheit"].forEach((t,i)=>{put(8+i,15,t,9);put(8+i,16,L.tools.eng[i],3)})}
+  const widths=pf?[5.5,18,18,9,9,9,9,9,9,9,9,13,11,11,12,12,15,12,12]:de?[5.5,20,20,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,14,12,13,12,12,3,24,14]:[5.5,20,20,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,14,12,12,3,16,12];
+  const flat=[["Nr.","Nachname","Vorname",...Array.from({length:8},(_,i)=>"A"+(i+1)),"Gesamtpunkte","Note / NP"]];
+  if(de)flat[0].push("Abzug Sprache","Note final","mdl. Note");if(en)flat[0].push("mdl. Note");if(pf)flat[0].push("mdl. Note","Pkt. KuK 1","Pkt. KuK 2","Pkt. gesamt","Note gesamt");
+  L.rows.forEach((r,i)=>{const c=C.rows[i],row=[i+1,r.k,r.v||"",...r.a,c.sum,c.note];if(de)row.push(r.abz,c.fin,r.mdl);if(en)row.push(r.mdl);if(pf)row.push(r.mdl,r.k1,r.k2,c.tot,c.noteG);flat.push(row)});
+  return {cells,flat,widths,sheet:dest};
+}
+async function kExport(L,kind){
+  const M=kMatrix(L),safe=(L.name||"Auswertung").replace(/[^\wäöüÄÖÜß-]+/g,"_").slice(0,40),dt=new Date().toLocaleDateString("sv");
+  if(kind==="csv"){const qv=v=>v==null?"":typeof v==="number"?String(v).replace(".",","):/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+    download(new Blob(["﻿"+M.flat.map(r=>r.map(qv).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),`NotiQ_${safe}_${dt}.csv`);return}
+  if(!window.ExcelJS)return toast("Excel-Modul lädt noch …");
+  const wb=new ExcelJS.Workbook();wb.creator="NotiQ";const ws=wb.addWorksheet(M.sheet,{views:[{state:"frozen",xSplit:3,ySplit:8}]});
+  const fill=c=>({type:"pattern",pattern:"solid",fgColor:{argb:"FF"+c}}),bd={style:"thin",color:{argb:"FFA6A6A6"}},B={top:bd,left:bd,bottom:bd,right:bd};
+  const ST={0:{},1:{font:{bold:true,color:{argb:"FFFFFFFF"}},fill:fill("1F4E78"),border:B,alignment:{wrapText:true,vertical:"middle",horizontal:"center"}},2:{font:{color:{argb:"FF595959"},italic:true}},
+    3:{fill:fill("FFF2CC"),border:B},4:{fill:fill("DDEBF7"),border:B,alignment:{horizontal:"center"}},5:{fill:fill("FFE18B"),border:B},6:{font:{bold:true,color:{argb:"FFFFFFFF"}},fill:fill("8064A2"),border:B,alignment:{wrapText:true,vertical:"middle",horizontal:"center"}},
+    7:{fill:fill("E6DDF4"),border:B},8:{font:{bold:true,size:14,color:{argb:"FF1F4E78"}}},9:{font:{bold:true}},10:{fill:fill("9FC8E9"),border:B,alignment:{horizontal:"center"}}};
+  for(const [k,cell] of M.cells){const [r,c]=k.split(",").map(Number),x=ws.getCell(r+1,c+1);if(cell.v!==null&&cell.v!==undefined&&cell.v!=="")x.value=cell.v;
+    const s=ST[cell.s]||{};x.font={name:"Arial",size:10,...(s.font||{})};if(s.fill)x.fill=s.fill;if(s.border)x.border=s.border;if(s.alignment)x.alignment=s.alignment}
+  M.widths.forEach((w,i)=>ws.getColumn(i+1).width=w);ws.getRow(8).height=30;
+  const buf=await wb.xlsx.writeBuffer();download(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),`NotiQ_${safe}_${dt}.xlsx`);
 }
 
 /* ================== Notenbuch ================== */
@@ -507,6 +1262,11 @@ function dialog(html,onReady){
   const d=document.createElement("dialog");d.innerHTML=`<div class="dlg">${html}</div>`;document.body.appendChild(d);
   d.addEventListener("close",()=>d.remove());d.showModal();onReady&&onReady(d);return d;
 }
+function askYesNo(title,html,yes,danger=true){return new Promise(res=>{let done=false;
+  dialog(`<h2>${esc(title)}</h2><div style="color:var(--mut);line-height:1.55">${html}</div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="qn">Nein, abbrechen</button><button class="btn pri" id="qy" style="${danger?"background:var(--red);border-color:var(--red);color:var(--bg)":""}">${esc(yes)}</button></div>`,d=>{
+    d.querySelector("#qn").onclick=()=>{done=true;d.close();res(false)};d.querySelector("#qy").onclick=()=>{done=true;d.close();res(true)};
+    d.addEventListener("close",()=>{if(!done)res(false)});setTimeout(()=>d.querySelector("#qn").focus(),30)})})}
 function openManual(c,sid,p){
   const st=c.students.find(x=>x.id===sid),r=calc(st,c.set);
   const calcVal=p==="j"?r.zj:r["n"+p];const lbl=p==="j"?"Zeugnisnote":p+". Halbjahr";
@@ -543,7 +1303,10 @@ function openSettings(c){
    ${isNew?"<span></span>":`<button class="btn" id="sdel" style="color:var(--red)">Klasse löschen</button>`}
    <div class="row"><button class="btn" id="sx">Abbrechen</button><button class="btn pri" id="so">Speichern</button></div></div>`,d=>{
     d.querySelector("#sx").onclick=()=>d.close();
-    const del=d.querySelector("#sdel");if(del)del.onclick=()=>{if(confirm(`${c.name} mit allen Noten löschen?`)){Y().classes=Y().classes.filter(x=>x!==c);view.cls=Y().classes[0]?.id;save();d.close();render()}};
+    const del=d.querySelector("#sdel");if(del)del.onclick=async()=>{
+      const ng=c.students.reduce((a,st)=>a+Object.values(st.g).filter(num).length,0),nk=KL().filter(k=>k.cls===c.id).length;
+      if(!(await askYesNo(`${c.name} ${c.fach} löschen?`,`Die Klasse mit <b>${c.students.length} Schüler:innen und ${ng} Noten</b> wird aus dem Notenbuch entfernt. Das lässt sich nicht rückgängig machen.${nk?`<br><br>${nk} ausgewertete Arbeit${nk>1?"en bleiben":" bleibt"} unter <b>Korrektur</b> erhalten – von dort lassen sich die Noten wieder übertragen.`:""}`,"Ja, Klasse löschen")))return;
+      Y().classes=Y().classes.filter(x=>x!==c);view.cls=Y().classes[0]?.id;save();d.close();render();toast(`${c.name} gelöscht`)};
     d.querySelector("#so").onclick=()=>{
       const v=id=>d.querySelector(id).value;
       const ns={system:v("#ss"),ausgabe:v("#sa"),gew:Math.max(0,Math.min(100,+v("#sg")||50)),nKA:+v("#sk"),nM:+v("#sm"),tests:v("#st")==="ja",gfs:v("#sgfs")==="ja"};
@@ -564,8 +1327,12 @@ function openAppSettings(){
    <label>Kürzel auf Ausdrucken<input type="text" id="lt" value="${esc(DB.teacher)}"></label>
   </div>
   <p class="note" style="margin:0">Die Sperre greift, wenn in der eingestellten Zeit weder getippt noch geklickt wird. „Sperren“ unten links sperrt jederzeit sofort.</p>
+  <div id="biorow" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-weight:600">Entsperren mit ${bioLabel()}</b><span class="note" id="biost">${bioData()?"auf diesem Gerät eingerichtet":"wird geprüft …"}</span></span><button class="btn" id="biob">${bioData()?"Verwalten":"Einrichten"}</button></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="lx">Abbrechen</button><button class="btn pri" id="lok">Speichern</button></div>`,d=>{
     const sync=()=>{d.querySelector("#lm").disabled=d.querySelector("#lo").value==="0"};sync();d.querySelector("#lo").onchange=sync;
+    d.querySelector("#biob").onclick=()=>{if(DEMO)return toast("In der Demo nicht verfügbar");d.close();openBio()};
+    if(!bioData())bioAvailable().then(ok=>{const st=d.querySelector("#biost");if(!st)return;if(DEMO){st.textContent="in der Demo nicht verfügbar";return}
+      if(!ok){st.textContent="auf diesem Gerät oder in diesem Browser nicht verfügbar";d.querySelector("#biob").disabled=true}else st.textContent="Gesicht oder Fingerabdruck statt Passwort"});
     d.querySelector("#lx").onclick=()=>d.close();
     d.querySelector("#lok").onclick=()=>{DB.lock={on:d.querySelector("#lo").value==="1",min:+d.querySelector("#lm").value};
       Y().name=d.querySelector("#ly").value.trim()||Y().name;DB.teacher=d.querySelector("#lt").value.trim();save();bumpLock();d.close();render();
@@ -665,29 +1432,65 @@ function openPaste(c){
 /* ================== Export ================== */
 const TPL={
   zl:{t:"Zeugnisliste",d:"Hochformat · Name, Schnitte, Tendenz, Zeugnis, Bemerkung",o:{einzel:false,schnitte:true,spiegel:true,sig:true}},
-  en:{t:"Alle Einzelnoten",d:"Querformat · alle Noten beider Halbjahre plus Ergebnis",o:{einzel:true,schnitte:true,spiegel:false,sig:false}},
+  en:{t:"Alle Einzelnoten",d:"Hoch- oder Querformat · alle Noten beider Halbjahre plus Ergebnis",o:{einzel:true,schnitte:true,spiegel:false,sig:false}},
   eb:{t:"Einzelblatt pro Schüler:in",d:"Eine Seite je Person · z. B. für Elterngespräche",o:{einzel:true,schnitte:true,spiegel:false,sig:true}}
 };
+/* ---------- Seitenformat: messen statt raten ---------- */
+const PAGE={hoch:{w:703,h:1032},quer:{w:1032,h:703}}; // A4 minus 12 mm Rand, in px (96 dpi)
+function measurePrint(c,tpl,o,orient){
+  const P=PAGE[orient],box=document.createElement("div");
+  box.style.cssText=`position:absolute;left:-99999px;top:0;width:${P.w}px;visibility:hidden`;
+  box.innerHTML=`<style>.mz .pp table{width:auto!important}</style><div class="mz">${printHTML(c,tpl,{...o,_zoom:1})}</div>`;
+  document.body.appendChild(box);const t=box.querySelector("table"),sec=box.querySelector(".pp");
+  const w=t?t.scrollWidth:0,h=sec?sec.scrollHeight:0;box.remove();
+  let scale=w?Math.min(1,P.w/w):1;if(scale>0.99)scale=1;return {orient,scale,pages:Math.max(1,Math.ceil(h*scale/P.h)),need:w,avail:P.w};
+}
+function choosePage(c,tpl,o,fmt){
+  if(fmt==="hoch"||fmt==="quer")return measurePrint(c,tpl,o,fmt);
+  const h=measurePrint(c,tpl,o,"hoch");if(h.scale>=0.9)return h;
+  const q=measurePrint(c,tpl,o,"quer");return q.scale>h.scale+0.05||h.scale<0.9?q:h;
+}
+function pageNote(m,fmt){
+  const name=m.orient==="hoch"?"Hochformat":"Querformat",pct=Math.round(m.scale*100);
+  const pg=`${m.pages} Seite${m.pages>1?"n":""}`;
+  if(m.scale<0.75)return {cls:"bad",t:`${name}: Die Tabelle ist zu breit – nur auf ${pct} % verkleinert lesbar. ${m.orient==="hoch"?"Querformat empfohlen.":"Weniger Spalten wählen (z. B. ohne Schnitte)."}`};
+  if(m.scale<0.999)return {cls:m.scale<0.9?"warn":"ok",t:`${fmt==="auto"?"Empfehlung: ":""}${name} · ${m.scale<0.9?"":"leicht "}verkleinert auf ${pct} % · ${pg}${m.scale<0.9&&m.orient==="hoch"?" – im Querformat wäre die Schrift größer.":""}`};
+  return {cls:"ok",t:`${fmt==="auto"?"Empfehlung: ":""}${name} · passt in voller Größe · ${pg}`};
+}
+const FMTDEF={zl:"hoch",en:"auto"};
+const fmtButtons=(cur)=>`<span class="seg">${[["auto","Automatisch"],["hoch","Hochformat"],["quer","Querformat"]].map(([k,l])=>`<button type="button" class="${k===cur?"on":""}" data-fmt="${k}">${l}</button>`).join("")}</span>`;
 function openExport(c){
   let tpl="zl";
   dialog(`<h2>Export · ${esc(c.name)} ${esc(c.fach)}</h2>
   <div class="rubric">PDF-Vorlage</div>
   <div class="grid2" id="tpls">${Object.entries(TPL).map(([k,v])=>`<button class="tpl ${k===tpl?"on":""}" data-t="${k}"><b>${v.t}</b><span class="note">${v.d}</span></button>`).join("")}</div>
   <div class="row" id="opts"></div>
+  <div class="row" id="fmtrow" style="align-items:center;gap:12px"></div>
   <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
    <button class="btn" id="xl">${I.exp}Excel-Datei (.xlsx)</button>
    <div class="row"><button class="btn" id="ex">Schließen</button><button class="btn pri" id="pdf">Drucken / als PDF speichern</button></div>
   </div>
   <p class="note" style="margin:0">Tipp: Im Druckdialog „Als PDF speichern“ wählen. Leere Spalten (z. B. Bemerkung, KA 3) werden automatisch weggelassen.</p>`,d=>{
-    const opts=()=>{const o=TPL[tpl].o;d.querySelector("#opts").innerHTML=[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-o="${k}" ${o[k]?"checked":""}>${l}</label>`).join("")};
+    let fmt=FMTDEF[tpl];
+    const getO=()=>{const o={};d.querySelectorAll("[data-o]").forEach(x=>o[x.dataset.o]=x.checked);return o};
+    const fmtUpd=()=>{const r=d.querySelector("#fmtrow");if(tpl==="eb"){r.innerHTML="";return}
+      const m=choosePage(c,tpl,getO(),fmt),n=pageNote(m,fmt);
+      r.innerHTML=`<span class="note" style="color:var(--ink)">Seitenformat</span>${fmtButtons(fmt)}<span class="fitnote ${n.cls}">${n.t}</span>`;
+      r.querySelectorAll("[data-fmt]").forEach(b=>b.onclick=()=>{fmt=b.dataset.fmt;fmtUpd()})};
+    const opts=()=>{const o=TPL[tpl].o;d.querySelector("#opts").innerHTML=[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-o="${k}" ${o[k]?"checked":""}>${l}</label>`).join("");
+      d.querySelectorAll("[data-o]").forEach(x=>x.onchange=fmtUpd);fmtUpd()};
     opts();
-    d.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tpl=b.dataset.t;d.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));opts()});
+    d.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tpl=b.dataset.t;fmt=FMTDEF[tpl]||"hoch";d.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));opts()});
     d.querySelector("#ex").onclick=()=>d.close();
-    d.querySelector("#pdf").onclick=()=>{const o={};d.querySelectorAll("[data-o]").forEach(x=>o[x.dataset.o]=x.checked);buildPrint(c,tpl,o);setTimeout(()=>window.print(),50)};
+    d.querySelector("#pdf").onclick=()=>{const o=getO();buildPrint(c,tpl,o,fmt);setTimeout(()=>window.print(),50)};
     d.querySelector("#xl").onclick=()=>exportXlsx(c);
   });
 }
-function buildPrint(c,tpl,o){
+function buildPrint(c,tpl,o,fmt){
+  if(tpl==="eb"){$("#print").innerHTML=`<style>@page{size:A4 portrait;margin:12mm}</style>`+printHTML(c,tpl,o);return}
+  const m=choosePage(c,tpl,o,fmt||FMTDEF[tpl]);
+  $("#print").innerHTML=`<style>@page{size:A4 ${m.orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+printHTML(c,tpl,{...o,_zoom:m.scale})}
+function printHTML(c,tpl,o){
   const s=c.set,jahr=s.ausgabe==="Jahresschnitt",date=new Date().toLocaleDateString("de-DE");
   const keys=KEYS(s).filter(k=>c.students.some(st=>k.t==="vok"?num(calc(st,s).vok1)||num(calc(st,s).vok2):(num(st.g["1"+k.k])||num(st.g["2"+k.k]))));
   const rows=c.students.map(st=>({st,r:calc(st,s)}));
@@ -721,7 +1524,7 @@ function buildPrint(c,tpl,o){
       if(o.einzel)for(const hj of [1,2])keys.forEach((k,j)=>{const v=k.t==="vok"?r["vok"+hj]:st.g[hj+k.k];t+=`<td class="${j===0?"sp":""} ${B(v)}" ${k.t==="vok"?'style="font-style:italic"':""}>${k.t==="vok"?fmt2(v):fmtG(v)}</td>`});
       if(o.schnitte)t+=`<td class="sp" style="color:#5E6766">${fmt2(r.sj)}</td><td style="color:#5E6766">${fmt2(r.mj)}</td>`;
       t+=jahr?`<td class="t ${B(r.f1)}">${fmt2(r.f1)}</td>${o.schnitte?`<td class="${B(r.oj)}">${fmt2(r.oj)}</td>`:""}${zcell(r.fj,r.isManj)}${s.system==="Dezimal"?`<td class="z"><b>${fmtG(r.zjHalf)}</b></td>`:""}`:`<td>${fmt2(r.o1)}</td>${zcell(r.f1,r.isMan1)}<td>${fmt2(r.o2)}</td>${zcell(r.f2,r.isMan2)}`;
-      if(anyBem)t+=`<td class="l" style="color:#5E6766;font-size:8pt;white-space:normal">${esc(st.bem)}</td>`;
+      if(anyBem)t+=`<td class="l bem" style="color:#5E6766;font-size:8pt">${esc(st.bem)}</td>`;
       return `<tr>${t}</tr>`}).join("");
     const fin=rows.map(({r})=>jahr?r.fj:r.f2).filter(num);
     const sp=s.system==="NP"?[]:[1,2,3,4,5,6].map(n=>fin.filter(x=>Math.round(x)===n).length);
@@ -729,17 +1532,23 @@ function buildPrint(c,tpl,o){
     const foot=`<div class="foot">${o.spiegel&&sp.length?`<div><div class="pr" style="color:#3E5C5A;margin-bottom:4pt">NOTENSPIEGEL</div><div class="bars">${sp.map((n,i)=>`<div><i style="height:${Math.max(1,n/mx*28)}pt;${i>3?"background:#B8483A":""}"></i><b>${i+1}</b>${n}×</div>`).join("")}</div></div>`:"<div></div>"}
     <div style="display:flex;flex-direction:column;gap:4pt;align-items:flex-end"><div>Klassenschnitt <b>${fmt2(avg(fin))}</b> · nicht ausreichend <b style="color:#8E1B1B">${fin.filter(x=>isBad(x,s.system)).length}</b></div>
     ${rows.some(({r})=>r.isManj||r.isMan1||r.isMan2)?"<div>¹ pädagogisch festgelegt</div>":""}${o.sig?`<div class="sig" style="margin-top:14pt">Datum, Unterschrift</div>`:""}</div></div>`;
-    html=`<section class="pp">${head(tpl==="zl"?"ZEUGNISLISTE":"ALLE EINZELNOTEN",esc(c.name)+" "+esc(c.fach))}<table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table>${foot}</section>`;
+    html=`<section class="pp">${head(tpl==="zl"?"ZEUGNISLISTE":"ALLE EINZELNOTEN",esc(c.name)+" "+esc(c.fach))}<table${o._zoom&&o._zoom<0.999?` style="zoom:${o._zoom.toFixed(3)}"`:""}><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table>${foot}</section>`;
   }
-  const land=tpl==="en";
-  $("#print").innerHTML=`<style>@page{size:A4 ${land?"landscape":"portrait"};margin:12mm}</style>`+html;
+  return html;
 }
 
 /* ---------- Excel mit Formeln ---------- */
 async function exportXlsx(c){
   if(!window.ExcelJS){toast("Excel-Modul lädt noch …");return}
-  const s=c.set,wb=new ExcelJS.Workbook();wb.creator="NotiQ";
-  const ws=wb.addWorksheet((c.name+" "+short(c.fach)).replace(/[\\/?*\[\]:]/g,"-").slice(0,31),{views:[{state:"frozen",xSplit:3,ySplit:6}]});
+  const wb=new ExcelJS.Workbook();wb.creator="NotiQ";
+  await addSheet(wb,c);
+  const buf=await wb.xlsx.writeBuffer();
+  download(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),`NotiQ_${c.name.replace(/\W+/g,"-")}_${short(c.fach)}.xlsx`);
+}
+async function addSheet(wb,c){
+  const s=c.set;
+  let sn=(c.name+" "+short(c.fach)).replace(/[\\/?*\[\]:]/g,"-").slice(0,31).trim(),k=2;while(wb.getWorksheet(sn))sn=sn.slice(0,28)+" "+(k++);
+  const ws=wb.addWorksheet(sn,{views:[{state:"frozen",xSplit:3,ySplit:6}]});
   const F={name:"Aptos",size:10};
   const fill=c=>({type:"pattern",pattern:"solid",fgColor:{argb:"FF"+c}});
   const keys=KEYS(s);
@@ -802,8 +1611,6 @@ async function exportXlsx(c){
     Object.keys(pos).filter(k=>/^[12](ka|gfs|t|m)\d?$/.test(k)||/^man/.test(k)).forEach(id=>{const col=L(pos[id]);for(let r=hr+1;r<=last;r++)ws.getCell(col+r).dataValidation={...dv,allowBlank:true,showErrorMessage:true,errorTitle:"Ungültige Note",error:s.system==="NP"?"Bitte ganze NP von 0 bis 15.":"Bitte eine Note von 1 bis 6."}});
   }
   await ws.protect("",{formatColumns:true,formatRows:true,selectLockedCells:true,selectUnlockedCells:true});
-  const buf=await wb.xlsx.writeBuffer();
-  download(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),`NotiQ_${c.name.replace(/\W+/g,"-")}_${short(c.fach)}.xlsx`);
 }
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
@@ -823,6 +1630,61 @@ function openBackup(fromLock){
         if(!fromLock&&!confirm("Aktuelle Daten in diesem Browser durch die Sicherung ersetzen?"))return;
         DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);d.close();start();toast("Sicherung geladen")}catch(err){d.querySelector("#be").textContent="Passwort falsch oder Datei beschädigt."}}};
   });
+}
+
+/* ================== Sammel-Export ================== */
+let XS={sel:null,tpl:"zl",o:null,fmt:"hoch"};
+function renderExport(){
+  const y=Y();if(!XS.sel||XS.year!==y.id){XS.sel=new Set(y.classes.filter(c=>c.students.length).map(c=>c.id));XS.year=y.id}
+  if(!XS.o)XS.o={...TPL[XS.tpl].o};
+  const cls=y.classes;
+  $("#content").innerHTML=`<div class="head"><div><div class="rubric">Export · Schuljahr ${esc(y.name)}</div><h1>Mehrere Klassen auf einmal</h1>
+    <p class="note" style="margin:0">Für Notenkonferenzen: Klassen auswählen, Vorlage wählen, alles in einem Druckauftrag oder einer Excel-Datei.</p></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start">
+   <section style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="rubric">1 · Klassen</div><span><button class="btn ghost" id="xa" style="padding:4px 6px">alle</button><button class="btn ghost" id="xn" style="padding:4px 6px">keine</button></span></div>
+    <div style="border:1px solid var(--line);border-radius:4px">${cls.map(c=>`<label style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;${c.students.length?"":"opacity:.5"}"><input type="checkbox" data-x="${c.id}" ${XS.sel.has(c.id)?"checked":""} ${c.students.length?"":"disabled"}><b style="font-weight:600;min-width:80px">${esc(c.name)}</b><span style="color:var(--mut);flex:1">${esc(c.fach)}</span><span class="note">${c.students.length?c.students.length+" SuS":"leer"}</span></label>`).join("")}</div>
+   </section>
+   <section style="display:flex;flex-direction:column;gap:10px">
+    <div class="rubric">2 · Vorlage</div>
+    <div class="grid2" style="grid-template-columns:1fr">${Object.entries(TPL).map(([k,v])=>`<button class="tpl ${k===XS.tpl?"on":""}" data-t="${k}"><b>${v.t}</b><span class="note">${v.d}</span></button>`).join("")}</div>
+    <div class="row" style="display:flex;gap:14px;flex-wrap:wrap">${[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" data-o="${k}" ${XS.o[k]?"checked":""}>${l}</label>`).join("")}</div>
+    <div id="xfmt" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
+    <div class="rubric" style="margin-top:8px">3 · Ausgabe</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="xp">Drucken / als PDF speichern</button><button class="btn" id="xx">${I.exp}Excel-Datei (ein Blatt je Klasse)</button></div>
+    <p class="note" id="xinfo" style="margin:0"></p>
+   </section>
+  </div>`;
+  const plan=()=>{const l=cls.filter(c=>XS.sel.has(c.id));if(XS.tpl==="eb"||!l.length)return null;
+    let orient=XS.fmt;const ms={};
+    if(orient==="auto"){const hs=l.map(c=>[c,measurePrint(c,XS.tpl,XS.o,"hoch")]);orient=hs.every(([,m])=>m.scale>=0.9)?"hoch":"quer";
+      if(orient==="hoch")hs.forEach(([c,m])=>ms[c.id]=m)}
+    l.forEach(c=>{if(!ms[c.id])ms[c.id]=measurePrint(c,XS.tpl,XS.o,orient)});
+    const worst=l.reduce((a,c)=>ms[c.id].scale<ms[a.id].scale?c:a,l[0]);return {orient,ms,worst,l}};
+  const info=()=>{const n=XS.sel.size,sus=cls.filter(c=>XS.sel.has(c.id)).reduce((a,c)=>a+c.students.length,0);
+    $("#xinfo").textContent=n?`${n} Klasse${n>1?"n":""} · ${sus} Schüler:innen · ${XS.tpl==="eb"?sus+" Seiten (je Person eine)":"jede Klasse beginnt auf einer neuen Seite"}`:"Bitte mindestens eine Klasse auswählen.";
+    const f=$("#xfmt");if(XS.tpl==="eb"){f.innerHTML="";return}
+    const P=plan();let note={cls:"ok",t:""};
+    if(P){const m=P.ms[P.worst.id],name=P.orient==="hoch"?"Hochformat":"Querformat",pct=Math.round(m.scale*100);
+      note=m.scale<0.75?{cls:"bad",t:`${name}: ${P.worst.name} ist zu breit (nur ${pct} %). ${P.orient==="hoch"?"Querformat empfohlen.":"Weniger Spalten wählen."}`}
+        :m.scale<0.999?{cls:m.scale<0.9?"warn":"ok",t:`${XS.fmt==="auto"?"Empfehlung: ":""}${name} für alle · ${P.worst.name} ${m.scale<0.9?"":"leicht "}verkleinert (${pct} %)`}
+        :{cls:"ok",t:`${XS.fmt==="auto"?"Empfehlung: ":""}${name} für alle · alles in voller Größe`};
+      if(XS.fmt==="auto"&&P.orient==="quer")note.t+=` · Querformat, weil ${P.l.filter(c=>measurePrint(c,XS.tpl,XS.o,"hoch").scale<0.9).map(c=>c.name).join(", ")} im Hochformat nicht passt`}
+    f.innerHTML=`<span class="note" style="color:var(--ink)">Seitenformat</span>${fmtButtons(XS.fmt)}${note.t?`<span class="fitnote ${note.cls}">${note.t}</span>`:""}`;
+    f.querySelectorAll("[data-fmt]").forEach(b=>b.onclick=()=>{XS.fmt=b.dataset.fmt;info()})};
+  info();
+  document.querySelectorAll("[data-x]").forEach(cb=>cb.onchange=()=>{cb.checked?XS.sel.add(cb.dataset.x):XS.sel.delete(cb.dataset.x);info()});
+  $("#xa").onclick=()=>{cls.filter(c=>c.students.length).forEach(c=>XS.sel.add(c.id));renderExport()};
+  $("#xn").onclick=()=>{XS.sel.clear();renderExport()};
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{XS.tpl=b.dataset.t;XS.o={...TPL[XS.tpl].o};XS.fmt=FMTDEF[XS.tpl]||"hoch";renderExport()});
+  document.querySelectorAll("[data-o]").forEach(cb=>cb.onchange=()=>{XS.o[cb.dataset.o]=cb.checked;info()});
+  const chosen=()=>cls.filter(c=>XS.sel.has(c.id));
+  $("#xp").onclick=()=>{const l=chosen();if(!l.length)return toast("Keine Klasse ausgewählt");
+    const P=plan();
+    $("#print").innerHTML=`<style>@page{size:A4 ${P&&P.orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+l.map(c=>printHTML(c,XS.tpl,{...XS.o,_zoom:P?P.ms[c.id].scale:1})).join("");setTimeout(()=>window.print(),50)};
+  $("#xx").onclick=async()=>{const l=chosen();if(!l.length)return toast("Keine Klasse ausgewählt");if(!window.ExcelJS)return toast("Excel-Modul lädt noch …");
+    const wb=new ExcelJS.Workbook();wb.creator="NotiQ";for(const c of l)await addSheet(wb,c);
+    const buf=await wb.xlsx.writeBuffer();download(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),`NotiQ_${y.name.replace(/\W+/g,"-")}_${l.length}_Klassen.xlsx`)};
 }
 
 /* ================== Schüler:innen verwalten ================== */
@@ -845,9 +1707,9 @@ function openStudents(c){
     d.querySelectorAll(".prev input").forEach(()=>{});draw(d);
     d.querySelector("#sa").onclick=()=>{rows.push({id:null,n:"",v:"",del:false});draw(d);const ins=d.querySelectorAll('[data-k="n"]');ins[ins.length-1].focus()};
     d.querySelector("#sx").onclick=()=>d.close();
-    d.querySelector("#so").onclick=()=>{
+    d.querySelector("#so").onclick=async()=>{
       const gone=rows.filter(r=>r.del);
-      if(gone.length&&!confirm(`${gone.length} Schüler:in(nen) mit allen Noten dieser Klasse entfernen?`))return;
+      if(gone.length&&!(await askYesNo(`${gone.length} Schüler:in${gone.length>1?"nen":""} entfernen?`,`${gone.map(g=>esc(g.n+", "+g.v)).join("<br>")}<br><br>Alle Noten dieser Person${gone.length>1?"en":""} in dieser Klasse werden gelöscht. Ausgewertete Arbeiten unter <b>Korrektur</b> bleiben erhalten.`,"Ja, entfernen")))return;
       const next=[];
       for(const r of rows){if(r.del)continue;const n=r.n.trim(),v=r.v.trim();if(!n&&!v)continue;
         if(r.id){const st=c.students.find(x=>x.id===r.id);st.n=n;st.v=v;next.push(st)}else next.push(newStudent(n,v))}
@@ -1003,13 +1865,20 @@ function startDemo(){
   const pick=n=>y.classes.find(c=>c.name===n);
   ["GG1","SG1","JG1","3BFP1/1"].forEach(n=>{const c=pick(n);if(c)demo(c)});
   const old={id:uid(),name:"2025/26",locked:true,classes:[newClass("11a","Englisch",{tests:true})]};demo(old.classes[0]);
-  DB.years.unshift(old);DB.cur=y.id;
+  DB.years.unshift(old);DB.cur=y.id;demoKorr(y,pick("GG1"));
   DB.timer={on:false,view:"big",total:24,stack:6,min:12,done:5,cur:null,vol:.4,tickS:"uhr",endS:"klingel",label:"GG1 E · KA 2"};
   view={mode:"buch",cls:pick("GG1").id,showTests:false};
   start();
 }
 
 /* ================== Beispieldaten ================== */
+function demoKorr(y,c){
+  const L=newKorr("GG1 E · KA 2","englisch",[...c.students].sort((a,b)=>a.n.localeCompare(b.n,"de")).map(s=>kRow(s.n,s.v,s.id)),c.id);
+  L.max=60;L.nA=6;L.tasks=[3,6];let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mx=[12,10,8,10,10,10];
+  L.rows.forEach((r,i)=>{const lv=.35+rnd()*.6;const done=i<9?6:i<11?3:0;for(let j=0;j<done;j++)r.a[j]=Math.round(mx[j]*Math.min(1,lv+(rnd()-.5)*.25)*2)/2;if(i%3===0)r.mdl=Math.round((1.5+rnd()*2.5)*4)/4});
+  L.tools.eng=[7,6,10];L.target={cid:c.id,key:"1ka2"};L.clsName=c.name;L.clsFach=c.fach;y.korr=[L];c.students.forEach(st=>delete st.g["1ka2"]);
+}
 function demo(c){
   const N=[["Albers","Mia"],["Arslan","Deniz"],["Becker","Jonas"],["Brandt","Lina"],["Çelik","Emre"],["Demir","Elif"],["Engel","Paul"],["Fischer","Lukas"],["Franke","Sophie"],["Gärtner","Noah"],["Hoffmann","Lea"],["Keller","Tim"]];
   let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
