@@ -15,12 +15,12 @@
 :root{
   --pet:#3E5C5A;--pet-2:#2E4644;--pet-l:#EEF3F2;--hon:#9A6A12;--hon-l:#FCEFCF;--hon-b:#E7B44F;--hj2:#7FB3AA;
   --ink:#1E2524;--mut:#5E6766;--faint:#8A9291;--line:#E1E6E5;--line2:#C9D0CF;--bg:#FFFFFF;--bg2:#F6F8F7;
-  --red:#8E1B1B;--red-l:#F7E3E0;--warn:#7A4A00;--warn-l:#FFE7C2;--on-pet:#FFFFFF;--inp:#FFFFFF;--icon-bg:#FCEFCF;
+  --red:#8E1B1B;--red-l:#F7E3E0;--warn:#7A4A00;--warn-l:#FFE7C2;--on-pet:#FFFFFF;--inp:#FFFFFF;--icon-bg:#FCEFCF;--row:#E6F0EE;--row-h:#F3F7F6;
 }
 [data-theme="dark"]{
   --pet:#7FB3AA;--pet-2:#9CC7BF;--pet-l:#1C2A29;--hon:#E7B44F;--hon-l:#2E2716;--hon-b:#E7B44F;--hj2:#7FB3AA;
   --ink:#E6ECEB;--mut:#A3AEAD;--faint:#7D8988;--line:#273130;--line2:#3A4645;--bg:#121817;--bg2:#171E1D;
-  --red:#FF9C94;--red-l:#3A1B1A;--warn:#FFD08A;--warn-l:#3A2C12;--on-pet:#0C1514;--inp:#182120;--icon-bg:#1C2A29;
+  --red:#FF9C94;--red-l:#3A1B1A;--warn:#FFD08A;--warn-l:#3A2C12;--on-pet:#0C1514;--inp:#182120;--icon-bg:#1C2A29;--row:#1F2E2C;--row-h:#19221F;
 }
 *{box-sizing:border-box}
 .wm{font-weight:700;letter-spacing:-.02em;line-height:1;display:inline-flex;align-items:center;gap:.06em;color:var(--ink)}
@@ -110,6 +110,12 @@ dialog::backdrop{background:rgba(10,15,15,.45)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:4px;font-size:13px;z-index:50}
 .placeholder{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px;max-width:760px}
 @media (max-width:820px){.app{flex-direction:column}nav.side{position:static;height:auto;flex:none;width:100%;border-right:none;border-bottom:1px solid var(--line);gap:12px}main{width:100%}.clist{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}.clist .rubric{width:100%}.clist .cls{width:auto;border-left:none;border:1px solid var(--line2);border-radius:3px;padding:5px 9px}.clist .cls span{display:none}.navs{flex-direction:row!important}.status{margin-top:4px}.content{padding:0 14px 20px}}
+/* ---------- aktive Zeile ---------- */
+.g tbody tr:hover td{background:var(--row-h)}
+.g tbody tr:focus-within td{background:var(--row)}
+.g tbody tr:focus-within td.name{box-shadow:inset 3px 0 0 var(--pet)}
+.g tbody tr:focus-within td.name .nm{color:var(--pet)}
+.g tbody tr:focus-within td.tend{background:var(--hon-l);box-shadow:inset 0 0 0 999px rgba(62,92,90,.08)}
 /* ---------- Korrektur-Timer ---------- */
 .tmr{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--bg);border:1px solid var(--line2);border-radius:10px;box-shadow:0 14px 40px -16px rgba(10,30,28,.45);color:var(--ink)}
 .tmr.mini{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;font-size:13px}
