@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotiQ – das verschlüsselte Notenbuch für Lehrkräfte</title>
+<meta name="description" content="NotiQ ist ein verschlüsseltes Notenbuch für Lehrkräfte: Noten eintragen, Schnitte und Tendenzen automatisch berechnen, Zeugnislisten drucken und nach Excel exportieren – direkt im Browser, ohne Server.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
+:root{--pet:#3E5C5A;--pet-d:#2E4644;--hon:#E7B44F;--hon-t:#9A6A12;--hon-l:#FCEFCF;--ink:#1E2524;--mut:#5E6766;--line:#DCE1E0;--bg:#FFFFFF;--bg2:#F4F6F5;--on-pet:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--pet:#7FB3AA;--pet-d:#9CC7BF;--hon-t:#E7B44F;--hon-l:#2E2716;--ink:#E6ECEB;--mut:#A3AEAD;--line:#2A3534;--bg:#121817;--bg2:#171F1E;--on-pet:#0C1514}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.rub{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--hon-t)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.1}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;letter-spacing:-.005em}
+p{margin:0}
+.wm{font-weight:700;letter-spacing:-.03em;line-height:1;display:inline-flex;align-items:center;gap:.06em}
+.wm b{background:var(--pet);color:var(--on-pet);border-radius:.14em;padding:.04em .14em .07em;position:relative;font-weight:700}
+.wm b i{position:absolute;top:0;right:0;width:.28em;height:.28em;background:var(--hon);border-radius:0 .14em 0 .28em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--pet);min-height:48px}
+.btn.pri{background:var(--pet);color:var(--on-pet)}
+.btn:focus-visible{outline:3px solid var(--hon);outline-offset:2px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 24px 60px -28px rgba(20,40,38,.35)}
+</style>
+</head>
+<body>
+
+<style>
+.top{height:5px;background:var(--pet)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px;flex-wrap:wrap}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mut)}
+.nav nav a:hover{color:var(--ink)}
+.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.hero .t{display:flex;flex-direction:column;gap:22px;max-width:760px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04}
+.hero h1 em{font-style:normal;color:var(--pet)}
+.hero .lead{font-size:20px;color:var(--mut);max-width:640px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.band{background:var(--pet);color:var(--on-pet);margin-top:-120px;padding:150px 0 44px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+.facts div{display:flex;flex-direction:column;gap:2px;border-top:2px solid var(--hon);padding-top:12px}
+.facts b{font-size:25px;line-height:1.15;white-space:nowrap}
+.facts span{font-size:14.5px;opacity:.85}
+</style>
+<div class="top"></div>
+<header class="wrap nav">
+  <span class="wm" style="font-size:28px" aria-label="NotiQ">Not<b>iQ<i></i></b></span>
+  <nav aria-label="Seitennavigation"><a href="#funktionen">Funktionen</a><a href="#timer">Korrektur-Timer</a><a href="#datenschutz">Datenschutz</a><a href="#start">Loslegen</a><a href="index.html">App öffnen</a></nav>
+</header>
+
+<section class="wrap hero">
+  <div class="t">
+    <div class="rub">Das Notenbuch für Lehrkräfte</div>
+    <h1>Noten eintragen.<br><em>Den Rest rechnet NotiQ.</em></h1>
+    <p class="lead">Alle Klassen eines Schuljahres in einer klaren Übersicht: Klassenarbeiten, GFS, Vokabeltests und mündliche Noten. Schnitte, Tendenzen und Zeugnisnoten stehen sofort da, genau nach deinen Regeln. Verschlüsselt und direkt in deinem Browser.</p>
+    <div class="cta"><a class="btn pri" href="index.html">NotiQ öffnen</a><a class="btn" href="https://github.com/robert-wlr/NotiQ">Auf GitHub ansehen</a></div>
+  </div>
+  <div class="shot" style="position:relative;z-index:1"><img src="assets/screenshot-notenbuch.png" width="2160" height="1050" alt="NotiQ: Notenbuch der Klasse GG1 Englisch mit Einzelnoten beider Halbjahre, honigfarbener Tendenzspalte und Zeugnis-Plaketten"></div>
+</section>
+<section class="band">
+  <div class="wrap facts">
+    <div><b>0 Server</b><span>Deine Daten verlassen den Browser nicht, solange du sie nicht selbst sicherst.</span></div>
+    <div><b>AES-256</b><span>Alles ist mit deinem Passwort verschlüsselt, auch die Sicherungsdatei.</span></div>
+    <div><b>3 Notensysteme</b><span>Viertelnoten, Dezimalnoten und Notenpunkte, pro Klasse einstellbar.</span></div>
+    <div><b>1 Klick</b><span>bis zur druckfertigen Zeugnisliste oder zur Excel-Datei mit echten Formeln.</span></div>
+    <div><b>Timer inklusive</b><span>Der Korrektur-Timer läuft gleich neben dem Notenbuch mit.</span></div>
+  </div>
+</section>
+
+<style>
+.feat{padding-top:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center}
+.feat .tx{display:flex;flex-direction:column;gap:16px}
+.feat .tx p{color:var(--mut);font-size:18px}
+.feat ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.feat li{padding-left:22px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--hon)}
+.feat.rev .tx{order:2}
+@media (max-width:900px){.feat.rev .tx{order:0}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+</style>
+<main id="funktionen">
+<section class="wrap feat">
+  <div class="tx">
+    <div class="rub">Rechnet, wie du rechnest</div>
+    <h2>Tendenz, Zeugnisnote, fertig.</h2>
+    <p>Schriftlich und mündlich gewichtest du pro Klasse, wie du willst. NotiQ mittelt am Jahresende alle Noten neu und rundet nach klaren Regeln. Wo du pädagogisch anders entscheidest, legst du die Note selbst fest: NotiQ warnt bei einer Abweichung und markiert sie sichtbar.</p>
+    <ul>
+      <li>Tendenz im 1. Halbjahr als Viertelnote, Zeugnisnote glatt</li>
+      <li>Kursstufe: jedes Halbjahr einzeln in Notenpunkten</li>
+      <li>Dezimalnoten mit zusätzlicher halber Note, z. B. für die Pflege</li>
+      <li>Nicht Ausreichendes leuchtet rot, bis in die Schnitte</li>
+    </ul>
+  </div>
+  <div class="shot"><img src="assets/screenshot-manuell.png" width="2160" height="1050" alt="Dialog zum manuellen Festlegen einer Zeugnisnote mit Warnhinweis bei Abweichung von der Rundung" loading="lazy"></div>
+</section>
+
+<section class="wrap feat rev">
+  <div class="tx">
+    <div class="rub">Aus Excel einfügen</div>
+    <h2>Die ganze Klasse in zehn Sekunden.</h2>
+    <p>Namensliste in Excel markieren, kopieren, in NotiQ einfügen. Du ordnest jede Spalte mit einem Klick zu, auch Noten ganzer Klassenarbeiten. Namen, die schon da sind, erkennt NotiQ und trägt nur die neuen Werte ein.</p>
+    <ul>
+      <li>„Nachname, Vorname“ in einer Spalte? Wird automatisch getrennt.</li>
+      <li>Ungültige Werte werden gemeldet statt still übernommen.</li>
+      <li>„2-“ wird zu 2,25 und „2+“ zu 1,75, ganz ohne Nachdenken.</li>
+    </ul>
+  </div>
+  <div class="shot"><img src="assets/screenshot-einfuegen.png" width="2160" height="1050" alt="Einfügen aus Excel: Vorschau der eingefügten Zeilen mit Auswahlfeldern für jede Spalte" loading="lazy"></div>
+</section>
+
+<section class="wrap feat">
+  <div class="tx">
+    <div class="rub">Export</div>
+    <h2>Druckreif. Auch für die Notenkonferenz.</h2>
+    <p>Drei typografisch saubere Vorlagen, die du vor dem Druck anpasst: die Zeugnisliste im Hochformat, alle Einzelnoten im Querformat und ein Einzelblatt pro Schüler:in für Elterngespräche. Leere Spalten fallen automatisch weg.</p>
+    <ul>
+      <li>Notenspiegel, Klassenschnitt und Unterschriftszeile auf Wunsch</li>
+      <li>Excel-Export mit echten Formeln, Eingabefeldern und roter Markierung</li>
+      <li>Bemerkungen erscheinen nur, wenn es welche gibt</li>
+    </ul>
+  </div>
+  <div class="duo">
+    <div class="shot"><img src="assets/pdf-zeugnisliste.png" width="911" height="911" alt="PDF-Zeugnisliste im Hochformat mit Tendenzspalte, Zeugnis-Plaketten und Notenspiegel" loading="lazy"></div>
+    <div class="shot"><img src="assets/pdf-einzelblatt.png" width="911" height="911" alt="PDF-Einzelblatt einer Schülerin mit allen Noten beider Halbjahre und Linien für Gesprächsnotizen" loading="lazy"></div>
+  </div>
+</section>
+
+</main>
+<style>
+.pomo{margin-top:110px;background:var(--hon-l);padding:88px 0}
+.pomo .head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end;margin-bottom:40px}
+.pomo .head p{color:var(--mut);font-size:18px}
+.pomo .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:32px;align-items:start}
+.pomo figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.pomo figure .shot{max-width:320px}
+.pomo figcaption{font-size:15px;color:var(--mut);line-height:1.5}
+.pomo figcaption b{color:var(--ink);display:block;font-size:16px}
+.pomo .bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);padding-top:28px}
+.pomo .bar .shot{border-radius:10px;max-width:320px}
+</style>
+<section class="pomo" id="timer">
+  <div class="wrap">
+    <div class="head">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="rub">Neu · Korrektur-Timer</div>
+        <h2>Der Stapel schrumpft. Du siehst es.</h2>
+      </div>
+      <p>Korrigieren mit System: Du legst fest, wie viele Arbeiten es sind, wie viele in einen Stapel gehören und wie viel Zeit jede bekommt. NotiQ startet die Uhr, hakt ab, schickt dich nach jedem Stapel in die Pause und sagt dir jederzeit, wie lange es noch dauert.</p>
+    </div>
+    <div class="shot"><img src="assets/timer-angedockt.png" width="2160" height="1050" alt="Korrektur-Timer rechts angedockt neben dem Notenbuch: 7:46 Minuten für Arbeit 9 von 24, Stapel 2 von 4, Restzeit 3 Stunden 8 Minuten" loading="lazy"></div>
+    <div class="trio">
+      <figure><div class="shot"><img src="assets/timer-fenster.png" width="450" height="426" alt="Timer als schwebendes Fenster mit großer Restzeit, Stapelpunkten und Knopf „Arbeit fertig“" loading="lazy"></div>
+        <figcaption><b>Schwebend, angedockt oder winzig</b>Als Fenster unten rechts, als feste Spalte neben dem Notenbuch oder als schmale Leiste. Du entscheidest, wie viel Platz er bekommt.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/timer-pause.png" width="450" height="426" alt="Pausen-Hinweis nach einem geschafften Stapel" loading="lazy"></div>
+        <figcaption><b>Pausen, die wirklich passieren</b>Nach jedem Stapel ein kurzes Durchatmen mit Motivation und Restzeit. Läuft eine Arbeit länger, zählt NotiQ ehrlich als Überzeit weiter.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/timer-klaenge.png" width="450" height="663" alt="Klangauswahl: Uhrticken, Klicken, Lagerfeuer-Knacken, braunes Rauschen und vier Endsignale" loading="lazy"></div>
+        <figcaption><b>Klang nach Laune</b>Uhrticken, Klicken, Lagerfeuer-Knacken oder warmes Rauschen für die Konzentration. Am Ende eine Rezeptionsklingel, ein Gong, ein Beep oder, für gute Laune, die Clowns-Tröte.</figcaption></figure>
+    </div>
+    <div class="bar">
+      <div class="shot"><img src="assets/timer-mini.png" width="468" height="63" alt="Minimierte Timer-Leiste mit Restzeit, Arbeit 9 von 24 und Steuerknöpfen" loading="lazy"></div>
+      <span style="color:var(--mut);font-size:15px;flex:1;min-width:240px">Minimiert bleibt nur das Wichtigste: Zeit, Arbeit 9/24, Pause, fertig. Und der Stand ist gespeichert, auch wenn du NotiQ zwischendurch schließt.</span>
+    </div>
+  </div>
+</section>
+<main>
+<section class="wrap feat rev">
+  <div class="tx">
+    <div class="rub">Tag und Nacht</div>
+    <h2>Korrigieren bis spät? Bitte dunkel.</h2>
+    <p>NotiQ folgt deinem System oder schaltet per Klick zwischen hell und dunkel. Petrol und Honig bleiben auch nachts erkennbar, und Rot bleibt Rot.</p>
+  </div>
+  <div class="shot"><img src="assets/screenshot-dunkel.png" width="2160" height="1050" alt="NotiQ im dunklen Design" loading="lazy"></div>
+</section>
+</main>
+
+<style>
+.priv{margin-top:110px;background:var(--bg2);padding:88px 0}
+.priv .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center}
+.priv .tx{display:flex;flex-direction:column;gap:16px}
+.priv .tx p{color:var(--mut);font-size:18px}
+.mob{display:flex;gap:20px;align-items:flex-end;justify-content:center}
+.mob .shot:first-child{flex:0 0 32%}
+.mob .shot:last-child{flex:1}
+</style>
+<section class="priv" id="datenschutz">
+  <div class="wrap g">
+    <div class="mob">
+      <div class="shot"><img src="assets/screenshot-mobil.png" width="600" height="1290" alt="NotiQ auf dem Smartphone" loading="lazy"></div>
+      <div class="shot"><img src="assets/screenshot-einstellungen.png" width="2160" height="1050" alt="App-Einstellungen mit automatischer Sperre und einstellbarer Zeit" loading="lazy"></div>
+    </div>
+    <div class="tx">
+      <div class="rub">Datenschutz zuerst</div>
+      <h2>Schülerdaten gehören nicht in fremde Hände.</h2>
+      <p>NotiQ hat keinen Server, kein Konto, kein Tracking. Namen und Noten werden mit deinem Passwort verschlüsselt und nur in deinem Browser gespeichert. Die Sperre greift automatisch, wann du willst, oder gar nicht.</p>
+      <p>Für den Gerätewechsel lädst du eine verschlüsselte Sicherung herunter und legst sie z. B. in OneDrive, Google Drive oder Dropbox ab. Ohne dein Passwort ist sie wertlos.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.more{padding-top:96px;display:flex;flex-direction:column;gap:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid div{background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:6px}
+.grid b{font-size:16.5px}
+.grid span{color:var(--mut);font-size:15px;line-height:1.5}
+</style>
+<section class="wrap more">
+  <div style="display:flex;flex-direction:column;gap:10px"><div class="rub">Und außerdem</div><h2>Die vielen kleinen Dinge, die Zeit sparen.</h2></div>
+  <div class="grid">
+    <div><b>Vokabeltests</b><span>Bis zu drei pro Halbjahr. Ihr Schnitt zählt automatisch wie eine Klassenarbeit.</span></div>
+    <div><b>Flexible Spalten</b><span>1 bis 4 Klassenarbeiten und mündliche Noten je Halbjahr. Es gibt nur so viele Spalten, wie du brauchst.</span></div>
+    <div><b>Bemerkungen</b><span>Kurze Notiz pro Schüler:in, auf Wunsch mit auf der Liste.</span></div>
+    <div><b>Tastatur zuerst</b><span>Mit Enter geht es zur nächsten Zeile. Eine ganze Klassenarbeit ist in einer Minute eingetragen.</span></div>
+    <div><b>Installierbar</b><span>Auf dem Home-Bildschirm wird NotiQ zur App und läuft auch offline.</span></div>
+    <div><b>Sicherung zum Mitnehmen</b><span>Eine verschlüsselte Datei, die du überall ablegen und auf jedem Gerät wieder öffnen kannst.</span></div>
+    <div><b>Sperre nach Wunsch</b><span>Nach 1 bis 120 Minuten Pause sperrt sich NotiQ von selbst, oder du schaltest es ab.</span></div>
+    <div><b>Mehrere Schuljahre</b><span>Klassen mit einem Klick ins nächste Jahr übernehmen, Abgänge abwählen, Neuzugänge ergänzen. Ältere Noten bleiben im Archiv.</span></div>
+  </div>
+</section>
+
+<style>
+.soon{padding-top:96px}
+.soon .box{border:1.5px dashed var(--hon);border-radius:10px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;background:var(--hon-l)}
+.soon .box div{display:flex;flex-direction:column;gap:8px}
+.soon p{color:var(--mut)}
+</style>
+<section class="wrap soon">
+  <div class="box">
+    <div><div class="rub">Bald</div><h3>Abgleich mit deiner Cloud</h3><p>OneDrive, Google Drive und Dropbox: NotiQ speichert dort nur die verschlüsselte Datei und hält alle Geräte auf dem gleichen Stand.</p></div>
+    <div><div class="rub">Bald</div><h3>Notenerstellung</h3><p>Klassenarbeiten mit Punkteschlüssel auswerten und die Noten mit einem Klick ins Notenbuch übernehmen.</p></div>
+  </div>
+</section>
+
+<style>
+.start{padding-block:96px 110px;display:flex;flex-direction:column;gap:32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;counter-reset:s}
+.steps div{border-top:2px solid var(--pet);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.steps div::before{counter-increment:s;content:counter(s);font-size:40px;font-weight:700;color:var(--pet);line-height:1}
+.steps span{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+</style>
+<section class="wrap start" id="start">
+  <div style="display:flex;flex-direction:column;gap:10px"><div class="rub">Loslegen</div><h2>In drei Schritten startklar.</h2></div>
+  <div class="steps">
+    <div><b>Öffnen und Passwort wählen</b><span>Mit deinem Passwort wird ab jetzt alles verschlüsselt. Bewahre es gut auf, eine Wiederherstellung gibt es nicht.</span></div>
+    <div><b>Klasse einfügen</b><span>Namensliste aus Excel kopieren und einfügen. Notensystem, Gewichtung und Spalten stellst du pro Klasse ein.</span></div>
+    <div><b>Noten eintragen</b><span>Schnitte, Tendenz und Zeugnisnote erscheinen sofort. Am Ende ein Klick auf „Export“.</span></div>
+  </div>
+  <div class="cta"><a class="btn pri" href="index.html">NotiQ jetzt öffnen</a></div>
+</section>
+
+<footer><div class="wrap">
+  <span class="wm" style="font-size:20px;color:var(--ink)" aria-label="NotiQ">Not<b>iQ<i></i></b></span>
+  <span style="display:flex;flex-direction:column;gap:2px;text-align:right"><span style="color:var(--ink);font-weight:600">Weil Noten mehr verdienen als graue Kästchen.</span><span>© 2026 Robert Willrich · Alle Beispieldaten sind fiktiv.</span></span>
+</div></footer>
+
+</body>
+</html>

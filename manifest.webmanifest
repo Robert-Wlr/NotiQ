@@ -1,0 +1,13 @@
+{
+  "name": "NotiQ",
+  "short_name": "NotiQ",
+  "description": "Verschlüsseltes Notenbuch für Lehrkräfte – lokal im Browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#3E5C5A",
+  "lang": "de",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
