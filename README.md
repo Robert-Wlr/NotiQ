@@ -50,7 +50,7 @@ NotiQ hat **keinen Server**. Die App ist eine einzige Webseite, die vollständig
 
 ## Schnellstart
 
-1. Öffne NotiQ im Browser (siehe *Installation*).
+1. Öffne NotiQ im Browser (siehe *Installation*). Neugierig? Mit **„Demo mit Musterdaten“** auf der Startseite (oder `index.html#demo`) lässt sich alles ohne Passwort ausprobieren – gespeichert wird dabei nichts.
 2. Lege beim ersten Start ein Passwort fest (mindestens 8 Zeichen).
 3. Wähle links eine Klasse. Über **Aus Excel einfügen** holst du die Namensliste herein.
 4. Trag die Noten direkt in die Tabelle ein. **Enter** springt eine Zeile nach unten, `2-` wird zu 2,25 und `2+` zu 1,75.
