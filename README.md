@@ -45,7 +45,7 @@ NotiQ hat **keinen Server**. Die App ist eine einzige Webseite, die vollständig
 
 - **Lokal und verschlüsselt:** Alle Namen und Noten werden mit deinem Passwort verschlüsselt (AES-GCM 256 Bit, Schlüssel per PBKDF2 mit 310 000 Runden) und nur im Speicher deines Browsers abgelegt.
 - **Keine fremden Verbindungen:** Schrift und Excel-Modul liegen im Repository. Beim Öffnen werden keine Dateien von Drittanbietern geladen, es gibt keine Analyse und kein Tracking.
-- **Sicherung:** Die Sicherungsdatei (`.notiq`) ist ebenfalls verschlüsselt. Du kannst sie in OneDrive, Google Drive oder Dropbox ablegen, ohne Passwort ist sie unlesbar.
+- **Sicherung:** Die Sicherungsdatei (`.notiq`) ist ebenfalls verschlüsselt. In Chrome und Edge verbindest du sie einmal pro Gerät mit einem Platz in deinem OneDrive-, Google-Drive- oder Dropbox-Ordner; NotiQ speichert dann jede Änderung automatisch hinein und meldet einen neueren Stand von einem anderen Gerät. In Safari, Firefox und auf iPad/iPhone: „Sicherung teilen“ → „In Dateien sichern“. Eine Erinnerung (Standard: nach 60 Minuten, einstellbar oder aus) meldet sich, wenn länger nicht gesichert wurde.
 - **Wichtig:** Es gibt keine Passwort-Wiederherstellung. Wer das Passwort vergisst, kommt nicht mehr an die Daten, auch der Entwickler nicht.
 
 > Ob und wie personenbezogene Schülerdaten auf privaten Geräten verarbeitet werden dürfen, regeln die Vorgaben deines Landes und deiner Schule. NotiQ unterstützt eine datensparsame Nutzung, ersetzt aber keine Genehmigung.
@@ -102,6 +102,24 @@ vendor/exceljs.min.js  Excel-Export (ExcelJS, MIT-Lizenz)
 assets/                Bilder für diese Seite
 ```
 
+## Bedienung
+
+- **Tastatur:** ↑/↓ und Enter/Umschalt+Enter wechseln in Notenbuch und Korrektur die Zeile in derselben Spalte, ←/→ am Anfang bzw. Ende eines Eintrags die Spalte. Strg+L bzw. ⌘+L sperrt sofort.
+- **Sperre:** greift nach der eingestellten Zeit **ohne Nutzung** – Mausbewegung, Klick, Tippen, Scrollen und Berührung setzen sie zurück.
+- **Neues Schuljahr:** pro Klasse weiterführen (mit Schüler:innen, Notensystem und Ausgabe neu wählbar, z. B. GG2 → Kursstufe), leer behalten (für den neuen Jahrgang), beides oder nicht übernehmen.
+
+## Notenschlüssel
+
+Unter Korrektur → Notenschlüssel lassen sich alle Schlüssel bearbeiten (Prozent-Untergrenzen je Note), auf Standard zurücksetzen oder als eigene Schlüssel speichern. Jede Auswertung friert beim Anlegen ihre Grenzen ein; spätere Änderungen gelten nur für neue Arbeiten. In einer Auswertung kannst du die Grenzen nur für diese Arbeit oder dauerhaft ändern. Über „notenschluessel.json …“ exportierst du die Schlüssel – liegt die Datei im Repository neben `index.html`, lesen NotiQ und NotiQ light sie beim Start.
+
+## Austauschformat NotiQ light (CSV)
+
+Semikolon-getrennt, UTF-8. Zeile 1 `NotiQ light;1`, danach Schlüssel/Wert-Zeilen: `Bezeichnung`, `Fach` (Deutsch/Englisch/Pflege), `Notenschlüssel` (Name), `Basis` (Standard-Typ), `Grenzen` (je Zelle `Note=Prozent`, z. B. `1,25=86`), `Gesamtpunkte`, `Schrittweite`, `Aufgaben`, `Abzug Sprache` (an/aus), `x,5` (besser/schlechter), `Datum`; bei Pflege zusätzlich `Gesamtwertung` (Name;Basis;Punkte;Schrittweite) und `Grenzen Gesamt`. Optional die Rechenhilfe-Zeilen `Ab Punkten`/`Note` für die Excel-Formeln. Nach einer Leerzeile folgt die Tabelle mit der Kopfzeile
+
+`Nr.;Nachname;Vorname;A1;A2;A3;A4;A5;A6;A7;A8;Punkte;Note;Abzug Sprache;Note final;mdl. Note;Pkt. KuK 1;Pkt. KuK 2;Pkt. gesamt;Note gesamt`
+
+Punkte und Noten stehen als Excel-Formeln (deutsche Funktionsnamen) in der Datei; beim Import ignoriert NotiQ alle Zellen, die mit `=` beginnen, und rechnet aus den Punkten mit den Grenzen aus der Datei neu. Namen werden unscharf zugeordnet (Umlaute, Reihenfolge, Tippfehler) und vor dem Import angezeigt.
+
 ## Fahrplan
 
 - [x] Notenbuch mit Viertel-, Dezimalnoten und Notenpunkten
@@ -110,7 +128,9 @@ assets/                Bilder für diese Seite
 - [x] Verschlüsselung, einstellbare Sperre, Hell- und Dunkelmodus
 - [x] Mehrere Schuljahre mit Archiv, Klassen ins nächste Jahr übernehmen
 - [x] Korrektur-Timer (Pomodoro) als Begleitfenster
-- [ ] Direkter Abgleich mit OneDrive, Google Drive und Dropbox (nur die verschlüsselte Datei)
+- [x] Cloud-Datei: einmal pro Gerät eine Datei im OneDrive-/Google-Drive-/Dropbox-Ordner verbinden, automatisches verschlüsseltes Speichern (Chrome/Edge), Erinnerung zum Sichern
+- [x] Notenschlüssel anpassen und eigene anlegen, `notenschluessel.json` für NotiQ light und neue Geräte
+- [ ] NotiQ light – schnelle Korrektur unterwegs ohne Speichern, Export im Austauschformat
 - [x] Bereich **Korrektur**: Klassenarbeiten auswerten und mit einem Klick ins Notenbuch übernehmen
 - [x] Entsperren mit Face ID / Touch ID / Fingerabdruck / Windows Hello (Passkey mit PRF)
 - [ ] Individuell anpassbare Exportvorlagen speichern

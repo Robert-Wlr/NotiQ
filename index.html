@@ -45,6 +45,8 @@ nav.side{flex:0 0 232px;border-right:1px solid var(--line);display:flex;flex-dir
 .cls{display:flex;justify-content:space-between;padding:6px 10px;border-left:3px solid transparent;cursor:pointer;font-size:13px;border-radius:0;background:none;border-top:none;border-right:none;border-bottom:none;width:100%;text-align:left;color:var(--ink)}
 .cls span{color:var(--mut)}
 .cls.on{background:var(--pet-l);border-left-color:var(--pet);color:var(--pet);font-weight:600}
+.lockbtn{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600;width:100%}
+.lockbtn:hover{border-color:var(--pet);color:var(--pet)}.lockbtn kbd{margin-left:auto;font:inherit;font-size:10.5px;font-weight:400;color:var(--faint)}
 .status{margin-top:auto;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--mut);padding:0 8px}
 main{flex:1;min-width:0;display:flex;flex-direction:column}
 .content{padding:0 28px 28px;display:flex;flex-direction:column;gap:16px}
@@ -64,7 +66,7 @@ table.g{border-collapse:separate;border-spacing:0;min-width:100%}
 .g thead th.name{z-index:3}
 .g td.nr{color:var(--faint);text-align:right;padding-right:8px;width:30px}
 .g td .nm{font-weight:600}
-.g input.c{width:52px;height:31px;border:none;background:transparent;text-align:right;padding:0 6px;font-variant-numeric:tabular-nums}
+.g input.c{width:100%;min-width:52px;height:31px;border:none;background:transparent;text-align:right;padding:0 6px;font-variant-numeric:tabular-nums}
 .g input.c:hover{background:var(--bg2)}
 .g input.c:focus{background:var(--hon-l);outline:2px solid var(--hon-b);outline-offset:-2px}
 .g input.c.bad,.g .v.bad{color:var(--red);font-weight:600}
@@ -240,7 +242,10 @@ body.tdocked main{padding-right:290px}
 .pp .b{color:#8E1B1B;font-weight:600}
 .pp .sp{border-left:1.2pt solid #1E2524}
 .pp .t,.pp thead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pp .foot{display:flex;justify-content:space-between;gap:20px;margin-top:14pt;font-size:8.5pt;color:#5E6766;align-items:flex-end}
+.pp .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12pt 22pt;margin-top:14pt;font-size:8.5pt;color:#5E6766;align-items:flex-end;break-inside:avoid;page-break-inside:avoid}
+.pp .foot>*{min-width:0}
+.pp .fdist{flex:0 0 auto}.pp .fkey{display:flex;flex-direction:column;gap:8pt;flex:1 1 240pt;min-width:200pt}
+.pp .fstat{display:flex;flex-direction:column;gap:4pt;align-items:flex-end;text-align:right;margin-left:auto;flex:0 0 auto;max-width:100%}
 .pp .sig{border-top:.75pt solid #1E2524;padding-top:2pt;width:200pt}
 .pp .bars{display:flex;gap:8pt;align-items:flex-end}
 .pp .bars div{display:flex;flex-direction:column;align-items:center;font-size:8pt;gap:2pt}
@@ -279,7 +284,7 @@ async function decryptStr(str,pw){
   return {obj:JSON.parse(new TextDecoder().decode(pt)),key,salt};
 }
 let saveT=null,lastSaved=null;
-function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{if(!KEY)return;const s=await encryptObj(DB,KEY,SALT);if(ls.set(STORE,s)){lastSaved=new Date();renderStatus()}},300)}
+function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{if(!KEY)return;const s=await encryptObj(DB,KEY,SALT);if(ls.set(STORE,s)){ls.set("notiq.savedAt",String(Date.now()));lastSaved=new Date();renderStatus();if(typeof fileWrite==="function")fileWrite(s)}},300)}
 
 /* ================== Datenmodell ================== */
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -452,9 +457,19 @@ function renderLock(){
   const rs=$("#reset");if(rs)rs.onclick=()=>{if(confirm("Wirklich alle lokalen Daten löschen? Das lässt sich nicht rückgängig machen.")){ls.del(STORE);ls.del(BIO);renderLock()}};
   if(!bioData())$("#pw").focus();
 }
-function lock(){unmountTimer();KEY=null;DB=null;DEMO=false;renderLock()}
-function bumpLock(){clearTimeout(lockTimer);const l=lockCfg();if(l.on)lockTimer=setTimeout(lock,l.min*60000)}
-["pointerdown","keydown"].forEach(e=>addEventListener(e,()=>{if(KEY)bumpLock()}));
+function lock(){clearTimeout(saveT);if(KEY&&DB&&!DEMO){const k=KEY,sa=SALT,db=DB;encryptObj(db,k,sa).then(s=>{ls.set(STORE,s);if(typeof fileWrite==="function")fileWrite(s)})}
+  document.querySelectorAll("dialog").forEach(d=>{try{d.close()}catch(e){}d.remove()});const ks=document.getElementById("ksync");if(ks)ks.remove();
+  unmountTimer();KEY=null;DB=null;DEMO=false;renderLock()}
+/* Sperre nach Nichtnutzung: jede Bewegung, jeder Klick, jedes Tippen oder Scrollen setzt die Zeit zurück */
+let lastAct=Date.now();
+function bumpLock(){lastAct=Date.now()}
+function checkIdle(){if(!KEY||DEMO)return;const l=lockCfg();if(l.on&&Date.now()-lastAct>l.min*60000)lock()}
+let _mv=0;["pointerdown","keydown","wheel","touchstart","scroll","input"].forEach(e=>addEventListener(e,()=>{if(KEY)lastAct=Date.now()},{capture:true,passive:true}));
+addEventListener("pointermove",()=>{const n=Date.now();if(n-_mv>2000){_mv=n;if(KEY)lastAct=n}},{passive:true});
+setInterval(checkIdle,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkIdle()});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="l"&&KEY){e.preventDefault();requestLock()}});
+
 
 /* ================== Icon ================== */
 function icon(s){return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--icon-bg)"/><rect x="14" y="20" width="72" height="60" rx="10" fill="#3E5C5A"/><path d="M68 20h8a10 10 0 0 1 10 10v8a18 18 0 0 1-18-18z" fill="#E7B44F"/><text x="49" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="40" letter-spacing="-1" fill="#fff">iQ</text></svg>`}
@@ -482,7 +497,7 @@ const I={
 function migrate(){if(!DB.years){const y={id:uid(),name:DB.year||"2026/27",classes:DB.classes||[],locked:false};DB.years=[y];DB.cur=y.id;delete DB.classes;delete DB.year;DB.v=2}}
 const Y=()=>DB.years.find(y=>y.id===DB.cur)||DB.years[DB.years.length-1];
 const RO=()=>!!Y().locked;
-function start(){migrate();applyTheme();bumpLock();setTimeout(mountTimer,0);if(!view.cls||!Y().classes.find(c=>c.id===view.cls))view.cls=Y().classes[0]?.id;render()}
+function start(){migrate();applyTheme();bumpLock();loadRepoScales();if(!ls.get("notiq.lastBackup"))markBackup();setTimeout(fileInit,0);setTimeout(mountTimer,0);if(!view.cls||!Y().classes.find(c=>c.id===view.cls))view.cls=Y().classes[0]?.id;render()}
 const cur=()=>Y().classes.find(c=>c.id===view.cls);
 function render(){
   const c=cur();
@@ -493,8 +508,8 @@ function render(){
       <button class="navbtn ${view.mode==="buch"?"on":""}" data-mode="buch">${I.book}Notenbuch</button>
       <button class="navbtn ${view.mode==="erst"?"on":""}" data-mode="erst">${I.calc}Korrektur</button>
       <button class="navbtn ${view.mode==="exp"?"on":""}" data-mode="exp">${I.exp}Export</button>
-      <button class="navbtn" id="tmrbtn">${I.clock}Korrektur-Timer${DB.timer&&DB.timer.on?' <span style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--hon-b)"></span>':""}</button>
     </div>
+    ${DEMO?"":`<button class="lockbtn" id="lockbtn" title="Sperren (Strg+L / ⌘+L)">${I.lock}Sperren<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘L":"Strg+L"}</kbd></button>`}
     <div class="clist" style="display:flex;flex-direction:column;gap:2px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px 6px 10px;width:100%"><span class="rubric">Klassen</span>
       <select id="ysel" aria-label="Schuljahr wählen" style="border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:3px;font-size:12px;padding:2px 4px">${DB.years.map(y=>`<option value="${y.id}" ${y.id===DB.cur?"selected":""}>${esc(y.name)}${y.locked?" · Archiv":""}</option>`).join("")}<option value="__new">+ Neues Schuljahr …</option></select></div>
@@ -503,11 +518,12 @@ function render(){
     </div>
     <div class="status" id="status"></div>
   </nav>
-  <main><div class="topline"></div>${DEMO?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--hon-l);padding:9px 28px;font-size:13px;border-bottom:1px solid var(--line)"><span><b>Demo mit Musterdaten</b> · Alle Namen sind fiktiv, Änderungen werden nicht gespeichert.</span><span style="display:flex;gap:8px"><a class="btn" href="about.html" style="text-decoration:none;color:var(--ink)">Über NotiQ</a><button class="btn pri" id="demoEnd">Eigenes Notenbuch einrichten</button></span></div>`:""}<div class="content" id="content"></div></main></div>`;
+  <main><div class="topline"></div>${DEMO?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--hon-l);padding:9px 28px;font-size:13px;border-bottom:1px solid var(--line)"><span><b>Demo mit Musterdaten</b> · Alle Namen sind fiktiv, Änderungen werden nicht gespeichert.</span><span style="display:flex;gap:8px"><a class="btn" href="about.html" style="text-decoration:none;color:var(--ink)">Über NotiQ</a><button class="btn pri" id="demoEnd">Eigenes Notenbuch einrichten</button></span></div>`:""}${FS.h&&!FS.perm&&!DEMO?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--hon-l);padding:9px 28px;font-size:13px;border-bottom:1px solid var(--line)"><span><b>Cloud-Datei „${esc(FS.name)}“</b> · Der Browser braucht in jeder Sitzung einmal deine Erlaubnis, bevor NotiQ hineinspeichern darf.</span><button class="btn pri" id="fallow3">Zugriff erlauben</button></div>`:""}<div class="content" id="content"></div></main></div>`;
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{view.mode=b.dataset.mode;render()});
   document.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{view.cls=b.dataset.cls;view.mode="buch";render()});
   const de=$("#demoEnd");if(de)de.onclick=()=>{if(confirm("Demo beenden? Die Musterdaten werden verworfen."))lock()};
-  $("#tmrbtn").onclick=()=>{openTimer();render()};
+  const lb=$("#lockbtn");if(lb)lb.onclick=()=>requestLock();
+  const fa3=$("#fallow3");if(fa3)fa3.onclick=fileAllow;
   $("#addcls").onclick=()=>{if(RO())return toast("Archiviertes Schuljahr – erst Bearbeitung freigeben");openSettings(null)};
   $("#ysel").onchange=e=>{const v=e.target.value;if(v==="__new"){e.target.value=DB.cur;openNewYear();return}DB.cur=v;view.cls=Y().classes[0]?.id;save();render()};
   renderStatus();
@@ -517,17 +533,18 @@ function render(){
 const short=f=>({"Englisch":"E","Deutsch":"D","Literatur und Theater":"LuT","Pflege":""}[f]??f);
 function renderStatus(){
   const el=$("#status");if(!el)return;
-  el.innerHTML=DEMO?`<span style="display:flex;align-items:center;gap:6px">${I.lock}Demo · nichts wird gespeichert</span><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="th" style="padding:4px 6px;font-size:12px" aria-label="Hell/Dunkel umschalten">${I.moon}</button><button class="btn ghost" id="lk" style="padding:4px 6px;font-size:12px">Demo beenden</button></div>`:`<span style="display:flex;align-items:center;gap:6px">${I.lock}verschlüsselt · ${lockCfg().on?"Sperre nach "+lockCfg().min+" min":"automatische Sperre aus"}${bioData()?" · "+bioLabel():""}</span>
+  el.innerHTML=DEMO?`<span style="display:flex;align-items:center;gap:6px">${I.lock}Demo · nichts wird gespeichert</span><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="th" style="padding:4px 6px;font-size:12px" aria-label="Hell/Dunkel umschalten">${I.moon}</button><button class="btn ghost" id="lk" style="padding:4px 6px;font-size:12px">Demo beenden</button></div>`:`<span style="display:flex;align-items:center;gap:6px">${I.lock}verschlüsselt · ${lockCfg().on?"Sperre nach "+lockCfg().min+" min ohne Nutzung":"automatische Sperre aus"}${bioData()?" · "+bioLabel():""}</span>
   <span style="display:flex;align-items:center;gap:6px">${I.cloud}${lastSaved?"lokal gespeichert "+lastSaved.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):"lokal gespeichert"}</span>
+  ${FS.h?(FS.perm?`<span style="display:flex;align-items:center;gap:6px;color:${FS.err?"var(--red)":"var(--pet)"}">${I.cloud}${FS.err?esc(FS.err):"Cloud-Datei "+(FS.last?"gespeichert "+FS.last.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):"verbunden")}</span>`:`<button class="btn" id="fallow2" style="padding:4px 8px;font-size:12px;border-color:var(--hon-b)">${I.cloud}Cloud-Datei: Zugriff erlauben</button>`):""}
   <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">
    <button class="btn ghost" id="bk" style="padding:4px 0;font-size:12px">Sicherung …</button>
    <a class="btn ghost" href="about.html" style="padding:4px 6px;font-size:12px;text-decoration:none;color:var(--mut)">Über NotiQ</a>
    <button class="btn ghost" id="th" style="padding:4px 6px;font-size:12px" aria-label="Hell/Dunkel umschalten">${I.moon}</button>
-   <button class="btn ghost" id="lk" style="padding:4px 6px;font-size:12px">Sperren</button>
    <button class="btn ghost" id="as" style="padding:4px 6px;font-size:12px" aria-label="App-Einstellungen">${I.cog}</button>
   </div>`;
   if($("#bk"))$("#bk").onclick=()=>openBackup(false);
-  $("#lk").onclick=lock;
+  if($("#fallow2"))$("#fallow2").onclick=fileAllow;
+  if($("#lk"))$("#lk").onclick=lock;
   if($("#as"))$("#as").onclick=openAppSettings;
   $("#th").onclick=()=>{const order=["auto","light","dark"];DB.theme=order[(order.indexOf(DB.theme||"auto")+1)%3];ls.set("notiq.theme",DB.theme);applyTheme();save();toast("Darstellung: "+({auto:"automatisch",light:"hell",dark:"dunkel"}[DB.theme]))};
 }
@@ -544,8 +561,8 @@ const NR=(function(){
   // Excel MROUND(ROUND(x,6),step)
   function mround(x, step) { const v = round(x, 6); return Math.floor(v / step + 0.5 + 1e-9) * step; }
 
-  function limits(type, max, step) {
-    const rows = SCALES[type]; if (!rows || !(max > 0)) return [];
+  function limits(type, max, step, custom) {
+    const rows = custom || SCALES[type]; if (!rows || !(max > 0)) return [];
     const kurs = type === "BG: Kursstufe";
     return rows.map(([g, pct]) => {
       const worst = kurs ? g === 0 : g === 6;
@@ -616,10 +633,11 @@ function newKorr(name,type,rows,cls,schulart){
 const typeFromFach=f=>/engl/i.test(f)?"englisch":/pflege/i.test(f)?"pflege":"deutsch";
 const schulartFromClass=(c,type)=>c.set.system==="NP"?"BG: Kursstufe":type==="pflege"||c.set.system==="Dezimal"?"Pflege: 3BFP":"BG: Eingangsklasse";
 function kCompute(L){
-  const lim=NR.limits(L.schulart,L.max,L.step),limG=L.type==="pflege"?NR.limits(L.schulartG,L.maxG,L.stepG):[];
+  const lim=kLim(L),limG=L.type==="pflege"?kLim(L,1):[];
   const rows=L.rows.map(r=>{
     const sum=NR.sum(r.a),note=sum===null?null:NR.gradeFor(lim,sum),c={sum,note};
-    if(L.type==="deutsch"){c.fin=NR.finalGrade(note,r.abz,L.schulart);c.eff=c.fin!==null?c.fin:note;c.st=NR.stufe(c.eff,L.schulart,L.tie)}
+    if(L.type==="deutsch"&&L.abz!==false){c.fin=NR.finalGrade(note,r.abz,L.schulart);c.eff=c.fin!==null?c.fin:note;c.st=NR.stufe(c.eff,L.schulart,L.tie)}
+    else if(L.type==="deutsch"){c.fin=null;c.eff=note;c.st=NR.stufe(note,L.schulart,L.tie)}
     else{c.eff=note;c.st=NR.stufe(note,L.schulart,L.tie)}
     if(L.type==="pflege"){c.own=sum;const has=NR.num(r.k1)!==null||NR.num(r.k2)!==null;
       c.tot=(sum!==null&&has)?sum+(r.k1||0)+(r.k2||0):null;c.noteG=c.tot===null?null:NR.gradeFor(limG,c.tot);c.stG=NR.stufe(c.noteG,L.schulartG,L.tie)}
@@ -635,7 +653,7 @@ const kFail=(g,t,tie)=>g!=null&&NR.stufe(g,t,tie||"besser")>=5;
 function kCols(L){
   const c=[];for(let i=0;i<L.nA;i++)c.push({k:"a"+i,h:"A"+(i+1),in:true,grp:i===0?"Aufgaben":""});
   c.push({k:"sum",h:"Punkte",sep:true},{k:"note",h:L.type==="pflege"?"Note Einzel":L.schulart==="BG: Kursstufe"?"NP":"Note",note:true});
-  if(L.type==="deutsch")c.push({k:"abz",h:"Abzug Sprache",in:true,abz:true},{k:"fin",h:"Note final",note:true},{k:"mdl",h:"mdl. Note",in:true,lil:true});
+  if(L.type==="deutsch")c.push(...(L.abz!==false?[{k:"abz",h:"Abzug Sprache",in:true,abz:true},{k:"fin",h:"Note final",note:true}]:[]),{k:"mdl",h:"mdl. Note",in:true,lil:true});
   if(L.type==="englisch")c.push({k:"mdl",h:"mdl. Note",in:true,lil:true});
   if(L.type==="pflege")c.push({k:"mdl",h:"mdl. Note",in:true,lil:true},{k:"k1",h:"Pkt. KuK 1",in:true,sep:true,grp:"Gesamtwertung"},{k:"k2",h:"Pkt. KuK 2",in:true},{k:"own",h:"mein Teil"},{k:"tot",h:"Pkt. gesamt"},{k:"noteG",h:"Note gesamt",note:true});
   return c;
@@ -653,18 +671,18 @@ function renderErst(){
   const list=KL();
   $("#content").innerHTML=`<div class="head"><div><div class="rubric">Korrektur · Schuljahr ${esc(Y().name)}</div><h1>Arbeiten auswerten</h1>
     <p class="note" style="margin:0">Punkte pro Aufgabe eintragen, Note und Notenverteilung rechnen sich sofort. Fertige Noten übernimmst du mit einem Klick ins Notenbuch.</p></div>
-    <div class="tools">${list.length?`<button class="btn" id="kall">${I.print}Alle drucken / PDF</button>`:""}<button class="btn" id="kkey">${I.key}Notenschlüssel</button><button class="btn pri" id="knew">${I.plus}Neue Auswertung</button></div></div>
+    <div class="tools"><button class="btn" id="ktm0">${I.clock}Timer</button>${list.length?`<button class="btn" id="kall">${I.print}Alle drucken / PDF</button>`:""}<button class="btn" id="kkey">${I.key}Notenschlüssel</button><button class="btn" id="klight">${I.paste}Aus NotiQ light importieren</button><button class="btn pri" id="knew">${I.plus}Neue Auswertung</button></div></div>
   ${list.length?`<div class="klist">${list.map(L=>{const C=kCompute(L),t=L.tasks[0],d=C.cnt(t),n=kSus(L),cl=L.cls&&Y().classes.find(c=>c.id===L.cls);
     const nk=L.type==="pflege"?"noteG":"eff",av=kAvg(C.rows.map(r=>r[nk]));
     const sent=L.sent&&Y().classes.find(c=>c.id===L.sent.cid);
-    return `<button class="kitem" data-k="${L.id}"><span class="kt"><b>${esc(L.name)}</b><span class="note">${KTYPE[L.type]} · ${esc(L.schulart)} · ${kf(L.max)} P.${cl?` · ${esc(cl.name)} ${esc(short(cl.fach))}`:""}</span></span>
+    return `<button class="kitem" data-k="${L.id}"><span class="kt"><b>${esc(L.name)}</b><span class="note">${KTYPE[L.type]} · ${esc(kSc(L).name)} · ${kf(L.max)} P.${cl?` · ${esc(cl.name)} ${esc(short(cl.fach))}`:""}</span></span>
       <span class="kprog"><span class="note">${d} von ${n} korrigiert</span><span class="kbar"><i style="width:${n?d/n*100:0}%"></i></span></span>
       <span class="kav"><span class="note">Ø ${L.type==="pflege"?"gesamt":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b></span>
       <span class="kst ${sent?"on":""}">${L.cls&&!cl?`<span style="color:var(--warn);font-weight:600">Klasse im Notenbuch gelöscht – Daten hier erhalten</span>`:sent?`im Notenbuch · ${esc(L.sent.name)}`:"noch nicht übernommen"}</span></button>`}).join("")}</div>`
   :`<div class="empty"><b>Noch keine Auswertung in ${esc(Y().name)}.</b><span style="color:var(--mut);line-height:1.55">Lege eine Auswertung für Deutsch, Englisch oder Pflege an. Wählst du dabei eine Klasse aus dem Notenbuch, stehen die Namen schon drin und die Noten lassen sich später direkt übernehmen.</span>
     <div class="tools"><button class="btn pri" id="knew2">${I.plus}Neue Auswertung</button><button class="btn" id="kkey2">${I.key}Notenschlüssel ansehen</button></div></div>`}`;
   const nw=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openNewKorr()};
-  $("#knew").onclick=nw;const ka=$("#kall");if(ka)ka.onclick=()=>openKPrint(KL());if($("#knew2"))$("#knew2").onclick=nw;
+  $("#knew").onclick=nw;$("#klight").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openLightImport()};$("#ktm0").onclick=()=>{openTimer();render()};const ka=$("#kall");if(ka)ka.onclick=()=>openKPrint(KL());if($("#knew2"))$("#knew2").onclick=nw;
   const ky=()=>{view.ksub="key";renderErst()};$("#kkey").onclick=ky;if($("#kkey2"))$("#kkey2").onclick=ky;
   document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{view.kid=b.dataset.k;renderErst()});
 }
@@ -688,9 +706,10 @@ function openNewKorr(){
   <label id="nsw" style="width:110px;display:none">Anzahl SuS<input type="number" id="ns" min="1" max="40" value="25"></label></div>
   <div class="ktypes">${Object.keys(KTYPE).map(t=>`<button class="tpl" data-ty="${t}"><b>${KTYPE[t]}</b><span class="note">${KDESC[t]}</span></button>`).join("")}</div>
   <div class="row"><label style="flex:2;min-width:200px">Bezeichnung<input type="text" id="nn"></label>
-  <label style="flex:1;min-width:180px">Notenschlüssel<select id="nsa">${NR.TYPES.map(t=>`<option>${t}</option>`).join("")}</select></label><label style="width:110px">Gesamtpunkte<input type="number" id="nm" min="1" step="0.5" value="100"></label>
+  <label style="flex:1;min-width:180px">Notenschlüssel<select id="nsa">${scOpts("")}</select></label><label style="width:110px">Gesamtpunkte<input type="number" id="nm" min="1" step="0.5" value="100"></label>
   <label style="width:140px">Schrittweite<select id="nst"><option value="0.5">halbe Punkte</option><option value="1">ganze Punkte</option></select></label>
   <label style="width:100px">Aufgaben<input type="number" id="nna" min="1" max="8" value="6"></label></div>
+  <label id="nabzw" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="nabz" checked> Abzug Sprache verwenden <span class="note">(aus: Note aus den Punkten ist direkt die Endnote)</span></label>
   <p class="note" id="npf" style="margin:0"></p>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Abbrechen</button><button class="btn pri" id="no">Anlegen</button></div>`,d=>{
     let type="deutsch",touched=false;const q=s=>d.querySelector(s);
@@ -700,7 +719,7 @@ function openNewKorr(){
       const free=opts.find(o=>o.t==="ka"&&!c.students.some(s=>num(s.g[o.key])))||opts[0];
       q("#nk").innerHTML=opts.map(o=>{const n=c.students.filter(s=>num(s.g[o.key])).length;return `<option value="${o.key}">${o.l}${n?` · ${n} Noten vorhanden`:""}</option>`}).join("");
       q("#nk").value=opts.some(o=>o.key===prev)?prev:free.key};
-    const upd=()=>{d.querySelectorAll("[data-ty]").forEach(b=>b.classList.toggle("on",b.dataset.ty===type));const c=C();
+    const upd=()=>{d.querySelectorAll("[data-ty]").forEach(b=>b.classList.toggle("on",b.dataset.ty===type));const c=C();q("#nabzw").style.display=type==="deutsch"?"":"none";
       q("#npf").textContent=type==="pflege"?"Gesamtwertung: Pflege: 3BFP, 45 Punkte – änderbar in den Einstellungen der Auswertung.":"";
       if(!touched)q("#nn").value=c?`${c.name} ${short(c.fach)||c.fach} · ${kKeyLabel(c,q("#nk").value)}`:""};
     const setType=t=>{type=t;const c=C();q("#nsa").value=c?schulartFromClass(c,t):t==="pflege"?"Pflege: 3BFP":"BG: Eingangsklasse";q("#nm").value=t==="pflege"?21:100;upd()};
@@ -714,7 +733,8 @@ function openNewKorr(){
       if(c){const key=q("#nk").value,n=c.students.filter(s=>num(s.g[key])).length;
         if(n&&!confirm(`In ${c.name} · ${kKeyLabel(c,key)} stehen schon ${n} Noten. Trotzdem diese Spalte als Ziel verwenden? (Vorhandene Noten werden erst nach Rückfrage überschrieben.)`))return}
       const rows=c?kClassRows(c):Array.from({length:Math.max(1,Math.min(40,+q("#ns").value||25))},()=>kRow());
-      const L=newKorr(q("#nn").value.trim()||"Neue Auswertung "+(KL().length+1),type,rows,c&&c.id,q("#nsa").value);
+      const se=scGet(q("#nsa").value);
+      const L=newKorr(q("#nn").value.trim()||"Neue Auswertung "+(KL().length+1),type,rows,c&&c.id,se.base);L.sc=snap(se.name);if(type==="pflege")L.scG=snap(L.schulartG);if(type==="deutsch")L.abz=q("#nabz").checked;
       if(c){L.target={cid:c.id,key:q("#nk").value};L.clsName=c.name;L.clsFach=c.fach}
       const mx=NR.parseNum(q("#nm").value);if(mx>0)L.max=mx;L.step=+q("#nst").value;
       const na=parseInt(q("#nna").value,10);L.nA=na>=1&&na<=8?na:8;L.tasks=L.tasks.map(t=>Math.min(t,L.nA));if(L.type==="englisch"&&L.tasks[1]===L.tasks[0]&&L.nA>1)L.tasks[0]=Math.max(1,L.nA-1);
@@ -783,8 +803,8 @@ function renderKEditor(L){
   const chip=(t,a)=>`<button class="chip" data-kset ${a||""}>${t}</button>`;
   let h=`<div class="head"><div><button class="btn ghost" id="kback" style="padding:2px 0;margin-bottom:6px;color:var(--mut)">← Alle Auswertungen</button>
     <div class="rubric">Korrektur · ${KTYPE[L.type]}${cl?` · ${esc(cl.name)} ${esc(cl.fach)}`:""}</div><h1>${esc(L.name)}</h1>
-    <div class="chips">${(()=>{const tc=L.target&&Y().classes.find(c=>c.id===L.target.cid);return tc?`<span class="chip" style="border-color:var(--pet);color:var(--pet);font-weight:600;cursor:default">→ Notenbuch: ${esc(tc.name)} · ${esc(kKeyLabel(tc,L.target.key))}</span>`:""})()}${chip(esc(L.schulart))}${chip(`${L.nA} Aufgabe${L.nA>1?"n":""}`)}${chip(`${kf(L.max)} Punkte · ${STEPN[L.step]}`)}${pf?chip(`Gesamt: ${esc(L.schulartG)} · ${kf(L.maxG)} P.`):""}${chip(`x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note`)}${chip(I.cog+" Einstellungen")}</div></div>
-    <div class="tools"><button class="btn" id="ktm">${I.clock}Timer</button><button class="btn" id="kpr">${I.print}Drucken / PDF</button><button class="btn" id="kxl">${I.exp}Excel</button><button class="btn" id="kmore" aria-label="Weitere Aktionen">⋯</button><button class="btn pri" id="ktr">${I.next}${L.sent?"Mit Notenbuch abgleichen":"Ins Notenbuch übernehmen"}</button></div></div>
+    <div class="chips">${(()=>{const tc=L.target&&Y().classes.find(c=>c.id===L.target.cid);return tc?`<span class="chip" style="border-color:var(--pet);color:var(--pet);font-weight:600;cursor:default">→ Notenbuch: ${esc(tc.name)} · ${esc(kKeyLabel(tc,L.target.key))}</span>`:""})()}${chip(esc(kScLabel(L)))}${chip(`${L.nA} Aufgabe${L.nA>1?"n":""}`)}${chip(`${kf(L.max)} Punkte · ${STEPN[L.step]}`)}${pf?chip(`Gesamt: ${esc(L.schulartG)} · ${kf(L.maxG)} P.`):""}${chip(`x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note`)}${chip(I.cog+" Einstellungen")}</div></div>
+    <div class="tools"><button class="btn" id="ktm">${I.clock}Timer</button><button class="btn" id="kpaste">${I.paste}Aus Excel einfügen</button><button class="btn" id="kpr">${I.print}Drucken / PDF</button><button class="btn" id="kxl">${I.exp}Excel</button><button class="btn" id="kmore" aria-label="Weitere Aktionen">⋯</button><button class="btn pri" id="ktr">${I.next}${L.sent?"Mit Notenbuch abgleichen":"Ins Notenbuch übernehmen"}</button></div></div>
   ${ro?`<div style="background:var(--hon-l);border-left:3px solid var(--hon-b);padding:10px 14px;font-size:13px"><b>Archiv ${esc(Y().name)}</b> · nur lesen.</div>`:""}
   ${L.cls&&!cl?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--warn-l);border-left:3px solid var(--warn);padding:10px 14px;font-size:13px"><span><b>${esc(L.clsName||"Die Klasse")} gibt es im Notenbuch nicht mehr.</b> Alle Einzelleistungen dieser Arbeit sind hier vollständig erhalten.</span>${ro?"":`<button class="btn" id="krest">Klasse daraus neu anlegen</button>`}</div>`:""}
   <div class="kstrip" id="kstrip"></div>
@@ -817,13 +837,14 @@ function bindKEditor(L){
     if(t.classList&&t.classList.contains("ksus")){const x=parseInt(t.value,10);L.sus=(x>0&&x<=99&&x!==L.rows.length)?x:null;save();kRefresh(L);
       if(DB.timer&&DB.timer.label===L.name&&!DB.timer.cur){DB.timer.total=kSus(L);save();mountTimer()}return}
     if(!t.dataset||!t.dataset.f||t.dataset.f==="k"||t.dataset.f==="v"||t.closest("#ktools"))return;const v=kGet(L.rows[+t.dataset.i],t.dataset.f);t.value=v===null?"":kf(v);kCheckRows(L,[+t.dataset.i])};
-  box.onkeydown=e=>{const t=e.target;if(e.key==="Enter"&&t.classList&&t.classList.contains("ksus")){t.blur();return}if(e.key!=="Enter"||!t.dataset||!t.dataset.f||t.closest("#ktools"))return;e.preventDefault();
+  box.onkeydown=e=>{const t=e.target;if(e.key==="Enter"&&t.classList&&t.classList.contains("ksus")){t.blur();return}if(!t.dataset||!t.dataset.f||t.closest("#ktools"))return;{const nav=navKey(e,t);if(nav){e.preventDefault();const g=navTarget(t.closest("tr"),t,nav);if(g)focusSel(g);return}}if(e.key!=="Enter")return;e.preventDefault();
     const n=box.querySelector(`input[data-f="${t.dataset.f}"][data-i="${+t.dataset.i+(e.shiftKey?-1:1)}"]`);if(n){n.focus();n.select()}};
   $("#kback").onclick=()=>{view.kid=null;renderErst()};
   document.querySelectorAll("[data-kset]").forEach(b=>b.onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKSettings(L)});
   $("#ktr").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKTransfer(L)};
   $("#kxl").onclick=()=>kExport(L,"xlsx");
   $("#kpr").onclick=()=>openKPrint([L]);
+  $("#kpaste").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKPaste(L)};
   $("#ktm").onclick=()=>{const fresh=!DB.timer||!DB.timer.cur;openTimer();if(fresh){const C=kCompute(L);DB.timer.label=L.name;DB.timer.total=kSus(L);DB.timer.done=Math.min(...L.tasks.map(t=>C.cnt(t)),kSus(L));save();mountTimer()}render()};
   $("#kmore").onclick=()=>openKMore(L);
   const kr=$("#krest");if(kr)kr.onclick=async()=>{
@@ -852,8 +873,8 @@ function kRefresh(L){
     s+=`<div class="kpbox"><span class="note">${L.type==="englisch"?`Teil ${i+1} · `:""}Aufgabe ${t} korrigiert</span><b>${d} <small>von</small> <input class="ksus" inputmode="numeric" value="${n}" title="Anzahl der Arbeiten (z. B. ohne Fehlende) – Ausgangswert ist die Klassengröße" aria-label="Anzahl der Arbeiten" ${ro?"disabled":""}></b><span class="kbar"><i style="width:${n?Math.min(100,d/n*100):0}%"></i></span><span class="note">${o===0?"alle fertig ✓":o+" offen"}${L.sus>0&&L.sus!==L.rows.length?` · Klasse: ${L.rows.length}`:""}</span></div>`});
   const nk=L.type==="pflege"?"noteG":"eff",av=kAvg(C.rows.map(r=>r[nk])),tp=L.type==="pflege"?L.schulartG:L.schulart;
   const fails=C.rows.filter(r=>kFail(r[nk],tp,L.tie)).length;
-  s+=`<div class="kpbox"><span class="note">Ø ${L.type==="pflege"?"Note gesamt":L.type==="deutsch"?"Note final":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b><span class="note">${fails?`<span style="color:var(--red);font-weight:600">${fails} × nicht ausreichend</span>`:"keine 5 oder 6"}</span></div>`;
-  if(L.type==="deutsch"){const t=L.tasks[0],done=C.cnt(t),ab=L.rows.filter(r=>r.abz!==null).length;
+  s+=`<div class="kpbox"><span class="note">Ø ${L.type==="pflege"?"Note gesamt":L.type==="deutsch"&&L.abz!==false?"Note final":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b><span class="note">${fails?`<span style="color:var(--red);font-weight:600">${fails} × nicht ausreichend</span>`:"keine 5 oder 6"}</span></div>`;
+  if(L.type==="deutsch"&&L.abz!==false){const t=L.tasks[0],done=C.cnt(t),ab=L.rows.filter(r=>r.abz!==null).length;
     if(done>0)s+=`<div class="kpbox ${done===ab?"ok":"warn"}"><span class="note">Abzug Sprache</span><b>${done===ab?"vollständig ✓":ab<done?`fehlt bei ${done-ab}`:`${ab-done} ohne Aufgabe`}</b><span class="note">${ab} von ${done} eingetragen</span></div>`}
   $("#kstrip").innerHTML=s;
   // Verteilung
@@ -891,12 +912,13 @@ function kToolsResults(L){
 function openKSettings(L){
   const pf=L.type==="pflege";
   const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
-  const TO=NR.TYPES.map(t=>[t,t]),SO=[[0.5,"halbe Punkte"],[1,"ganze Punkte"]];
+  const SO=[[0.5,"halbe Punkte"],[1,"ganze Punkte"]];
   dialog(`<h2>Einstellungen · ${esc(L.name)}</h2>
   <div class="row"><label style="flex:1;min-width:220px">Bezeichnung<input type="text" id="sn" value="${esc(L.name)}"></label><label style="width:150px">Fach / Vorlage${sel("sty",Object.entries(KTYPE),L.type)}</label></div>
   <div class="rubric">${pf?"Einzelwertung · mein Teil":"Bewertung"}</div>
-  <div class="row"><label style="flex:1;min-width:200px">Notenschlüssel${sel("ssa",TO,L.schulart)}</label><label style="width:120px">Gesamtpunkte<input type="number" id="smx" step="0.5" min="1" value="${L.max}"></label><label style="width:150px">Schrittweite${sel("sst",SO,L.step)}</label></div>
-  ${pf?`<div class="rubric">Gesamtwertung · KuK 1–3</div><div class="row"><label style="flex:1;min-width:200px">Notenschlüssel${sel("ssaG",TO,L.schulartG)}</label><label style="width:120px">Gesamtpunkte<input type="number" id="smxG" step="0.5" min="1" value="${L.maxG}"></label><label style="width:150px">Schrittweite${sel("sstG",SO,L.stepG)}</label></div>`:""}
+  <div class="row"><label style="flex:1;min-width:200px">Notenschlüssel <span style="color:var(--hon)">${kSc(L).adj?"· für diese Arbeit angepasst":""}</span><span style="display:flex;gap:6px"><select id="ssa" style="flex:1">${scOpts(kSc(L).name)}</select><button type="button" class="btn" id="sedit">Grenzen …</button></span></label><label style="width:120px">Gesamtpunkte<input type="number" id="smx" step="0.5" min="1" value="${L.max}"></label><label style="width:150px">Schrittweite${sel("sst",SO,L.step)}</label></div>
+  ${pf?`<div class="rubric">Gesamtwertung · KuK 1–3</div><div class="row"><label style="flex:1;min-width:200px">Notenschlüssel <span style="color:var(--hon)">${kSc(L,1).adj?"· angepasst":""}</span><span style="display:flex;gap:6px"><select id="ssaG" style="flex:1">${scOpts(kSc(L,1).name)}</select><button type="button" class="btn" id="seditG">Grenzen …</button></span></label><label style="width:120px">Gesamtpunkte<input type="number" id="smxG" step="0.5" min="1" value="${L.maxG}"></label><label style="width:150px">Schrittweite${sel("sstG",SO,L.stepG)}</label></div>`:""}
+  ${L.type==="deutsch"?`<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="sabz" ${L.abz!==false?"checked":""}> Abzug Sprache verwenden <span class="note">(aus: die Note aus den Punkten ist direkt die Endnote)</span></label>`:""}
   <div class="rubric">Zählen und Anzeige</div>
   <div class="row">${L.tasks.map((t,i)=>`<label style="width:150px">Zähler${L.type==="englisch"?" Teil "+(i+1):""}: Aufgabe<input type="number" id="stk${i}" min="1" max="8" value="${t}"></label>`).join("")}
   <label style="width:150px">Aufgaben-Spalten<input type="number" id="sna" min="1" max="8" value="${L.nA}"></label>
@@ -905,11 +927,19 @@ function openKSettings(L){
   <p class="note" style="margin:0">Der Zähler zeigt, wie viele Arbeiten fertig sind: gezählt werden die Einträge in der gewählten Aufgabe (z. B. die letzte, die du korrigierst). „Arbeiten insgesamt“ startet mit der Klassengröße – verringere die Zahl, wenn jemand gefehlt hat; der Korrektur-Timer übernimmt sie. Ausgeblendete Aufgaben-Spalten behalten ihre Werte.</p>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="sx">Abbrechen</button><button class="btn pri" id="so">Übernehmen</button></div>`,d=>{
     const q=s=>d.querySelector(s);q("#sx").onclick=()=>d.close();
-    q("#so").onclick=()=>{L.name=q("#sn").value.trim()||L.name;const nt=q("#sty").value;
+    q("#sedit").onclick=()=>{d.close();openScaleEditor({name:kSc(L).name,L,g:0})};
+    if(q("#seditG"))q("#seditG").onclick=()=>{d.close();openScaleEditor({name:kSc(L,1).name,L,g:1})};
+    q("#so").onclick=async()=>{
+      const nsa=q("#ssa").value,nsaG=q("#ssaG")?q("#ssaG").value:null,abz=q("#sabz")?q("#sabz").checked:L.abz;
+      const chSc=nsa!==kSc(L).name,chG=nsaG&&nsaG!==kSc(L,1).name,chAbz=L.type==="deutsch"&&(abz!==false)!==(L.abz!==false);
+      if(chSc||chG||chAbz){const n=kNoteDiff(L,T=>{if(chSc){T.sc=snap(nsa);T.schulart=scGet(nsa).base}if(chG){T.scG=snap(nsaG);T.schulartG=scGet(nsaG).base}if(chAbz)T.abz=abz});
+        if(n&&!(await askYesNo("Noten ändern sich",`Mit ${chSc||chG?"dem neuen Notenschlüssel":"dieser Einstellung"} ändern sich <b>${n} Note${n>1?"n":""}</b> in dieser Auswertung.${L.sent?" Im Notenbuch ändert sich erst etwas, wenn du bei der folgenden Rückfrage zustimmst.":""}`,"Ja, übernehmen",false)))return}
+      if(chSc){L.sc=snap(nsa);L.schulart=scGet(nsa).base}if(chG){L.scG=snap(nsaG);L.schulartG=scGet(nsaG).base}if(L.type==="deutsch")L.abz=abz;
+      L.name=q("#sn").value.trim()||L.name;const nt=q("#sty").value;
       if(nt!==L.type){L.type=nt;L.tasks=nt==="englisch"?[L.tasks[0],L.tasks[1]||7]:[L.tasks[0]]}
       else L.tasks=L.tasks.map((t,i)=>{const x=parseInt(q("#stk"+i).value,10);return x>=1&&x<=8?x:t});
-      L.schulart=q("#ssa").value;const m=NR.parseNum(q("#smx").value);if(m>0)L.max=m;L.step=+q("#sst").value;
-      if(q("#ssaG")){L.schulartG=q("#ssaG").value;const g=NR.parseNum(q("#smxG").value);if(g>0)L.maxG=g;L.stepG=+q("#sstG").value}
+      const m=NR.parseNum(q("#smx").value);if(m>0)L.max=m;L.step=+q("#sst").value;
+      if(q("#ssaG")){const g=NR.parseNum(q("#smxG").value);if(g>0)L.maxG=g;L.stepG=+q("#sstG").value}
       const na=parseInt(q("#sna").value,10);L.nA=na>=1&&na<=8?na:L.nA;L.tie=q("#sti").value;
       const su=parseInt(q("#ssu").value,10);L.sus=(su>0&&su<=99&&su!==L.rows.length)?su:null;
       save();d.close();renderKEditor(L);kCheckRows(L,L.rows.map((_,i)=>i))};
@@ -918,14 +948,14 @@ function openKSettings(L){
 function openKMore(L){
   dialog(`<h2>${esc(L.name)}</h2>
   <div class="grid2" style="grid-template-columns:1fr 1fr">
-   <button class="tpl" id="mcsv"><b>CSV exportieren</b><span class="note">Für andere Programme, Semikolon-getrennt</span></button>
+   <button class="tpl" id="mcsv"><b>CSV exportieren</b><span class="note">Mit Excel-Formeln, im NotiQ-light-Format – lässt sich wieder importieren</span></button>
    <button class="tpl" id="mdup"><b>Duplizieren</b><span class="note">Gleiche Einstellungen und Namen, ohne Punkte</span></button>
    <button class="tpl" id="mkey"><b>Notenschlüssel drucken</b><span class="note">Punktegrenzen dieser Arbeit, z. B. für die Rückgabe</span></button>
    <button class="tpl" id="mdel"><b style="color:var(--red)">Auswertung löschen</b><span class="note">Mit Sicherheitsfrage; Noten im Notenbuch bleiben</span></button>
   </div><div class="row" style="justify-content:flex-end"><button class="btn" id="mx">Schließen</button></div>`,d=>{
     const q=s=>d.querySelector(s);q("#mx").onclick=()=>d.close();
     q("#mcsv").onclick=()=>{d.close();kExport(L,"csv")};
-    q("#mkey").onclick=()=>{d.close();printKey(L.schulart,L.max,L.step,L.name,L.type==="pflege"?[L.schulartG,L.maxG,L.stepG]:null)};
+    q("#mkey").onclick=()=>{d.close();const a={label:L.type==="pflege"?"EINZEL · ":"",name:kScLabel(L),type:L.schulart,rows:kSc(L).rows,max:L.max,step:L.step};printKey(L.type==="pflege"?[a,{label:"GESAMT · ",name:kScLabel(L,1),type:L.schulartG,rows:kSc(L,1).rows,max:L.maxG,step:L.stepG}]:[a],L.name)};
     q("#mdup").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");const c=JSON.parse(JSON.stringify(L));c.id=uid();c.name=L.name+" (Kopie)";c.created=Date.now();c.sent=null;
       c.rows=L.rows.map(r=>kRow(r.k,r.v,r.sid));c.tools={pages:null,errors:null,add:Array(10).fill(null),eng:[null,null,null]};KL().unshift(c);save();d.close();view.kid=c.id;renderErst()};
     q("#mdel").onclick=async()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");d.close();if(!(await askYesNo(`„${L.name}“ löschen?`,`Alle Punkte und Einzelleistungen dieser Auswertung gehen verloren. Die Noten im Notenbuch bleiben, wie sie sind – aber das Original zum Nachsehen ist dann weg.<br><br>Tipp: Vorher über „Excel“ exportieren.`,"Ja, Auswertung löschen")))return;Y().korr=KL().filter(x=>x.id!==L.id);save();d.close();view.kid=null;renderErst()};
@@ -1008,36 +1038,310 @@ function openKTransfer(L){
 }
 
 /* ---------- Notenschlüssel (Übersicht, wie Tab 4) ---------- */
-function keyRows(type,max,step){
-  const lims=NR.limits(type,max,step);
+/* ---------- Notenschlüssel: Standard, angepasst, eigene · jede Auswertung friert ihren Schlüssel ein ---------- */
+const cloneRows=r=>r.map(x=>[x[0],x[1]]);
+const sameRows=(a,b)=>a&&b&&a.length===b.length&&a.every((x,i)=>x[0]===b[i][0]&&Math.abs(x[1]-b[i][1])<1e-9);
+function SCDB(){if(!DB.scales)DB.scales={over:{},own:{}};return DB.scales}
+function scList(){const S=SCDB();
+  return [...NR.TYPES.map(t=>({name:t,base:t,rows:S.over[t]||NR.SCALES[t],kind:S.over[t]?"over":"std"})),
+          ...Object.entries(S.own).map(([n,o])=>({name:n,base:o.base,rows:o.rows,kind:"own"}))]}
+const scGet=name=>scList().find(x=>x.name===name)||scList().find(x=>x.name==="BG: Eingangsklasse");
+const scOpts=(cur)=>scList().map(e=>`<option value="${esc(e.name)}" ${e.name===cur?"selected":""}>${esc(e.name)}${e.kind==="over"?" (angepasst)":e.kind==="own"?" (eigener)":""}</option>`).join("");
+const snap=name=>{const e=scGet(name);return {name:e.name,rows:cloneRows(e.rows),at:Date.now(),adj:false}};
+function kSc(L,g){const k=g?"scG":"sc",t=g?L.schulartG:L.schulart;
+  if(!L[k])L[k]={name:t,rows:cloneRows(NR.SCALES[t]||NR.SCALES["BG: Eingangsklasse"]),at:L.created||Date.now(),adj:false};return L[k]}
+const kScLabel=(L,g)=>{const s=kSc(L,g);return s.name+(s.adj?" · angepasst für diese Arbeit":"")};
+const kLim=(L,g)=>g?NR.limits(L.schulartG,L.maxG,L.stepG,kSc(L,1).rows):NR.limits(L.schulart,L.max,L.step,kSc(L).rows);
+function kNoteDiff(L,mut){const C0=kCompute(L),T=JSON.parse(JSON.stringify(L));mut(T);const C1=kCompute(T),k=kSrcMain(L);
+  return C0.rows.filter((r,i)=>r[k]!=null&&(C1.rows[i][k]==null||Math.abs(r[k]-C1.rows[i][k])>1e-9)).length}
+function keyRows(type,max,step,rows){
+  const lims=NR.limits(type,max,step,rows);
   return lims.map((r,i)=>{const up=i===0?max:lims[i-1].lim-step;return {g:r.g,pct:r.pct,lo:r.lim,hi:up,empty:up<r.lim-1e-9}});
+}
+function mergeScales(j,overwrite){
+  if(!j||j.art!=="notenschluessel")return 0;const S=SCDB();let n=0;
+  for(const [t,rows] of Object.entries(j.angepasst||{}))if(NR.SCALES[t]&&Array.isArray(rows)&&(overwrite||!S.over[t])&&!sameRows(S.over[t],rows)){S.over[t]=cloneRows(rows);n++}
+  for(const [nm,o] of Object.entries(j.eigene||{}))if(o&&NR.SCALES[o.basis]&&Array.isArray(o.grenzen)&&(overwrite||!S.own[nm])&&!(S.own[nm]&&sameRows(S.own[nm].rows,o.grenzen))){S.own[nm]={base:o.basis,rows:cloneRows(o.grenzen)};n++}
+  return n;
+}
+function scalesJSON(){const S=SCDB();return {app:"NotiQ",art:"notenschluessel",v:1,stand:new Date().toISOString(),
+  angepasst:S.over,eigene:Object.fromEntries(Object.entries(S.own).map(([n,o])=>[n,{basis:o.base,grenzen:o.rows}]))}}
+function loadRepoScales(){try{fetch("notenschluessel.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!DB)return;const n=mergeScales(j,false);if(n){save();toast(`${n} Notenschlüssel aus notenschluessel.json ergänzt`)}}).catch(()=>{})}catch(e){}}
+
+function openScaleEditor({name,L,g,max,onDone}){
+  const e=scGet(name),isStd=!!NR.SCALES[e.name],base=e.base;
+  const cur=L?kSc(L,g):null;let rows=cloneRows(cur?cur.rows:e.rows);
+  const pmax=L?(g?L.maxG:L.max):max||100,pstep=L?(g?L.stepG:L.step):.5;
+  const kurs=base==="BG: Kursstufe";
+  dialog(`<h2>Notenschlüssel bearbeiten</h2>
+  <p style="margin:0;color:var(--mut)">${esc(e.name)}${e.kind==="own"?" · eigener Schlüssel":e.kind==="over"?" · angepasst":" · Standard"}${L?` · Auswertung „${esc(L.name)}“`:""}. Prozent-Untergrenze je Note; die schlechteste Note beginnt immer bei 0 %.</p>
+  ${L?`<div class="seg" id="scm"><button type="button" class="on" data-m="arbeit">Nur für diese Arbeit</button><button type="button" data-m="dauer">Dauerhaft für künftige Arbeiten</button></div>
+  <p class="note" id="scmn" style="margin:0"></p>`:""}
+  <div class="prev" style="max-height:380px"><table style="width:100%"><thead><tr><th style="text-align:left">${kurs?"NP":"Note"}</th><th style="text-align:right">ab Prozent</th><th style="text-align:right">ab Punkten (bei ${kf(pmax)})</th><th style="text-align:right">Standard</th></tr></thead><tbody id="scb"></tbody></table></div>
+  <div class="err" id="scerr"></div>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="row" style="gap:8px">${isStd?`<button class="btn" id="scstd">Auf Standard zurücksetzen</button>`:""}${e.kind==="own"?`<button class="btn" id="scdel" style="color:var(--red)">Schlüssel löschen</button>`:""}<button class="btn" id="scown">Als eigenen Schlüssel speichern …</button></span>
+  <span class="row" style="gap:8px"><button class="btn" id="scx">Abbrechen</button><button class="btn pri" id="scok">Speichern</button></span></div>`,d=>{
+    const q=s=>d.querySelector(s);let mode=L?"arbeit":"dauer";
+    const stdRows=NR.SCALES[base]||[];
+    const draw=()=>{q("#scb").innerHTML=rows.map((r,i)=>{const last=i===rows.length-1,st=stdRows.find(x=>x[0]===r[0]);
+      return `<tr><td><b>${NR.fmtGrade(r[0],base)}</b></td><td style="text-align:right"><input data-si="${i}" inputmode="decimal" value="${NR.fmtNum(r[1]*100,2)}" ${last?"disabled":""} style="width:76px;text-align:right;border:1px solid var(--line2);border-radius:3px;padding:3px 6px;background:var(--inp);color:var(--ink)"> %</td>
+      <td style="text-align:right" id="scp${i}"></td><td style="text-align:right;color:var(--faint)">${st?NR.fmtNum(st[1]*100,2)+" %":"–"}</td></tr>`}).join("");
+      d.querySelectorAll("[data-si]").forEach(inp=>inp.oninput=()=>{const v=NR.parseNum(inp.value);rows[+inp.dataset.si][1]=v==null?NaN:v/100;check()});check()};
+    const check=()=>{let err="";rows.forEach((r,i)=>{const el=q(`[data-si="${i}"]`);let bad=!(r[1]>=0&&r[1]<=1)||(i&&!(r[1]<rows[i-1][1]-1e-9));if(i===rows.length-1)bad=false;if(el)el.style.borderColor=bad?"var(--red)":"";if(bad&&!err)err=!(r[1]>=0&&r[1]<=1)?"Bitte Werte zwischen 0 und 100 % eintragen.":"Die Prozentwerte müssen von der besten zur schlechtesten Note kleiner werden."});
+      const lims=err?[]:NR.limits(base,pmax,pstep,rows);rows.forEach((r,i)=>{const c=q("#scp"+i);if(c)c.textContent=lims[i]?kf(lims[i].lim):"–"});
+      q("#scerr").textContent=err;q("#scok").disabled=!!err;
+      if(L){const n=err?0:kNoteDiff(L,T=>{T[g?"scG":"sc"]={...kSc(T,g),rows:cloneRows(rows)}});q("#scmn").textContent=(n?`Damit ändern sich ${n} Note${n>1?"n":""} in dieser Arbeit. `:"Die Noten dieser Arbeit ändern sich nicht. ")+(mode==="arbeit"?"Der gespeicherte Schlüssel bleibt unverändert.":"Künftige Arbeiten nutzen den geänderten Schlüssel; andere bestehende Auswertungen bleiben, wie sie sind.")}
+      return !err};
+    if(L)d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;d.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x===b));check()});
+    draw();
+    const applyL=(nm,adj)=>{if(!L)return;const k=g?"scG":"sc";L[k]={name:nm,rows:cloneRows(rows),at:Date.now(),adj};if(!g)L.schulart=base;};
+    const finish=msg=>{save();d.close();toast(msg);if(L){renderKEditor(L);kCheckRows(L,L.rows.map((_,i)=>i))}onDone&&onDone()};
+    q("#scx").onclick=()=>d.close();
+    if(q("#scstd"))q("#scstd").onclick=()=>{rows=cloneRows(stdRows);draw()};
+    if(q("#scdel"))q("#scdel").onclick=async()=>{if(!(await askYesNo(`„${e.name}“ löschen?`,"Der Schlüssel verschwindet aus der Auswahl. Auswertungen, die damit bewertet wurden, behalten ihre Grenzen.","Ja, löschen")))return;delete SCDB().own[e.name];save();d.close();toast("Schlüssel gelöscht");onDone&&onDone()};
+    q("#scown").onclick=()=>{if(!check())return;let nm=prompt("Name für den eigenen Schlüssel:",`${base} – eigener`);if(!nm)return;nm=nm.trim();
+      if(NR.SCALES[nm]){alert("So heißt schon ein Standard-Schlüssel.");return}
+      if(SCDB().own[nm]&&!confirm(`„${nm}“ gibt es schon. Überschreiben?`))return;
+      SCDB().own[nm]={base,rows:cloneRows(rows)};applyL(nm,false);finish(`Eigener Schlüssel „${nm}“ gespeichert`)};
+    q("#scok").onclick=()=>{if(!check())return;
+      if(L&&mode==="arbeit"){applyL(cur.name,!sameRows(rows,scGet(cur.name).rows));finish("Grenzen nur für diese Arbeit angepasst");return}
+      const S=SCDB();if(e.kind==="own")S.own[e.name].rows=cloneRows(rows);else{if(sameRows(rows,NR.SCALES[e.name]))delete S.over[e.name];else S.over[e.name]=cloneRows(rows)}
+      applyL(e.name,false);finish(L?"Schlüssel dauerhaft geändert und für diese Arbeit übernommen":"Schlüssel gespeichert – gilt für neue Arbeiten")};
+  });
 }
 function renderKeyView(){
   if(!DB.kkey)DB.kkey={schulart:"BG: Eingangsklasse",max:100,step:.5};const K=DB.kkey;
-  const rows=keyRows(K.schulart,K.max,K.step);
+  const e=scGet(K.schulart);K.schulart=e.name;
+  const rows=keyRows(e.base,K.max,K.step,e.rows);
   $("#content").innerHTML=`<div class="head"><div><button class="btn ghost" id="kback" style="padding:2px 0;margin-bottom:6px;color:var(--mut)">← Alle Auswertungen</button>
-    <div class="rubric">Korrektur · Notenschlüssel</div><h1>Punkteverteilung</h1><p class="note" style="margin:0">Ober- und Untergrenze jeder Note – zum Planen oder zum Bekanntgeben der Arbeit. Unabhängig von den Auswertungen.</p></div>
-    <div class="tools"><button class="btn pri" id="kpr">Drucken / als PDF speichern</button></div></div>
+    <div class="rubric">Korrektur · Notenschlüssel</div><h1>Punkteverteilung</h1><p class="note" style="margin:0">Ober- und Untergrenze jeder Note – zum Planen oder zum Bekanntgeben der Arbeit. Änderungen an einem Schlüssel gelten nur für neue Arbeiten.</p></div>
+    <div class="tools"><button class="btn" id="kedit">${I.cog}Bearbeiten</button><button class="btn" id="kio">notenschluessel.json …</button><button class="btn pri" id="kpr">Drucken / als PDF speichern</button></div></div>
   <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
-    <label class="kf" style="min-width:220px">Notenschlüssel<select id="ka">${NR.TYPES.map(t=>`<option ${t===K.schulart?"selected":""}>${t}</option>`).join("")}</select></label>
+    <label class="kf" style="min-width:260px">Notenschlüssel<select id="ka">${scOpts(K.schulart)}</select></label>
     <label class="kf" style="width:130px">Gesamtpunkte<input id="km" inputmode="decimal" value="${kf(K.max)}"></label>
     <label class="kf" style="width:160px">Schrittweite<select id="ks"><option value="0.5" ${K.step===.5?"selected":""}>halbe Punkte</option><option value="1" ${K.step===1?"selected":""}>ganze Punkte</option></select></label></div>
-  <div class="gridwrap" style="max-width:560px"><table class="g kkey"><thead><tr class="cols"><th style="text-align:left;padding-left:10px">${K.schulart==="BG: Kursstufe"?"NP":"Note"}</th><th>von Punkten</th><th>bis Punkten</th><th>ab Prozent</th></tr></thead>
-  <tbody>${rows.map(r=>`<tr class="${kFail(r.g,K.schulart)?"bad":""}"><td style="text-align:left;padding-left:10px"><span class="plak ${kFail(r.g,K.schulart)?"bad":""}" style="cursor:default">${NR.fmtGrade(r.g,K.schulart)}</span></td><td><span class="v" style="color:var(--ink);font-weight:600">${r.empty?"–":kf(r.lo)}</span></td><td><span class="v">${r.empty?"–":kf(r.hi)}</span></td><td><span class="v">${NR.fmtNum(r.pct*100,1)} %</span></td></tr>`).join("")}</tbody></table></div>
+  ${e.kind!=="std"?`<p class="note" style="margin:0;color:var(--hon)">${e.kind==="own"?"Eigener Schlüssel auf Basis „"+esc(e.base)+"“":"Angepasst – weicht vom Standard ab"}</p>`:""}
+  <div class="gridwrap" style="max-width:560px"><table class="g kkey"><thead><tr class="cols"><th style="text-align:left;padding-left:10px">${e.base==="BG: Kursstufe"?"NP":"Note"}</th><th>von Punkten</th><th>bis Punkten</th><th>ab Prozent</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr class="${kFail(r.g,e.base)?"bad":""}"><td style="text-align:left;padding-left:10px"><span class="plak ${kFail(r.g,e.base)?"bad":""}" style="cursor:default">${NR.fmtGrade(r.g,e.base)}</span></td><td><span class="v" style="color:var(--ink);font-weight:600">${r.empty?"–":kf(r.lo)}</span></td><td><span class="v">${r.empty?"–":kf(r.hi)}</span></td><td><span class="v">${NR.fmtNum(r.pct*100,1)} %</span></td></tr>`).join("")}</tbody></table></div>
   <p class="note" style="margin:0">„–“: Bei wenigen Gesamtpunkten fallen manche Notenstufen zusammen; es zählt dann die bessere Note.</p>`;
   $("#kback").onclick=()=>{view.ksub=null;renderErst()};
-  $("#ka").onchange=e=>{K.schulart=e.target.value;save();renderKeyView()};
-  $("#km").onchange=e=>{const x=NR.parseNum(e.target.value);if(x>0)K.max=x;save();renderKeyView()};
-  $("#ks").onchange=e=>{K.step=+e.target.value;save();renderKeyView()};
-  $("#kpr").onclick=()=>printKey(K.schulart,K.max,K.step,"");
+  $("#ka").onchange=ev=>{K.schulart=ev.target.value;save();renderKeyView()};
+  $("#km").onchange=ev=>{const x=NR.parseNum(ev.target.value);if(x>0)K.max=x;save();renderKeyView()};
+  $("#ks").onchange=ev=>{K.step=+ev.target.value;save();renderKeyView()};
+  $("#kedit").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openScaleEditor({name:K.schulart,max:K.max,onDone:renderKeyView})};
+  $("#kio").onclick=()=>openScaleIO();
+  $("#kpr").onclick=()=>printKey([{label:"",name:e.name,type:e.base,rows:e.rows,max:K.max,step:K.step}],"");
 }
-function printKey(type,max,step,title,second){
-  const one=(type,max,step,lab)=>{const rows=keyRows(type,max,step);
-    return `<div style="flex:1"><div class="pr" style="margin-bottom:4pt">${lab||""}${esc(type)} · ${kf(max)} Punkte · ${STEPN[step]}</div><table><thead><tr><th class="l">${type==="BG: Kursstufe"?"NP":"Note"}</th><th>von</th><th>bis</th><th>ab %</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l ${kFail(r.g,type)?"b":""}" style="font-weight:600">${NR.fmtGrade(r.g,type)}</td><td>${r.empty?"–":kf(r.lo)}</td><td>${r.empty?"–":kf(r.hi)}</td><td>${NR.fmtNum(r.pct*100,1)}</td></tr>`).join("")}</tbody></table></div>`};
+function openScaleIO(){
+  const S=SCDB(),n=Object.keys(S.over).length+Object.keys(S.own).length;
+  dialog(`<h2>Notenschlüssel austauschen</h2>
+  <p style="margin:0;color:var(--mut);line-height:1.55">In NotiQ liegen deine Schlüssel verschlüsselt bei deinen Daten (und damit in jeder Sicherung bzw. der verbundenen Cloud-Datei). Für <b>NotiQ light</b> und neue Geräte gibt es die Datei <code>notenschluessel.json</code>: Lege sie in dein GitHub-Repository neben index.html – beide Apps lesen sie beim Start.</p>
+  <p class="note" style="margin:0">${n?`${n} angepasste bzw. eigene Schlüssel vorhanden.`:"Noch keine angepassten oder eigenen Schlüssel."}</p>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="row" style="gap:8px"><button class="btn" id="sio">Datei einlesen …</button><input type="file" id="sif" accept=".json,application/json" hidden></span>
+  <span class="row" style="gap:8px"><button class="btn" id="six">Schließen</button><button class="btn pri" id="sie">${I.exp}notenschluessel.json exportieren</button></span></div>`,d=>{
+    d.querySelector("#six").onclick=()=>d.close();
+    d.querySelector("#sie").onclick=()=>download(new Blob([JSON.stringify(scalesJSON(),null,1)],{type:"application/json"}),"notenschluessel.json");
+    d.querySelector("#sio").onclick=()=>d.querySelector("#sif").click();
+    d.querySelector("#sif").onchange=async ev=>{try{const j=JSON.parse(await ev.target.files[0].text());const k=mergeScales(j,true);if(!j||j.art!=="notenschluessel")throw 0;save();toast(k?`${k} Schlüssel übernommen`:"Keine neuen Schlüssel in der Datei");d.close();if(view.ksub==="key")renderKeyView()}catch(x){toast("Datei nicht lesbar")}};
+  });
+}
+function printKey(list,title){
+  const one=k=>{const rows=keyRows(k.type,k.max,k.step,k.rows);
+    return `<div style="flex:1"><div class="pr" style="margin-bottom:4pt">${k.label||""}${esc(k.name)} · ${kf(k.max)} Punkte · ${STEPN[k.step]}</div><table><thead><tr><th class="l">${k.type==="BG: Kursstufe"?"NP":"Note"}</th><th>von</th><th>bis</th><th>ab %</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l ${kFail(r.g,k.type)?"b":""}" style="font-weight:600">${NR.fmtGrade(r.g,k.type)}</td><td>${r.empty?"–":kf(r.lo)}</td><td>${r.empty?"–":kf(r.hi)}</td><td>${NR.fmtNum(r.pct*100,1)}</td></tr>`).join("")}</tbody></table></div>`};
   $("#print").innerHTML=`<style>@page{size:A4 portrait;margin:14mm}</style><div class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">NOTENSCHLÜSSEL</div><h3>${esc(title||"Punkteverteilung")}</h3></div><div class="pm">${esc(DB.teacher||"")}<br>${new Date().toLocaleDateString("de-DE")}</div></div>
-  <div style="display:flex;gap:18pt;align-items:flex-start">${one(type,max,step,second?"EINZEL · ":"")}${second?one(second[0],second[1],second[2],"GESAMT · "):""}</div>
-  <div class="foot"><span>Bei gleicher Untergrenze zählt die bessere Note.</span><span>NotiQ</span></div></div>`;
+  <div style="display:flex;gap:18pt;align-items:flex-start">${list.map(one).join("")}</div>
+  <div class="foot"><span>Bei gleicher Untergrenze zählt die bessere Note. „–“: Notenstufe fällt bei dieser Punktzahl weg.</span><span>NotiQ</span></div></div>`;
   setTimeout(()=>window.print(),50);
+}
+
+/* ---------- Namensabgleich (verzeiht Umlaute, Groß/klein, vertauschte Reihenfolge, kleine Tippfehler) ---------- */
+const kFold=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
+const kFold2=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^a-z]/g,"");
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function splitName(n,v){n=String(n||"").trim();v=String(v||"").trim();
+  if(!v&&n.includes(",")){const p=n.split(",");return [p[0].trim(),p.slice(1).join(" ").trim()]}
+  if(!v&&/\s/.test(n)){const p=n.split(/\s+/);return [p.pop(),p.join(" ")]}return [n,v]}
+function kMatch(list,n,v,used){ // list: [{id,n,v}]
+  [n,v]=splitName(n,v);const N=[kFold(n),kFold2(n)],V=[kFold(v),kFold2(v)];if(!N[0]&&!V[0])return {s:null,lvl:null};
+  const free=list.filter(x=>!used||!used.has(x.id));
+  const eq=(a,B)=>B.includes(kFold(a))||B.includes(kFold2(a));
+  let h=free.filter(x=>eq(x.n,N)&&(eq(x.v,V)||!V[0]));if(h.length===1)return {s:h[0],lvl:V[0]?"sicher":"wahrscheinlich"};
+  h=free.filter(x=>eq(x.n,V)&&eq(x.v,N));if(h.length===1)return {s:h[0],lvl:"sicher"};
+  h=free.filter(x=>eq(x.n,N)&&V[0]&&kFold(x.v)[0]===V[0][0]);if(h.length===1)return {s:h[0],lvl:"wahrscheinlich"};
+  h=free.filter(x=>eq(x.n,N));if(h.length===1)return {s:h[0],lvl:"wahrscheinlich"};
+  if(V[0]){h=free.filter(x=>eq(x.v,V)&&lev(kFold(x.n),N[0])<=Math.max(1,Math.min(2,Math.floor(N[0].length/3))));if(h.length===1)return {s:h[0],lvl:"prüfen"}}
+  const full=N[0]+V[0];let best=null,bd=99,tie=false;
+  for(const x of free){const d=Math.min(lev(kFold(x.n)+kFold(x.v),full),lev(kFold(x.v)+kFold(x.n),full),V[0]?99:lev(kFold(x.n),N[0]));if(d<bd){bd=d;best=x;tie=false}else if(d===bd)tie=true}
+  const lim=Math.max(1,Math.min(3,Math.floor(full.length/4)));
+  if(best&&!tie&&bd<=lim)return {s:best,lvl:"prüfen"};return {s:null,lvl:null};
+}
+const LVL={sicher:["ok","sicher"],wahrscheinlich:["ok","wahrscheinlich"],"prüfen":["warn","bitte prüfen"]};
+
+/* ---------- Aus Excel einfügen (Korrektur) ---------- */
+function kPasteTargets(L){const t=[["","— ignorieren —"],["n","Nachname"],["v","Vorname"],["nv","Nachname, Vorname"],["vn","Vorname Nachname"]];
+  for(let i=0;i<8;i++)t.push(["a"+i,"A"+(i+1)]);if(L.type==="deutsch"&&L.abz!==false)t.push(["abz","Abzug Sprache"]);t.push(["mdl","mdl. Note"]);
+  if(L.type==="pflege")t.push(["k1","Pkt. KuK 1"],["k2","Pkt. KuK 2"]);return t}
+function kGuessCol(h,i,n){h=String(h||"").toLowerCase().trim();
+  if(/^nach/.test(h))return "n";if(/^vor/.test(h))return "v";if(/name/.test(h))return "nv";
+  let m=h.match(/^a\s*(\d)$/)||h.match(/^aufgabe\s*(\d)/);if(m&&+m[1]>=1&&+m[1]<=8)return "a"+(+m[1]-1);
+  if(/abzug/.test(h))return "abz";if(/mdl|mündl|muendl/.test(h))return "mdl";if(/kuk\s*1/.test(h))return "k1";if(/kuk\s*2/.test(h))return "k2";
+  if(h)return "";return i===0?(n>1?"n":"nv"):i===1?"v":""}
+function openKPaste(L){
+  const T=kPasteTargets(L),linked=!!(L.cls&&L.rows.some(r=>r.sid));
+  dialog(`<h2>Aus Excel einfügen · ${esc(L.name)}</h2>
+  <p style="margin:0;color:var(--mut)">Zeilen in Excel markieren (mit oder ohne Kopfzeile), kopieren und hier mit Strg+V bzw. ⌘+V einfügen. Kopfzeilen wie „A1“, „Abzug Sprache“ oder „mdl. Note“ werden erkannt; Namen werden der Liste zugeordnet – Reihenfolge egal.</p>
+  <textarea id="kpt" placeholder="Hier einfügen …"></textarea><div id="kpp"></div>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><span class="row" style="gap:14px"><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="kpo"> vorhandene Werte überschreiben</label>
+  ${linked?"":`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="kpn" checked> nicht gefundene Namen als neue Zeilen anlegen</label>`}</span>
+  <span class="row" style="gap:8px"><span class="note" id="kpi"></span><button class="btn" id="kpx">Abbrechen</button><button class="btn pri" id="kpg">Übernehmen</button></span></div>`,d=>{
+    const q=s=>d.querySelector(s);let rows=[],map=[],hdr=false,pick={};
+    const list=()=>L.rows.map((r,i)=>({id:String(i),n:r.k,v:r.v}));
+    const parse=()=>{const txt=q("#kpt").value.replace(/\r/g,"").replace(/\n+$/,"");rows=txt?txt.split("\n").map(l=>l.split("\t")):[];
+      const n=Math.max(0,...rows.map(r=>r.length));hdr=rows.length>1&&rows[0].some(x=>/[a-zäöü]/i.test(x))&&rows[0].every(x=>NR.parseNum(x)===null)&&/a\s*1|nach|vor|name|abzug|mdl|kuk|aufgabe/i.test(rows[0].join(" "));
+      map=[...Array(n)].map((_,i)=>kGuessCol(hdr?rows[0][i]:"",i,n));pick={};draw()};
+    const plan=()=>{const body=hdr?rows.slice(1):rows,used=new Set(),out=[];
+      body.forEach((r,bi)=>{let n="",v="";const vals={};let bad=[];
+        map.forEach((m,i)=>{const x=(r[i]||"").trim();if(!m)return;if(m==="n")n=x;else if(m==="v")v=x;else if(m==="nv"){const p=x.split(",");n=p[0].trim();v=(p[1]||"").trim()}
+          else if(m==="vn"){const p=x.split(/\s+/);n=p.pop()||"";v=p.join(" ")}else if(x!==""){const y=NR.parseNum(x);if(y===null)bad.push(x);else vals[m]=y}});
+        if(!n&&!v&&!Object.keys(vals).length)return;
+        let M=pick[bi]!==undefined?{s:pick[bi]===""?null:list()[+pick[bi]],lvl:pick[bi]===""?null:"sicher"}:kMatch(list(),n,v,used);if(M.s)used.add(M.s.id);
+        Object.keys(vals).forEach(k=>{if(k[0]==="a"&&vals[k]>L.max+1e-9)bad.push(kf(vals[k]))});
+        out.push({bi,n,v,vals,bad,M})});return out};
+    const draw=()=>{const P=plan(),n=map.length;if(!rows.length){q("#kpp").innerHTML="";return}
+      const ro=list();
+      let h=`<div class="note">${P.length} Zeilen erkannt${hdr?" · Kopfzeile wird übersprungen":""}</div><div class="prev" style="max-height:300px"><table><thead><tr>${map.map((m,i)=>`<th><select data-mi="${i}">${T.map(([v,l])=>`<option value="${v}" ${m===v?"selected":""}>${l}</option>`).join("")}</select></th>`).join("")}<th style="text-align:left">→ Zeile in der Auswertung</th></tr></thead><tbody>`;
+      h+=P.slice(0,60).map(p=>{const r=(hdr?rows.slice(1):rows)[p.bi],lv=p.M.lvl?LVL[p.M.lvl]:null;
+        return `<tr>${[...Array(n)].map((_,i)=>`<td>${esc(r[i]||"")}</td>`).join("")}<td><select data-pb="${p.bi}" style="font-size:12px"><option value="">${linked||!(q("#kpn")&&q("#kpn").checked)?"— nicht übernehmen —":"— als neue Zeile —"}</option>${ro.map(x=>`<option value="${x.id}" ${p.M.s&&p.M.s.id===x.id?"selected":""}>${esc(x.n)}${x.v?", "+esc(x.v):""}</option>`).join("")}</select>
+        <span class="kts ${p.bad.length?"bad":lv?lv[0]:"bad"}">${p.bad.length?"ungültig: "+esc(p.bad.join(", ")):lv?lv[1]:"nicht gefunden"}</span></td></tr>`}).join("");
+      q("#kpp").innerHTML=h+`</tbody></table></div>`;
+      d.querySelectorAll("[data-mi]").forEach(s=>s.onchange=()=>{map[+s.dataset.mi]=s.value;draw()});
+      d.querySelectorAll("[data-pb]").forEach(s=>s.onchange=()=>{pick[+s.dataset.pb]=s.value;draw()});
+      q("#kpi").textContent=`${P.filter(p=>p.M.s&&!p.bad.length).length} zugeordnet · ${P.filter(p=>!p.M.s).length} offen · ${P.filter(p=>p.bad.length).length} ungültig`};
+    q("#kpt").addEventListener("input",parse);if(q("#kpn"))q("#kpn").onchange=draw;
+    q("#kpx").onclick=()=>d.close();
+    q("#kpg").onclick=()=>{if(!map.some(m=>m&&!["n","v","nv","vn"].includes(m))){alert("Bitte mindestens eine Spalte mit Punkten oder Noten zuordnen.");return}
+      const P=plan(),over=q("#kpo").checked,addNew=q("#kpn")&&q("#kpn").checked;let n=0,skip=0,neu=0;const touched=[];
+      for(const p of P){if(p.bad.length)continue;let i=p.M.s?+p.M.s.id:null;
+        if(i===null){if(!addNew||!(p.n||p.v)||L.rows.length>=40)continue;L.rows.push(kRow(p.n,p.v));i=L.rows.length-1;neu++}
+        const r=L.rows[i];for(const [k,v] of Object.entries(p.vals)){const old=kGet(r,k);if(old!==null&&old!==undefined&&!over){if(Math.abs(old-v)>1e-9)skip++;continue}kSet(r,k,v);n++}touched.push(i)}
+      save();d.close();renderKEditor(L);kCheckRows(L,touched);
+      toast(`${n} Werte eingetragen${neu?` · ${neu} neue Zeilen`:""}${skip?` · ${skip} vorhandene nicht überschrieben`:""}`)};
+  });
+}
+
+/* ---------- Austauschformat NotiQ light (CSV) ----------
+   Zeile 1: "NotiQ light;1" · danach Schlüssel;Wert-Zeilen: Bezeichnung, Fach (Deutsch|Englisch|Pflege), Notenschlüssel (Name), Basis (Standard-Typ),
+   Grenzen (je Zelle "Note=Prozent", z. B. "1,25=86"), Gesamtpunkte, Schrittweite, Aufgaben, Abzug Sprache (an|aus), x,5 (besser|schlechter), Datum,
+   bei Pflege zusätzlich Gesamtwertung (Name;Basis;Gesamtpunkte;Schrittweite) und Grenzen Gesamt; optional Rechenhilfe-Zeilen "Ab Punkten"/"Note" (für Excel-Formeln).
+   Dann eine Leerzeile und die Tabelle mit fester Kopfzeile:
+   Nr.;Nachname;Vorname;A1;A2;A3;A4;A5;A6;A7;A8;Punkte;Note;Abzug Sprache;Note final;mdl. Note;Pkt. KuK 1;Pkt. KuK 2;Pkt. gesamt;Note gesamt
+   Zellen, die mit "=" beginnen, sind Excel-Formeln und werden beim Import ignoriert – NotiQ rechnet aus den Punkten neu. Trennzeichen ; (auch Tab/Komma erkannt), UTF-8. */
+const LIGHT_HDR=["Nr.","Nachname","Vorname","A1","A2","A3","A4","A5","A6","A7","A8","Punkte","Note","Abzug Sprache","Note final","mdl. Note","Pkt. KuK 1","Pkt. KuK 2","Pkt. gesamt","Note gesamt"];
+function csvSplit(line,sep){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];
+  if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out}
+const colL=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+function lightCSV(L){
+  const C=kCompute(L),de=L.type==="deutsch",pf=L.type==="pflege",kurs=L.schulart==="BG: Kursstufe";
+  const q=v=>{if(v===null||v===undefined)return "";if(typeof v==="number")return String(+v.toFixed(4)).replace(".",",");const s=String(v);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const lines=[["NotiQ light","1"],["Bezeichnung",L.name],["Fach",KTYPE[L.type]],["Notenschlüssel",kScLabel(L)],["Basis",L.schulart],
+    ["Grenzen",...kSc(L).rows.map(([g,p])=>`${String(g).replace(".",",")}=${String(+(p*100).toFixed(3)).replace(".",",")}`)],
+    ["Gesamtpunkte",L.max],["Schrittweite",L.step],["Aufgaben",L.nA],["Abzug Sprache",de&&L.abz!==false?"an":"aus"],["x,5",L.tie],["Datum",new Date().toISOString().slice(0,10)]];
+  const lim=kLim(L).slice().reverse();const r1=lines.length+1;lines.push(["Ab Punkten",...lim.map(x=>x.lim)],["Note",...lim.map(x=>x.g)]);
+  let rG=null;if(pf){lines.push(["Gesamtwertung",kScLabel(L,1),L.schulartG,L.maxG,L.stepG],["Grenzen Gesamt",...kSc(L,1).rows.map(([g,p])=>`${String(g).replace(".",",")}=${String(+(p*100).toFixed(3)).replace(".",",")}`)]);
+    const lg=kLim(L,1).slice().reverse();rG=lines.length+1;lines.push(["Ab Punkten Gesamt",...lg.map(x=>x.lim)],["Note Gesamt",...lg.map(x=>x.g)])}
+  const rng=(row,len)=>`$B$${row}:$${colL(len)}$${row}`;
+  lines.push([],LIGHT_HDR);
+  L.rows.forEach((r,i)=>{const R=lines.length+1,c=C.rows[i];
+    const f=(s)=>"="+s;
+    const row=[i+1,r.k,r.v,...r.a.map(x=>x),
+      f(`WENN(ANZAHL(D${R}:K${R})=0;"";SUMME(D${R}:K${R}))`),
+      f(`WENN(L${R}="";"";VERWEIS(L${R};${rng(r1,lim.length)};${rng(r1+1,lim.length)}))`),
+      de&&L.abz!==false?r.abz:null,
+      de&&L.abz!==false?f(`WENN(ODER(M${R}="";N${R}="");"";${kurs?`MAX(0;M${R}-ABS(N${R}))`:`MIN(6;M${R}+ABS(N${R}))`})`):null,
+      r.mdl,pf?r.k1:null,pf?r.k2:null,
+      pf?f(`WENN(ODER(L${R}="";UND(Q${R}="";R${R}=""));"";L${R}+N(Q${R})+N(R${R}))`):null,
+      pf?f(`WENN(S${R}="";"";VERWEIS(S${R};${rng(rG,kLim(L,1).length)};${rng(rG+1,kLim(L,1).length)}))`):null];
+    lines.push(row)});
+  return "﻿"+lines.map(r=>r.map(q).join(";")).join("\r\n");
+}
+function parseLightCSV(text){
+  text=text.replace(/^﻿/,"").replace(/\r/g,"");const raw=text.split("\n");
+  const sep=[";","\t",","].sort((a,b)=>(raw[0].split(b).length)-(raw[0].split(a).length))[0];
+  const lines=raw.map(l=>csvSplit(l,sep));
+  if(!/^notiq light/i.test((lines[0]||[])[0]||""))throw new Error("kein NotiQ-light-Export");
+  const meta={};let h=-1;
+  for(let i=1;i<lines.length;i++){const l=lines[i];if((l[0]||"").trim()==="Nr."){h=i;break}if(l[0])meta[l[0].trim()]=l.slice(1).map(x=>x.trim())}
+  if(h<0)throw new Error("Tabelle nicht gefunden");
+  const hdr=lines[h].map(x=>x.trim()),ix=k=>hdr.indexOf(k);
+  const num=x=>{x=(x||"").trim();if(!x||x[0]==="=")return null;return NR.parseNum(x)};
+  const grenzen=a=>(a||[]).filter(Boolean).map(c=>{const [g,p]=c.split("=");return [NR.parseNum(g),NR.parseNum(p)/100]}).filter(x=>x[0]!==null&&!isNaN(x[1]));
+  const type={deutsch:"deutsch",englisch:"englisch",pflege:"pflege"}[(meta["Fach"]?.[0]||"").toLowerCase()]||"deutsch";
+  const base=meta["Basis"]?.[0];if(!NR.SCALES[base])throw new Error("unbekannter Notenschlüssel");
+  const M={name:meta["Bezeichnung"]?.[0]||"Import NotiQ light",type,scName:(meta["Notenschlüssel"]?.[0]||base).replace(/ · angepasst.*$/,""),base,rows:grenzen(meta["Grenzen"]),
+    max:NR.parseNum(meta["Gesamtpunkte"]?.[0])||100,step:NR.parseNum(meta["Schrittweite"]?.[0])||.5,nA:Math.min(8,Math.max(1,parseInt(meta["Aufgaben"]?.[0],10)||8)),
+    abz:(meta["Abzug Sprache"]?.[0]||"an")!=="aus",tie:meta["x,5"]?.[0]==="schlechter"?"schlechter":"besser",date:meta["Datum"]?.[0]||""};
+  if(!M.rows.length)M.rows=cloneRows(NR.SCALES[base]);
+  if(type==="pflege"&&meta["Gesamtwertung"]){const g=meta["Gesamtwertung"];M.G={scName:(g[0]||g[1]).replace(/ · angepasst.*$/,""),base:NR.SCALES[g[1]]?g[1]:"Pflege: 3BFP",max:NR.parseNum(g[2])||45,step:NR.parseNum(g[3])||.5,rows:grenzen(meta["Grenzen Gesamt"])};if(!M.G.rows.length)M.G.rows=cloneRows(NR.SCALES[M.G.base])}
+  M.rows_=[];for(let i=h+1;i<lines.length;i++){const l=lines[i];if(!l.some(x=>x&&x.trim()))continue;
+    const r={k:(l[ix("Nachname")]||"").trim(),v:(l[ix("Vorname")]||"").trim(),a:[1,2,3,4,5,6,7,8].map(n=>num(l[ix("A"+n)])),abz:num(l[ix("Abzug Sprache")]),mdl:num(l[ix("mdl. Note")]),k1:num(l[ix("Pkt. KuK 1")]),k2:num(l[ix("Pkt. KuK 2")])};
+    if(r.k||r.v||r.a.some(x=>x!==null)||r.mdl!==null)M.rows_.push(r)}
+  return M;
+}
+function openLightImport(){
+  const inp=document.createElement("input");inp.type="file";inp.accept=".csv,text/csv,text/plain";
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;let M;try{M=parseLightCSV(await f.text())}catch(e){alert("Die Datei ist kein NotiQ-light-Export ("+e.message+").");return}lightImportDialog(M,f.name)};inp.click();
+}
+function lightImportDialog(M,fname){
+  const y=Y(),cls=y.classes.filter(c=>c.students.length);
+  if(!cls.length)return toast("Lege zuerst im Notenbuch eine Klasse mit Schüler:innen an");
+  const known=scList().find(e=>e.name===M.scName&&e.base===M.base),sameSc=known&&sameRows(known.rows,M.rows);
+  const hjNow=(new Date().getMonth()+1)>=2&&(new Date().getMonth()+1)<=7?2:1;
+  const guessC=cls.map(c=>({c,n:M.rows_.filter(r=>kMatch(c.students.map(s=>({id:s.id,n:s.n,v:s.v})),r.k,r.v).s).length})).sort((a,b)=>b.n-a.n)[0].c;
+  dialog(`<h2>Aus NotiQ light importieren</h2>
+  <p style="margin:0;color:var(--mut)">${esc(fname)} · <b>${esc(M.name)}</b> · ${KTYPE[M.type]} · ${M.rows_.length} Arbeiten · ${esc(M.scName)} · ${kf(M.max)} Punkte${M.date?` · ${esc(M.date)}`:""}</p>
+  <div class="row"><label style="flex:1;min-width:180px">Klasse<select id="lc">${cls.map(c=>`<option value="${c.id}" ${c===guessC?"selected":""}>${esc(c.name)} ${esc(c.fach)}</option>`).join("")}</select></label>
+  <label style="flex:1;min-width:200px">Ziel<select id="lt"></select></label>
+  <label style="width:130px" id="lhw">Halbjahr<select id="lh"><option value="1" ${hjNow===1?"selected":""}>1. Halbjahr</option><option value="2" ${hjNow===2?"selected":""}>2. Halbjahr</option></select></label>
+  <label style="flex:1;min-width:180px" id="lkw">Spalte im Notenbuch<select id="lk"></select></label></div>
+  ${sameSc?"":`<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="lsc" ${known?"":"checked"}> Notenschlüssel „${esc(M.scName)}“ ${known?"(weicht von deinem ab) als eigenen Schlüssel":""} in meine Liste übernehmen</label>`}
+  <p class="note" style="margin:0">Gerechnet wird mit genau den Grenzen aus der Datei – die Noten bleiben dieselben wie unterwegs.</p>
+  <div id="lp"></div>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><span class="note" id="li"></span><span class="row" style="gap:8px"><button class="btn" id="lx">Abbrechen</button><button class="btn pri" id="lg">Importieren</button></span></div>`,d=>{
+    const q=s=>d.querySelector(s);let pick={};
+    const C=()=>cls.find(c=>c.id===q("#lc").value);
+    const fill=()=>{const c=C(),ex=KL().filter(L=>L.cls===c.id&&L.type===M.type);
+      q("#lt").innerHTML=`<option value="">Neue Auswertung anlegen</option>`+ex.map(L=>`<option value="${L.id}">in „${esc(L.name)}“ ergänzen</option>`).join("");
+      const opts=kTargetsFor(c,+q("#lh").value),free=opts.find(o=>o.t==="ka"&&!c.students.some(s=>num(s.g[o.key])))||opts[0];
+      q("#lk").innerHTML=opts.map(o=>{const n=c.students.filter(s=>num(s.g[o.key])).length;return `<option value="${o.key}" ${o===free?"selected":""}>${o.l}${n?` · ${n} Noten vorhanden`:""}</option>`}).join("");pick={};tg()};
+    const tg=()=>{const nw=!q("#lt").value;q("#lhw").style.display=q("#lkw").style.display=nw?"":"none";draw()};
+    const plan=()=>{const c=C(),list=c.students.map(s=>({id:s.id,n:s.n,v:s.v})),used=new Set();
+      return M.rows_.map((r,i)=>{let m=pick[i]!==undefined?{s:pick[i]?list.find(x=>x.id===pick[i]):null,lvl:pick[i]?"sicher":null}:kMatch(list,r.k,r.v,used);if(m.s)used.add(m.s.id);return {i,r,m}})};
+    const draw=()=>{const c=C(),P=plan();
+      q("#lp").innerHTML=`<div class="prev" style="max-height:320px"><table style="width:100%"><thead><tr><th style="text-align:left">NotiQ light</th><th style="text-align:right">Punkte</th><th style="text-align:left">→ Schüler:in in ${esc(c.name)}</th><th style="text-align:left">Zuordnung</th></tr></thead><tbody>${P.map(p=>{const lv=p.m.lvl?LVL[p.m.lvl]:null;
+        return `<tr><td>${esc(p.r.k)}${p.r.v?", "+esc(p.r.v):""}</td><td style="text-align:right">${kf(NR.sum(p.r.a))}</td><td><select data-lp="${p.i}" style="font-size:12px;padding:3px;border:1px solid var(--line2);border-radius:3px;background:var(--inp);color:var(--ink)"><option value="">— nicht übernehmen —</option>${c.students.map(s=>`<option value="${s.id}" ${p.m.s&&p.m.s.id===s.id?"selected":""}>${esc(s.n)}, ${esc(s.v)}</option>`).join("")}</select></td><td class="kts ${lv?lv[0]:"bad"}">${lv?lv[1]:"nicht gefunden"}</td></tr>`}).join("")}</tbody></table></div>`;
+      d.querySelectorAll("[data-lp]").forEach(s=>s.onchange=()=>{pick[+s.dataset.lp]=s.value;draw()});
+      const ok=P.filter(p=>p.m.s).length,miss=c.students.length-ok;
+      q("#li").textContent=`${ok} von ${P.length} zugeordnet${P.length-ok?` · ${P.length-ok} ohne Zuordnung`:""} · ${miss} in der Klasse ohne Arbeit`};
+    q("#lc").onchange=fill;q("#lh").onchange=fill;q("#lt").onchange=tg;fill();
+    q("#lx").onclick=()=>d.close();
+    q("#lg").onclick=async()=>{const c=C(),P=plan().filter(p=>p.m.s);if(!P.length){alert("Keine Zuordnung – bitte Namen zuordnen.");return}
+      if(q("#lsc")&&q("#lsc").checked){let nm=M.scName;if(NR.SCALES[nm]||(SCDB().own[nm]&&!sameRows(SCDB().own[nm].rows,M.rows)))nm=`${M.scName} (light ${M.date||new Date().toLocaleDateString("de-DE")})`;SCDB().own[nm]={base:M.base,rows:cloneRows(M.rows)}}
+      let L,conf=0,n=0;
+      if(q("#lt").value){L=KL().find(x=>x.id===q("#lt").value);kSyncStudents(L)}
+      else{const key=q("#lk").value,occ=c.students.filter(s=>num(s.g[key])).length;
+        if(occ&&!(await askYesNo("Spalte schon belegt",`In ${esc(c.name)} · ${esc(kKeyLabel(c,key))} stehen schon ${occ} Noten. Trotzdem als Ziel verwenden? Überschrieben wird erst nach Rückfrage.`,"Ja",false)))return;
+        L=newKorr(M.name,M.type,kClassRows(c),c.id,M.base);L.sc={name:M.scName,rows:cloneRows(M.rows),at:Date.now(),adj:!(known&&sameRows(known.rows,M.rows))};
+        if(M.G){L.schulartG=M.G.base;L.maxG=M.G.max;L.stepG=M.G.step;L.scG={name:M.G.scName,rows:cloneRows(M.G.rows),at:Date.now(),adj:false}}
+        Object.assign(L,{max:M.max,step:M.step,nA:M.nA,tie:M.tie,target:{cid:c.id,key},clsName:c.name,clsFach:c.fach});if(M.type==="deutsch")L.abz=M.abz;
+        if(M.type==="englisch")L.tasks=[Math.min(3,M.nA),M.nA];else L.tasks=[M.nA];KL().unshift(L)}
+      for(const p of P){const r=L.rows.find(x=>x.sid===p.m.s.id);if(!r)continue;
+        const put=(k,v)=>{if(v===null)return;const o=kGet(r,k);if(o!==null&&o!==undefined){if(Math.abs(o-v)>1e-9)conf++;return}kSet(r,k,v);n++};
+        p.r.a.forEach((v,j)=>put("a"+j,v));put("abz",p.r.abz);put("mdl",p.r.mdl);put("k1",p.r.k1);put("k2",p.r.k2)}
+      save();d.close();view.mode="erst";view.ksub=null;view.kid=L.id;render();
+      toast(`${P.length} Arbeiten importiert${conf?` · ${conf} abweichende Werte nicht überschrieben`:""}`);
+      if(L.sent)kCheckRows(L,L.rows.map((_,i)=>i))};
+  });
 }
 
 /* ---------- Auswertung drucken / als PDF ---------- */
@@ -1054,27 +1358,28 @@ function kPrintHTML(L,o){
     if(col.k==="mdl")return `<td style="color:#5B3F99">${v==null?"":kf(v)}</td>`;
     if(col.k==="sum")return `<td class="sp"><b>${kf(v)}</b></td>`;
     return `<td class="${col.sep?"sp":""}">${v==null?"":kf(v)}</td>`};
-  const th=cols.map(c=>`<th class="${c.sep||c.k==="sum"?"sp ":""}${c.note?"t":""}">${c.h}</th>`).join("");
-  const avgRow=`<tr class="avg"><td></td><td class="l"><b>Ø Klasse</b></td>${cols.map(c=>{const a=kAvg(rows.map(x=>val(x,c.k)));return `<td class="${c.sep||c.k==="sum"?"sp ":""}${c.note?"t":""}"><b>${a==null?"":(c.note||c.k==="mdl")?NR.fmtNum(a,2):kf(a,1)}</b></td>`}).join("")}</tr>`;
-  const tb=rows.map((x,n)=>`<tr><td style="color:#8A9291">${n+1}</td><td class="l"><b>${esc(x.r.k)}</b>${x.r.v?", "+esc(x.r.v):""}</td>${cols.map(c=>cell(x,c)).join("")}</tr>`).join("");
+  const bemOf=x=>{if(!o.bem||!cl||!x.r.sid)return "";const st=cl.students.find(s=>s.id===x.r.sid);return st&&st.bem||""};
+  const anyB=o.bem&&rows.some(x=>bemOf(x));
+  const th=cols.map(c=>`<th class="${c.sep||c.k==="sum"?"sp ":""}${c.note?"t":""}">${c.h}</th>`).join("")+(anyB?`<th class="l">Bemerkung</th>`:"");
+  const avgRow=`<tr class="avg"><td></td><td class="l"><b>Ø Klasse</b></td>${cols.map(c=>{const a=kAvg(rows.map(x=>val(x,c.k)));return `<td class="${c.sep||c.k==="sum"?"sp ":""}${c.note?"t":""}"><b>${a==null?"":(c.note||c.k==="mdl")?NR.fmtNum(a,2):kf(a,1)}</b></td>`}).join("")}${anyB?"<td></td>":""}</tr>`;
+  const tb=rows.map((x,n)=>`<tr><td style="color:#8A9291">${n+1}</td><td class="l"><b>${esc(x.r.k)}</b>${x.r.v?", "+esc(x.r.v):""}</td>${cols.map(c=>cell(x,c)).join("")}${anyB?`<td class="l bem" style="color:#5E6766;font-size:8pt">${esc(bemOf(x))}</td>`:""}</tr>`).join("");
   const nk=kSrcMain(L),tp=nk==="noteG"?L.schulartG:L.schulart;
   const fin=rows.map(x=>x.c[nk]).filter(v=>v!=null),dist=[1,2,3,4,5,6].map(g=>rows.filter(x=>x.c[nk==="noteG"?"stG":"st"]===g).length),mx=Math.max(1,...dist);
-  const keyT=(type,max,step,lab)=>{const lims=NR.limits(type,max,step).filter((r,i,a)=>!i||a[i-1].lim!==r.lim);const nc=lims.length>24?8:lims.length>12?6:4;
+  const keyT=(type,max,step,lab,rws)=>{const lims=NR.limits(type,max,step,rws).filter((r,i,a)=>!i||a[i-1].lim!==r.lim);const nc=lims.length>24?8:lims.length>12?6:4;
     return `<div style="flex:1;min-width:0"><div class="pr" style="color:#3E5C5A;margin-bottom:4pt">NOTENSCHLÜSSEL${lab?" · "+lab:""} · ${kf(max)} P. · AB PUNKTEN</div><div style="display:grid;grid-template-columns:repeat(${nc},auto);gap:1.5pt 10pt;font-size:8pt;justify-content:start">${lims.map(r=>`<span style="white-space:nowrap;${kFail(r.g,type)?"color:#8E1B1B":""}"><b>${fg(r.g,type)}</b> <span style="color:#5E6766">${kf(r.lim)}</span></span>`).join("")}</div></div>`};
   const tgt=L.sent&&Y().classes.find(c=>c.id===L.sent.cid);
   const T=L.tools;let tools="";
   if(L.type==="deutsch"&&NR.num(T.pages)!==null&&T.pages>0&&NR.num(T.errors)!==null)tools=`Fehler pro Seite: <b>${kf(T.errors/T.pages,1)}</b> (${kf(T.errors)} Fehler / ${kf(T.pages)} Seiten)`;
   if(L.type==="englisch"&&NR.num(T.eng[1])!==null&&NR.num(T.eng[2])!==null){const sp=NR.round((T.eng[1]+T.eng[2])/2,1);tools=`Inhalt ${kf(T.eng[0])} · Sprache ${kf(sp)} · Gesamt <b>${NR.num(T.eng[0])!==null?kf(T.eng[0]+sp):"–"}</b>`}
   return `<section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">AUSWERTUNG · ${esc(KTYPE[L.type].toUpperCase())}${cl||L.clsName?" · "+esc((cl?cl.name+" "+cl.fach:L.clsName)).toUpperCase():""} · SCHULJAHR ${esc(Y().name)}</div><h3>${esc(L.name)}</h3></div>
-  <div class="pm">${esc(DB.teacher||"")}<br>${esc(L.schulart)} · ${kf(L.max)} Punkte${L.type==="pflege"?`<br>Gesamt: ${esc(L.schulartG)} · ${kf(L.maxG)} Punkte`:""}<br>${tgt?`Notenbuch: ${esc(tgt.name)} · ${esc(kKeyLabel(tgt,L.sent.key))}<br>`:""}Stand ${date}</div></div>
+  <div class="pm">${esc(DB.teacher||"")}<br>${esc(kScLabel(L))} · ${kf(L.max)} Punkte${L.type==="pflege"?`<br>Gesamt: ${esc(kScLabel(L,1))} · ${kf(L.maxG)} Punkte`:""}<br>Schlüssel-Stand ${new Date(kSc(L).at).toLocaleDateString("de-DE")}<br>${tgt?`Notenbuch: ${esc(tgt.name)} · ${esc(kKeyLabel(tgt,L.sent.key))}<br>`:""}Stand ${date}</div></div>
   <table${o._zoom&&o._zoom<0.999?` style="zoom:${o._zoom.toFixed(3)}"`:""}><thead><tr><th>Nr.</th><th class="l">Name</th>${th}</tr></thead><tbody>${tb}${avgRow}</tbody></table>
   <div class="foot" style="align-items:flex-start">
-   ${o.dist?`<div><div class="pr" style="color:#3E5C5A;margin-bottom:4pt">NOTENVERTEILUNG${L.type==="pflege"?" · GESAMT":""}</div><div class="bars">${dist.map((n,i)=>`<div><i style="height:${Math.max(1,n/mx*28)}pt;${i>3?"background:#B8483A":""}"></i><b>${i+1}</b>${n}×</div>`).join("")}</div></div>`:""}
-   ${o.key?`<div style="display:flex;flex-direction:column;gap:8pt;flex:1;min-width:0">${keyT(L.schulart,L.max,L.step,L.type==="pflege"?"EINZEL":"")}${L.type==="pflege"?keyT(L.schulartG,L.maxG,L.stepG,"GESAMT"):""}</div>`:""}
-   <div style="display:flex;flex-direction:column;gap:4pt;align-items:flex-end;margin-left:auto">
+   ${o.dist?`<div class="fdist"><div class="pr" style="color:#3E5C5A;margin-bottom:4pt">NOTENVERTEILUNG${L.type==="pflege"?" · GESAMT":""}</div><div class="bars">${dist.map((n,i)=>`<div><i style="height:${Math.max(1,n/mx*28)}pt;${i>3?"background:#B8483A":""}"></i><b>${i+1}</b>${n}×</div>`).join("")}</div><div style="color:#8A9291;font-size:7.5pt;margin-top:3pt">x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note</div></div>`:""}
+   ${o.key?`<div class="fkey">${keyT(L.schulart,L.max,L.step,L.type==="pflege"?"EINZEL":"",kSc(L).rows)}${L.type==="pflege"?keyT(L.schulartG,L.maxG,L.stepG,"GESAMT",kSc(L,1).rows):""}</div>`:""}
+   <div class="fstat">
     <div>Arbeiten <b>${fin.length}</b>${kSus(L)!==fin.length?` von ${kSus(L)}`:""} · Ø <b>${fin.length?NR.fmtNum(kAvg(fin),2):"–"}</b> · nicht ausreichend <b style="color:#8E1B1B">${fin.filter(v=>kFail(v,tp,L.tie)).length}</b></div>
     ${tools?`<div>${tools}</div>`:""}
-    <div style="color:#8A9291">x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note${L.type==="deutsch"?" · Note final = Note mit Abzug Sprache":""}</div>
     ${o.sig?`<div class="sig" style="margin-top:14pt">Datum, Unterschrift</div>`:""}
    </div></div></section>`;
 }
@@ -1091,12 +1396,12 @@ function kChoose(L,o,fmt){
   const h=measureHTML(kPrintHTML(L,{...o,_zoom:1}),"hoch");if(h.scale>=0.9)return h;
   const q=measureHTML(kPrintHTML(L,{...o,_zoom:1}),"quer");return q.scale>h.scale?q:h;
 }
-const KPO={key:true,dist:true,sig:false,alle:false};
+const KPO={key:true,dist:true,bem:true,sig:false,alle:false};
 function openKPrint(list){
   const many=list.length>1;let fmt="auto";const o={...KPO};
   dialog(`<h2>${many?`Alle Auswertungen drucken · ${esc(Y().name)}`:`Drucken · ${esc(list[0].name)}`}</h2>
   <p style="margin:0;color:var(--mut)">${many?`${list.length} Auswertungen in einem Druckauftrag, jede auf einer neuen Seite – praktisch zum Sichern als PDF.`:"Die Auswertung mit allen Punkten, Noten und Schnitten."} Im Druckdialog „Als PDF speichern“ wählen.</p>
-  <div class="row" style="display:flex;gap:14px;flex-wrap:wrap">${[["key","Notenschlüssel"],["dist","Notenverteilung"],["sig","Unterschriftszeile"],["alle","auch Zeilen ohne Eintrag"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-po="${k}" ${o[k]?"checked":""}>${l}</label>`).join("")}</div>
+  <div class="row" style="display:flex;gap:14px;flex-wrap:wrap">${[["key","Notenschlüssel"],["dist","Notenverteilung"],["bem","Bemerkungen (aus dem Notenbuch)"],["sig","Unterschriftszeile"],["alle","auch Zeilen ohne Eintrag"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-po="${k}" ${o[k]?"checked":""}>${l}</label>`).join("")}</div>
   <div class="row" id="pfmt" style="align-items:center;gap:12px"></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="px">Schließen</button><button class="btn pri" id="pgo">Drucken / als PDF speichern</button></div>`,d=>{
     const plan=()=>{if(!many){const m=kChoose(list[0],o,fmt);return {orient:m.orient,ms:{[list[0].id]:m},worst:list[0]}}
@@ -1140,7 +1445,7 @@ function kMatrix(L){
   const rr=x=>x==null?"":NR.round(x,2);
   for(let i=0;i<Math.max(30,L.rows.length);i++){const R=D0+i,r=L.rows[i],c=C.rows[i];
     put(R,0,i+1,4);put(R,1,r?r.k:"",5);put(R,2,r?r.v:"",5);for(let j=0;j<8;j++)put(R,3+j,r?r.a[j]:null,3);put(R,11,c?c.sum:"",4);put(R,12,c?rr(c.note):"",4);
-    if(de){put(R,13,r?r.abz:null,3);put(R,14,c?rr(c.fin):"",4);put(R,15,r?r.mdl:null,7)}
+    if(de){put(R,13,r&&L.abz!==false?r.abz:null,3);put(R,14,c?rr(c.fin):"",4);put(R,15,r?r.mdl:null,7)}
     if(en)put(R,13,r?r.mdl:null,7);
     if(pf){put(R,13,r?r.mdl:null,7);put(R,14,r?r.k1:null,3);put(R,15,r?r.k2:null,3);put(R,16,c?c.own:"",10);put(R,17,c?c.tot:"",4);put(R,18,c?rr(c.noteG):"",4)}}
   if(de){const T=L.tools;hd(17,"Fehler pro Seite");put(8,17,"Seitenzahl",9);put(8,18,T.pages,3);put(9,17,"Fehler insgesamt",9);put(9,18,T.errors,3);
@@ -1154,7 +1459,8 @@ function kMatrix(L){
 }
 async function kExport(L,kind){
   const M=kMatrix(L),safe=(L.name||"Auswertung").replace(/[^\wäöüÄÖÜß-]+/g,"_").slice(0,40),dt=new Date().toLocaleDateString("sv");
-  if(kind==="csv"){const qv=v=>v==null?"":typeof v==="number"?String(v).replace(".",","):/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+  if(kind==="csv"){download(new Blob([lightCSV(L)],{type:"text/csv;charset=utf-8"}),`NotiQ_${safe}_${dt}.csv`);return}
+  if(kind==="csv-alt"){const qv=v=>v==null?"":typeof v==="number"?String(v).replace(".",","):/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
     download(new Blob(["﻿"+M.flat.map(r=>r.map(qv).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),`NotiQ_${safe}_${dt}.csv`);return}
   if(!window.ExcelJS)return toast("Excel-Modul lädt noch …");
   const wb=new ExcelJS.Workbook();wb.creator="NotiQ";const ws=wb.addWorksheet(M.sheet,{views:[{state:"frozen",xSplit:3,ySplit:8}]});
@@ -1235,7 +1541,7 @@ function renderGrid(c){
     h+=`<td class="bem"><input data-bem value="${esc(st.bem)}" placeholder="—" aria-label="Bemerkung ${esc(st.n)}"></td></tr>`;
   });
   h+=`</tbody></table></div>
-  <div class="note">${c.students.length} Schüler:innen · Eingabe: ${s.system==="NP"?"ganze NP 0–15":s.system==="Dezimal"?"Zehntel- oder Viertelnoten":"Viertelnoten, auch 2- / 2+"} · Enter springt eine Zeile nach unten · Plakette mit Honigrand = manuell festgelegt</div>`;
+  <div class="note">${c.students.length} Schüler:innen · Eingabe: ${s.system==="NP"?"ganze NP 0–15":s.system==="Dezimal"?"Zehntel- oder Viertelnoten":"Viertelnoten, auch 2- / 2+"} · ↑ ↓ oder Enter wechseln die Zeile, ← → die Spalte · Enter springt eine Zeile nach unten · Plakette mit Honigrand = manuell festgelegt</div>`;
   el.innerHTML=h;
   if(RO()){el.querySelectorAll("input").forEach(i=>i.readOnly=true);el.querySelectorAll("[data-man]").forEach(b=>b.style.cursor="default");return}
   el.querySelectorAll("input.c").forEach(inp=>{
@@ -1247,24 +1553,43 @@ function renderGrid(c){
       if(p.v==null)delete st.g[inp.dataset.f];else st.g[inp.dataset.f]=p.v;
       save();const f=inp.dataset.f,sid=st.id;renderGrid(c);
       const nx=document.querySelector(`tr[data-sid="${sid}"]`)?.nextElementSibling?.querySelector(`input[data-f="${f}"]`);
-      if(nx&&lastKey==="Enter")nx.focus();
+      if(nx&&lastKey==="down")focusSel(nx);
+      else if(["up","left","right"].includes(lastKey)){const row=document.querySelector(`tr[data-sid="${sid}"]`);focusSel(navTarget(row,row&&row.querySelector(`input[data-f="${f}"]`),lastKey))}
     };
-    inp.onkeydown=e=>{lastKey=e.key;if(e.key==="Enter"){e.preventDefault();inp.blur();if(!inp.dataset.changed){const nx=inp.closest("tr").nextElementSibling?.querySelector(`input[data-f="${inp.dataset.f}"]`);nx&&nx.focus()}}};
+    inp.onkeydown=e=>{const nav=navKey(e,inp);lastKey=nav||e.key;if(!nav)return;e.preventDefault();
+      if(inp.dataset.changed){inp.blur()}else focusSel(navTarget(inp.closest("tr"),inp,nav))};
     inp.oninput=()=>inp.dataset.changed="1";
   });
   el.querySelectorAll("[data-bem]").forEach(inp=>inp.onchange=()=>{const st=c.students.find(x=>x.id===inp.closest("tr").dataset.sid);st.bem=inp.value.trim();save();renderGrid(c)});
   el.querySelectorAll("[data-man]").forEach(b=>b.onclick=()=>openManual(c,b.closest("tr").dataset.sid,b.dataset.man));
 }
 let lastKey="";
+/* Tastatur-Navigation in Tabellen: ↑/↓ und Enter/Umschalt+Enter wechseln die Zeile, ←/→ an Anfang/Ende des Eintrags die Spalte */
+function navKey(e,inp){
+  if(e.altKey||e.ctrlKey||e.metaKey)return null;
+  if(e.key==="ArrowDown"||(e.key==="Enter"&&!e.shiftKey))return "down";
+  if(e.key==="ArrowUp"||(e.key==="Enter"&&e.shiftKey))return "up";
+  const a=inp.selectionStart,b=inp.selectionEnd,n=inp.value.length,all=a===0&&b===n;
+  if(e.key==="ArrowLeft"&&(all||(a===0&&b===0)))return "left";
+  if(e.key==="ArrowRight"&&(all||(a===n&&b===n)))return "right";
+  return null;
+}
+function navTarget(tr,inp,dir){
+  if(!tr||!inp)return null;const f=inp.dataset.f;
+  if(dir==="down"||dir==="up"){let r=tr;do{r=dir==="down"?r.nextElementSibling:r.previousElementSibling}while(r&&!r.querySelector(`input[data-f="${f}"]`));return r?r.querySelector(`input[data-f="${f}"]`):null}
+  const ins=[...tr.querySelectorAll("input.c:not([disabled])")],i=ins.indexOf(inp);return ins[dir==="right"?i+1:i-1]||null;
+}
+function focusSel(el){if(!el)return;el.focus();try{el.select()}catch(e){}el.scrollIntoView({block:"nearest",inline:"nearest"})}
+document.addEventListener("focusin",e=>{const t=e.target;if(t&&t.matches&&t.matches(".g input.c")&&!t.readOnly)setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(x){}},0)});
 
 /* ================== Dialoge ================== */
 function dialog(html,onReady){
   const d=document.createElement("dialog");d.innerHTML=`<div class="dlg">${html}</div>`;document.body.appendChild(d);
   d.addEventListener("close",()=>d.remove());d.showModal();onReady&&onReady(d);return d;
 }
-function askYesNo(title,html,yes,danger=true){return new Promise(res=>{let done=false;
+function askYesNo(title,html,yes,danger=true,no="Nein, abbrechen"){return new Promise(res=>{let done=false;
   dialog(`<h2>${esc(title)}</h2><div style="color:var(--mut);line-height:1.55">${html}</div>
-  <div class="row" style="justify-content:flex-end"><button class="btn" id="qn">Nein, abbrechen</button><button class="btn pri" id="qy" style="${danger?"background:var(--red);border-color:var(--red);color:var(--bg)":""}">${esc(yes)}</button></div>`,d=>{
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="qn">${esc(no)}</button><button class="btn pri" id="qy" style="${danger?"background:var(--red);border-color:var(--red);color:var(--bg)":""}">${esc(yes)}</button></div>`,d=>{
     d.querySelector("#qn").onclick=()=>{done=true;d.close();res(false)};d.querySelector("#qy").onclick=()=>{done=true;d.close();res(true)};
     d.addEventListener("close",()=>{if(!done)res(false)});setTimeout(()=>d.querySelector("#qn").focus(),30)})})}
 function openManual(c,sid,p){
@@ -1322,11 +1647,12 @@ function openAppSettings(){
   dialog(`<h2>App-Einstellungen</h2>
   <div class="grid2">
    <label>Automatische Sperre<select id="lo"><option value="1" ${l.on?"selected":""}>an</option><option value="0" ${l.on?"":"selected"}>aus</option></select></label>
-   <label>Sperren nach (Minuten)<select id="lm">${[1,2,5,10,15,20,30,45,60,90,120].map(m=>`<option ${m===l.min?"selected":""}>${m}</option>`).join("")}</select></label>
+   <label>Sperren nach … Minuten ohne Nutzung<select id="lm">${[1,2,5,10,15,20,30,45,60,90,120].map(m=>`<option ${m===l.min?"selected":""}>${m}</option>`).join("")}</select></label>
    <label>Bezeichnung dieses Schuljahres<input type="text" id="ly" value="${esc(Y().name)}"></label>
    <label>Kürzel auf Ausdrucken<input type="text" id="lt" value="${esc(DB.teacher)}"></label>
+   <label>Erinnerung zum Sichern<select id="lr">${[[0,"aus"],[15,"nach 15 min"],[30,"nach 30 min"],[60,"nach 60 min"],[90,"nach 90 min"],[120,"nach 120 min"]].map(([v,t])=>`<option value="${v}" ${v===remindMin()?"selected":""}>${t}</option>`).join("")}</select></label>
   </div>
-  <p class="note" style="margin:0">Die Sperre greift, wenn in der eingestellten Zeit weder getippt noch geklickt wird. „Sperren“ unten links sperrt jederzeit sofort.</p>
+  <p class="note" style="margin:0">Die Sperre greift, wenn in der eingestellten Zeit die Maus nicht bewegt, nicht geklickt, getippt oder gescrollt wurde. „Sperren“ links (oder Strg+L bzw. ⌘+L) sperrt jederzeit sofort.</p>
   <div id="biorow" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-weight:600">Entsperren mit ${bioLabel()}</b><span class="note" id="biost">${bioData()?"auf diesem Gerät eingerichtet":"wird geprüft …"}</span></span><button class="btn" id="biob">${bioData()?"Verwalten":"Einrichten"}</button></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="lx">Abbrechen</button><button class="btn pri" id="lok">Speichern</button></div>`,d=>{
     const sync=()=>{d.querySelector("#lm").disabled=d.querySelector("#lo").value==="0"};sync();d.querySelector("#lo").onchange=sync;
@@ -1335,7 +1661,7 @@ function openAppSettings(){
       if(!ok){st.textContent="auf diesem Gerät oder in diesem Browser nicht verfügbar";d.querySelector("#biob").disabled=true}else st.textContent="Gesicht oder Fingerabdruck statt Passwort"});
     d.querySelector("#lx").onclick=()=>d.close();
     d.querySelector("#lok").onclick=()=>{DB.lock={on:d.querySelector("#lo").value==="1",min:+d.querySelector("#lm").value};
-      Y().name=d.querySelector("#ly").value.trim()||Y().name;DB.teacher=d.querySelector("#lt").value.trim();save();bumpLock();d.close();render();
+      Y().name=d.querySelector("#ly").value.trim()||Y().name;DB.teacher=d.querySelector("#lt").value.trim();DB.remind=+d.querySelector("#lr").value;save();bumpLock();d.close();render();
       toast(DB.lock.on?`Sperre nach ${DB.lock.min} min`:"Automatische Sperre aus")};
   });
 }
@@ -1343,27 +1669,48 @@ function openAppSettings(){
 function nextName(n){return n.replace(/(\d{4})\/(\d{2})/,(m,a,b)=>`${+a+1}/${String(+b+1).padStart(2,"0")}`)}
 function promote(n){const b=n.match(/^(\d+BF[A-Z]*)(\d)(\/\d+)?$/i);if(b)return b[1]+(+b[2]+1)+(b[3]||"");return n.replace(/^([A-Za-z]*?)(\d)(?=\D|$)/,(m,p,d)=>p+(+d+1))}
 const isFinal=n=>/^3BF[A-Z]*3/i.test(n)||/^JG2/i.test(n);
+const isFirstYear=n=>/^3BF[A-Z]*1/i.test(n)||/^[A-Z]G1$/i.test(n);
+const toKurs=(oldName,newName,set)=>/^[A-Z]G2$/i.test(newName)&&!/^JG/i.test(oldName)&&set.system!=="NP";
 function openNewYear(){
   const prev=Y();
+  const def=c=>isFinal(c.name)?"nein":isFirstYear(c.name)?"beides":"weiter";
+  const sel=(cls,opts,v)=>`<select class="${cls}" style="border:1px solid var(--line2);border-radius:3px;padding:4px 5px;background:var(--inp);color:var(--ink);font-size:12.5px">${opts.map(([a,b])=>`<option value="${a}" ${a===v?"selected":""}>${b}</option>`).join("")}</select>`;
+  const inp=(cls,v)=>`<input type="text" class="${cls}" value="${esc(v)}" style="border:1px solid var(--line2);border-radius:3px;padding:4px 6px;background:var(--inp);color:var(--ink);width:96px;font-size:12.5px">`;
   dialog(`<h2>Neues Schuljahr anlegen</h2>
   <div class="grid2"><label>Bezeichnung<input type="text" id="yn" value="${esc(nextName(prev.name))}"></label>
   <label>Bisheriges Schuljahr ${esc(prev.name)}<select id="yl"><option value="1">archivieren (nur lesen)</option><option value="0">bearbeitbar lassen</option></select></label></div>
-  <div class="rubric">Klassen übernehmen</div>
-  <p class="note" style="margin:0">Übernommen werden Klasse, Fach und Einstellungen. Den neuen Namen kannst du anpassen. Noten bleiben im alten Schuljahr.</p>
-  <div class="prev"><table><thead><tr><th>übernehmen</th><th class="l" style="text-align:left">bisher</th><th style="text-align:left">neuer Name</th><th>mit Schüler:innen</th></tr></thead><tbody>
-  ${prev.classes.map(c=>`<tr data-c="${c.id}"><td style="text-align:center"><input type="checkbox" class="yt" ${isFinal(c.name)?"":"checked"}></td><td>${esc(c.name)} ${esc(c.fach)}</td><td><input type="text" class="yr" value="${esc(promote(c.name))}" style="border:1px solid var(--line2);border-radius:3px;padding:4px 6px;background:var(--inp);color:var(--ink);width:120px"></td><td style="text-align:center"><input type="checkbox" class="ys" ${c.students.length?"":"disabled"}></td></tr>`).join("")}
+  <div class="rubric">Was passiert mit den Klassen?</div>
+  <p class="note" style="margin:0;line-height:1.5"><b>Weiterführen</b>: mit allen Schüler:innen, z. B. GG1 → GG2. <b>Leer behalten</b>: gleiche Klasse und Einstellungen, ohne Schüler:innen – für den neuen Jahrgang. <b>Beides</b>: weiterführen und die leere Ausgangsklasse behalten. Noten bleiben immer im alten Schuljahr.</p>
+  <div class="prev" style="max-height:420px"><table style="width:100%"><thead><tr><th style="text-align:left">bisher</th><th style="text-align:left">Übernahme</th><th style="text-align:left">weitergeführt als · Notensystem · Ausgabe</th><th style="text-align:left">leere Klasse</th></tr></thead><tbody>
+  ${prev.classes.map(c=>{const nn=promote(c.name),k=toKurs(c.name,nn,c.set);return `<tr data-c="${c.id}"><td><b style="font-weight:600">${esc(c.name)}</b> <span class="note">${esc(c.fach)} · ${c.students.length} SuS</span></td>
+   <td>${sel("yo",[["weiter","Weiterführen"],["leer","Leer behalten"],["beides","Beides"],["nein","Nicht übernehmen"]],def(c))}</td>
+   <td class="yw" style="white-space:nowrap">${inp("yr",nn)} ${sel("ysy",[["Noten","Viertelnoten"],["Dezimal","Dezimalnoten"],["NP","Notenpunkte"]],k?"NP":c.set.system)} ${sel("yau",[["Jahresschnitt","Jahresschnitt"],["Halbjahre","Halbjahre"]],k?"Halbjahre":c.set.ausgabe)}${k?` <span class="note" style="color:var(--hon)">Kursstufe</span>`:""}</td>
+   <td class="ye">${inp("yei",c.name)}</td></tr>`}).join("")}
   </tbody></table></div>
-  <div class="row" style="justify-content:flex-end"><button class="btn" id="yx">Abbrechen</button><button class="btn pri" id="yo">Schuljahr anlegen</button></div>`,d=>{
+  <p class="note" id="ysum" style="margin:0"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="yx">Abbrechen</button><button class="btn pri" id="yok">Schuljahr anlegen</button></div>`,d=>{
+    const sync=()=>{let w=0,e=0,s=0;d.querySelectorAll("tr[data-c]").forEach(tr=>{const o=tr.querySelector(".yo").value,c=prev.classes.find(x=>x.id===tr.dataset.c);
+      const W=o==="weiter"||o==="beides",E=o==="leer"||o==="beides";
+      tr.querySelector(".yw").style.opacity=W?1:.35;tr.querySelectorAll(".yw input,.yw select").forEach(x=>x.disabled=!W);
+      tr.querySelector(".ye").style.opacity=E?1:.35;tr.querySelector(".yei").disabled=!E;if(W){w++;s+=c.students.length}if(E)e++});
+      d.querySelector("#ysum").textContent=`${w} Klasse${w===1?"":"n"} weitergeführt (${s} Schüler:innen) · ${e} leere Klasse${e===1?"":"n"} für neue Jahrgänge`};
+    d.querySelectorAll(".yo").forEach(s=>s.onchange=sync);
+    d.querySelectorAll(".yr").forEach(i=>i.oninput=()=>{const tr=i.closest("tr"),c=prev.classes.find(x=>x.id===tr.dataset.c);if(toKurs(c.name,i.value.trim(),c.set)){tr.querySelector(".ysy").value="NP";tr.querySelector(".yau").value="Halbjahre"}});
+    sync();
     d.querySelector("#yx").onclick=()=>d.close();
-    d.querySelector("#yo").onclick=()=>{
+    d.querySelector("#yok").onclick=()=>{
       const name=d.querySelector("#yn").value.trim();if(!name){alert("Bitte eine Bezeichnung eingeben.");return}
       if(DB.years.some(y=>y.name===name)){alert("Dieses Schuljahr gibt es schon.");return}
-      const classes=[];
-      d.querySelectorAll("tr[data-c]").forEach(tr=>{if(!tr.querySelector(".yt").checked)return;const c=prev.classes.find(x=>x.id===tr.dataset.c);
-        const k=newClass(tr.querySelector(".yr").value.trim()||c.name,c.fach,{...c.set});
-        if(tr.querySelector(".ys").checked)k.students=c.students.map(st=>newStudent(st.n,st.v));classes.push(k)});
+      const cont=[],empty=[],names=new Set();let dup=null;
+      d.querySelectorAll("tr[data-c]").forEach(tr=>{const o=tr.querySelector(".yo").value,c=prev.classes.find(x=>x.id===tr.dataset.c);
+        if(o==="weiter"||o==="beides"){const nm=tr.querySelector(".yr").value.trim()||promote(c.name);if(names.has(nm))dup=nm;names.add(nm);
+          const k=newClass(nm,c.fach,{...c.set,system:tr.querySelector(".ysy").value,ausgabe:tr.querySelector(".yau").value});k.students=c.students.map(st=>newStudent(st.n,st.v));cont.push(k)}
+        if(o==="leer"||o==="beides"){const nm=tr.querySelector(".yei").value.trim()||c.name;if(names.has(nm))dup=nm;names.add(nm);empty.push(newClass(nm,c.fach,{...c.set}))}});
+      if(dup){alert(`Der Klassenname „${dup}“ kommt doppelt vor. Bitte einen Namen anpassen.`);return}
+      const classes=[...empty,...cont].sort((a,b)=>a.name.localeCompare(b.name,"de",{numeric:true}));
       if(d.querySelector("#yl").value==="1")prev.locked=true;
-      const y={id:uid(),name,classes,locked:false};DB.years.push(y);DB.cur=y.id;view.cls=classes[0]?.id;save();d.close();render();toast(`Schuljahr ${name} angelegt`);
+      const y={id:uid(),name,classes,locked:false};DB.years.push(y);DB.cur=y.id;view.cls=classes[0]?.id;view.kid=null;save();d.close();render();
+      toast(`Schuljahr ${name}: ${cont.length} weitergeführt, ${empty.length} leer`);
     };
   });
 }
@@ -1431,9 +1778,9 @@ function openPaste(c){
 
 /* ================== Export ================== */
 const TPL={
-  zl:{t:"Zeugnisliste",d:"Hochformat · Name, Schnitte, Tendenz, Zeugnis, Bemerkung",o:{einzel:false,schnitte:true,spiegel:true,sig:true}},
-  en:{t:"Alle Einzelnoten",d:"Hoch- oder Querformat · alle Noten beider Halbjahre plus Ergebnis",o:{einzel:true,schnitte:true,spiegel:false,sig:false}},
-  eb:{t:"Einzelblatt pro Schüler:in",d:"Eine Seite je Person · z. B. für Elterngespräche",o:{einzel:true,schnitte:true,spiegel:false,sig:true}}
+  zl:{t:"Zeugnisliste",d:"Hochformat · Name, Schnitte, Tendenz, Zeugnis, Bemerkung",o:{einzel:false,schnitte:true,spiegel:true,sig:true,bem:true}},
+  en:{t:"Alle Einzelnoten",d:"Hoch- oder Querformat · alle Noten beider Halbjahre plus Ergebnis",o:{einzel:true,schnitte:true,spiegel:false,sig:false,bem:true}},
+  eb:{t:"Einzelblatt pro Schüler:in",d:"Eine Seite je Person · z. B. für Elterngespräche",o:{einzel:true,schnitte:true,spiegel:false,sig:true,bem:true}}
 };
 /* ---------- Seitenformat: messen statt raten ---------- */
 const PAGE={hoch:{w:703,h:1032},quer:{w:1032,h:703}}; // A4 minus 12 mm Rand, in px (96 dpi)
@@ -1477,7 +1824,7 @@ function openExport(c){
       const m=choosePage(c,tpl,getO(),fmt),n=pageNote(m,fmt);
       r.innerHTML=`<span class="note" style="color:var(--ink)">Seitenformat</span>${fmtButtons(fmt)}<span class="fitnote ${n.cls}">${n.t}</span>`;
       r.querySelectorAll("[data-fmt]").forEach(b=>b.onclick=()=>{fmt=b.dataset.fmt;fmtUpd()})};
-    const opts=()=>{const o=TPL[tpl].o;d.querySelector("#opts").innerHTML=[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-o="${k}" ${o[k]?"checked":""}>${l}</label>`).join("");
+    const opts=()=>{const o=TPL[tpl].o;d.querySelector("#opts").innerHTML=[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["bem","Bemerkungen"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px"><input type="checkbox" data-o="${k}" ${o[k]?"checked":""}>${l}</label>`).join("");
       d.querySelectorAll("[data-o]").forEach(x=>x.onchange=fmtUpd);fmtUpd()};
     opts();
     d.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tpl=b.dataset.t;fmt=FMTDEF[tpl]||"hoch";d.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));opts()});
@@ -1494,7 +1841,7 @@ function printHTML(c,tpl,o){
   const s=c.set,jahr=s.ausgabe==="Jahresschnitt",date=new Date().toLocaleDateString("de-DE");
   const keys=KEYS(s).filter(k=>c.students.some(st=>k.t==="vok"?num(calc(st,s).vok1)||num(calc(st,s).vok2):(num(st.g["1"+k.k])||num(st.g["2"+k.k]))));
   const rows=c.students.map(st=>({st,r:calc(st,s)}));
-  const anyBem=c.students.some(x=>x.bem);
+  const anyBem=o.bem!==false&&c.students.some(x=>x.bem);
   const B=(x)=>isBad(x,s.system)?"b":"";
   const head=(rub,title)=>`<div class="pl"></div><div class="ph"><div><div class="pr">${rub} · SCHULJAHR ${esc(Y().name)}</div><h3>${title}</h3></div><div class="pm">${esc(DB.teacher)}<br>Gewichtung schriftl. ${s.gew} % · mdl. ${100-s.gew} %<br>Stand ${date}</div></div>`;
   const zcell=(v,man)=>`<td class="z"><span class="${isBad(v,s.system)?"b":""}">${fmtG(v)}${man?"¹":""}</span></td>`;
@@ -1511,7 +1858,7 @@ function printHTML(c,tpl,o){
        <div style="flex:1;background:#3E5C5A;color:#fff;padding:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="font-size:8pt;font-weight:600;letter-spacing:.14em">${jahr?"ZEUGNIS":"NOTE 2. HJ"}</div><div style="font-size:20pt;font-weight:700">${fmtG(fin)}${s.system==="Dezimal"&&jahr?` <span style="font-size:11pt">(${fmtG(r.zjHalf)})</span>`:""}</div></div>
       </div>
       <div style="display:flex;gap:16pt">${o.einzel?`<div style="flex:1">${part(1)}</div><div style="flex:1">${part(2)}</div>`:""}</div>
-      ${st.bem?`<div style="margin-top:12pt;background:#FBF6EA;padding:8pt;font-size:9.5pt"><b>Bemerkung:</b> ${esc(st.bem)}</div>`:""}
+      ${st.bem&&o.bem!==false?`<div style="margin-top:12pt;background:#FBF6EA;padding:8pt;font-size:9.5pt"><b>Bemerkung:</b> ${esc(st.bem)}</div>`:""}
       <div style="margin-top:16pt" class="pr">GESPRÄCHSNOTIZEN</div>${'<div style="height:20pt;border-bottom:.75pt solid #C9D0CF"></div>'.repeat(8)}
       ${o.sig?`<div class="foot"><div class="sig">Datum, Unterschrift Lehrkraft</div><div class="sig">Kenntnisnahme Erziehungsberechtigte</div></div>`:""}</section>`}).join("");
   }else{
@@ -1617,19 +1964,96 @@ function download(blob,name){const a=document.createElement("a");a.href=URL.crea
 /* ================== Sicherung ================== */
 function openBackup(fromLock){
   dialog(`<h2>Sicherung</h2>
-  <p style="margin:0;color:var(--mut);line-height:1.5">Die Sicherungsdatei ist mit deinem Passwort verschlüsselt. Ablegen kannst du sie z. B. in OneDrive, Google Drive oder Dropbox – dort ist sie ohne Passwort unlesbar. Die direkte Anbindung der drei Dienste kommt im nächsten Schritt.</p>
-  <div class="row">${fromLock?"":`<button class="btn pri" id="bs">${I.exp}Sicherung herunterladen</button>`}
+  ${fromLock?"":fsSupported()?`<div class="rubric">Cloud-Datei · automatisch speichern</div>
+  <p style="margin:0;color:var(--mut);line-height:1.5">Verbinde einmal pro Gerät eine Datei in deinem OneDrive-, Google-Drive- oder Dropbox-Ordner. NotiQ speichert jede Änderung verschlüsselt hinein, der Cloud-Ordner lädt sie hoch. Beim nächsten Start genügt ein Klick auf „Zugriff erlauben“.</p>
+  ${FS.h?`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--pet-l);padding:10px 14px;border-left:3px solid var(--pet)"><span><b>Verbunden: ${esc(FS.name)}</b><br><span class="note">${FS.perm?(FS.last?"zuletzt gespeichert "+FS.last.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):"bereit"):"Zugriff in dieser Sitzung noch nicht erlaubt"}</span></span><span class="row" style="gap:6px">${FS.perm?`<button class="btn" id="fchk">Auf neueren Stand prüfen</button>`:`<button class="btn pri" id="fallow">Zugriff erlauben</button>`}<button class="btn" id="fdis">Trennen</button></span></div>`
+  :`<div class="row"><button class="btn pri" id="fnew">${I.cloud}Neue Datei im Cloud-Ordner anlegen …</button><button class="btn" id="fold">Vorhandene Datei verbinden …</button></div>`}
+  <div class="rubric">Sicherungsdatei</div>`:`<p class="note" style="margin:0;line-height:1.5">Dieser Browser kann keine Datei dauerhaft verbinden (z. B. Safari, Firefox, iPad/iPhone). Mit „Sicherung teilen“ legst du sie über „In Dateien sichern“ in OneDrive ab.</p>`}
+  <p style="margin:0;color:var(--mut);line-height:1.5">Die Sicherungsdatei ist mit deinem Passwort verschlüsselt – in der Cloud ist sie ohne Passwort unlesbar.</p>
+  <div class="row">${fromLock?"":`<button class="btn ${fsSupported()?"":"pri"}" id="bs">${I.exp}${fsSupported()?"Sicherung herunterladen":"Sicherung teilen / sichern"}</button>`}
   <label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung öffnen …<input type="file" id="bf" accept=".notiq,.notenwerk,application/json" hidden></label></div>
   <div id="bpw"></div><div class="err" id="be"></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="bx">Schließen</button></div>`,d=>{
     d.querySelector("#bx").onclick=()=>d.close();
-    const bs=d.querySelector("#bs");if(bs)bs.onclick=async()=>{if(DEMO){toast("In der Demo gibt es keine Sicherung");return}const s=await encryptObj(DB,KEY,SALT);download(new Blob([s],{type:"application/json"}),`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`)};
+    const bs=d.querySelector("#bs");if(bs)bs.onclick=async()=>{if(DEMO){toast("In der Demo gibt es keine Sicherung");return}if(!fsSupported())return shareBackup();const s=await encryptObj(DB,KEY,SALT);download(new Blob([s],{type:"application/json"}),`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`);markBackup()};
+    const on=(id,f)=>{const b=d.querySelector(id);if(b)b.onclick=()=>{if(DEMO)return toast("In der Demo nicht verfügbar");d.close();f()}};
+    on("#fnew",()=>fileConnect(false));on("#fold",()=>fileConnect(true));on("#fallow",fileAllow);on("#fchk",()=>fileCheckNewer(true));on("#fdis",fileDisconnect);
     d.querySelector("#bf").onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();
       d.querySelector("#bpw").innerHTML=`<label>Passwort der Sicherung<input type="password" id="bp"></label><button class="btn pri" id="bo" style="margin-top:8px">Öffnen und übernehmen</button>`;
       d.querySelector("#bo").onclick=async()=>{try{const r=await decryptStr(txt,d.querySelector("#bp").value);
         if(!fromLock&&!confirm("Aktuelle Daten in diesem Browser durch die Sicherung ersetzen?"))return;
         DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);d.close();start();toast("Sicherung geladen")}catch(err){d.querySelector("#be").textContent="Passwort falsch oder Datei beschädigt."}}};
   });
+}
+
+/* ================== Cloud-Datei (OneDrive/Google Drive/Dropbox-Ordner) über die Dateiverbindung des Browsers ================== */
+const FS={h:null,perm:false,last:null,name:"",err:"",busy:false};
+const fsSupported=()=>"showSaveFilePicker" in window&&"showOpenFilePicker" in window;
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("notiq-fs",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){const db=await idb();return new Promise(res=>{const t=db.transaction("h").objectStore("h").get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>res(null)})}
+async function idbSet(k,v){const db=await idb();return new Promise(res=>{const t=db.transaction("h","readwrite").objectStore("h");(v==null?t.delete(k):t.put(v,k)).onsuccess=()=>res()})}
+const markBackup=()=>ls.set("notiq.lastBackup",String(Date.now()));
+let fileT=null;
+function fileWrite(str){if(!FS.h||!FS.perm||DEMO)return;clearTimeout(fileT);fileT=setTimeout(async()=>{try{const w=await FS.h.createWritable();await w.write(str);await w.close();FS.last=new Date();FS.err="";markBackup();renderStatus()}catch(e){FS.err="Speichern in die Datei fehlgeschlagen";FS.perm=false;renderStatus()}},1500)}
+async function decryptWithKey(str){const o=JSON.parse(str);if(!SALT||o.salt!==b64(SALT))return null;
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(o.iv)},KEY,unb64(o.data));return JSON.parse(new TextDecoder().decode(pt))}
+async function fileInit(){if(!fsSupported()||DEMO)return;try{const h=await idbGet("main");if(!h)return;FS.h=h;FS.name=h.name;
+  FS.perm=(await h.queryPermission({mode:"readwrite"}))==="granted";renderStatus();render();if(FS.perm)fileCheckNewer(false)}catch(e){}}
+async function fileAllow(){if(!FS.h)return;try{FS.perm=(await FS.h.requestPermission({mode:"readwrite"}))==="granted"}catch(e){FS.perm=false}
+  renderStatus();render();if(FS.perm)fileCheckNewer(false);else toast("Zugriff nicht erlaubt")}
+async function fileLoadText(txt){ // Stand aus der Datei übernehmen
+  let obj=null;try{obj=await decryptWithKey(txt)}catch(e){obj=null}
+  if(obj){DB=obj;ls.set(STORE,txt);start();toast("Stand aus der Cloud-Datei geladen");return true}
+  return new Promise(res=>dialog(`<h2>Passwort der Cloud-Datei</h2><p style="margin:0;color:var(--mut)">Die Datei wurde auf einem anderen Gerät gespeichert. Gib das Passwort ein, mit dem sie verschlüsselt ist.</p><input type="password" id="fp" style="border:1px solid var(--line2);border-radius:4px;padding:8px;background:var(--inp);color:var(--ink)"><div class="err" id="fe"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="fx">Abbrechen</button><button class="btn pri" id="fo">Laden</button></div>`,d=>{
+      d.querySelector("#fx").onclick=()=>{d.close();res(false)};
+      d.querySelector("#fo").onclick=async()=>{try{const r=await decryptStr(txt,d.querySelector("#fp").value);DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);d.close();start();toast("Stand aus der Cloud-Datei geladen");res(true)}catch(e){d.querySelector("#fe").textContent="Passwort falsch."}}}))
+}
+async function fileCheckNewer(ask){
+  if(!FS.h||!FS.perm||FS.busy)return;FS.busy=true;
+  try{const f=await FS.h.getFile(),txt=await f.text(),local=ls.get(STORE);
+    if(!txt.trim()){fileWrite(local);return}
+    if(txt===local){FS.last=new Date(f.lastModified);renderStatus();return}
+    const savedAt=+ls.get("notiq.savedAt")||0,newer=f.lastModified>savedAt+2000;
+    if(newer||ask){const when=new Date(f.lastModified).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"});
+      const yes=await askYesNo(newer?"Neuerer Stand in der Cloud-Datei":"Cloud-Datei weicht ab",`„${esc(FS.name)}“ wurde am <b>${when}</b> gespeichert${newer?" – später als dein Stand auf diesem Gerät":""}. Welchen Stand willst du verwenden?`,"Stand aus der Datei laden",false,"Stand auf diesem Gerät behalten");
+      if(yes){if(await fileLoadText(txt))return}
+    }
+    fileWrite(local);
+  }catch(e){FS.err="Datei nicht lesbar";renderStatus()}finally{FS.busy=false}
+}
+async function fileConnect(existing){
+  try{let h;
+    if(existing){[h]=await showOpenFilePicker({types:[{description:"NotiQ-Daten",accept:{"application/json":[".notiq"]}}]});if((await h.requestPermission({mode:"readwrite"}))!=="granted")return toast("Zugriff nicht erlaubt")}
+    else h=await showSaveFilePicker({suggestedName:"NotiQ-Notenbuch.notiq",types:[{description:"NotiQ-Daten",accept:{"application/json":[".notiq"]}}]});
+    FS.h=h;FS.name=h.name;FS.perm=true;await idbSet("main",h);renderStatus();
+    if(existing)await fileCheckNewer(true);else{const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);fileWrite(s)}
+    toast(`Verbunden mit „${h.name}“`);render();
+  }catch(e){if(e&&e.name!=="AbortError")toast("Verbinden nicht möglich")}
+}
+async function fileDisconnect(){await idbSet("main",null);FS.h=null;FS.perm=false;FS.name="";FS.last=null;renderStatus();render();toast("Dateiverbindung getrennt")}
+async function shareBackup(){const s=await encryptObj(DB,KEY,SALT),name=`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`;
+  try{const f=new File([s],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});markBackup();toast("Sicherung geteilt");return}}catch(e){if(e&&e.name==="AbortError")return}
+  download(new Blob([s],{type:"application/json"}),name);markBackup();toast("Sicherung heruntergeladen")}
+
+/* ---------- Erinnerung zum Sichern ---------- */
+const remindMin=()=>DB&&DB.remind!==undefined?DB.remind:60;
+const backupDue=()=>{const m=remindMin();if(!m||DEMO||!KEY)return false;const last=+ls.get("notiq.lastBackup")||0;return Date.now()-last>m*60000};
+let remindSnooze=0;
+setInterval(()=>{if(!KEY||DEMO||!backupDue()||Date.now()<remindSnooze||document.getElementById("kremind"))return;
+  const el=document.createElement("div");el.id="kremind";el.className="ksync";el.style.borderTopColor="var(--pet)";
+  const last=+ls.get("notiq.lastBackup");el.innerHTML=`<div class="rubric">Sicherung</div><div>Seit <b>${last?Math.round((Date.now()-last)/60000)+" Minuten":"Beginn der Sitzung"}</b> nicht in der Cloud bzw. als Datei gesichert.</div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="krl">Später</button><button class="btn pri" id="krs">Jetzt sichern</button></div>`;document.body.appendChild(el);
+  el.querySelector("#krl").onclick=()=>{remindSnooze=Date.now()+remindMin()*60000;el.remove()};
+  el.querySelector("#krs").onclick=()=>{el.remove();quickBackup()};
+},30000);
+async function quickBackup(){if(FS.h){if(!FS.perm)await fileAllow();if(FS.perm){const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);fileWrite(s);toast("In die Cloud-Datei gespeichert");return}}
+  if(fsSupported())openBackup(false);else shareBackup()}
+function requestLock(){
+  if(!backupDue()||FS.perm){lock();return}
+  dialog(`<h2>Vor dem Sperren sichern?</h2><p style="margin:0;color:var(--mut)">Deine Daten sind auf diesem Gerät gespeichert, aber seit über ${remindMin()} Minuten nicht in der Cloud bzw. als Sicherungsdatei.</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="ql">Ohne Sicherung sperren</button><button class="btn pri" id="qs">Jetzt sichern</button></div>`,d=>{
+    d.querySelector("#ql").onclick=()=>{d.close();lock()};d.querySelector("#qs").onclick=()=>{d.close();quickBackup()}});
 }
 
 /* ================== Sammel-Export ================== */
@@ -1648,7 +2072,7 @@ function renderExport(){
    <section style="display:flex;flex-direction:column;gap:10px">
     <div class="rubric">2 · Vorlage</div>
     <div class="grid2" style="grid-template-columns:1fr">${Object.entries(TPL).map(([k,v])=>`<button class="tpl ${k===XS.tpl?"on":""}" data-t="${k}"><b>${v.t}</b><span class="note">${v.d}</span></button>`).join("")}</div>
-    <div class="row" style="display:flex;gap:14px;flex-wrap:wrap">${[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" data-o="${k}" ${XS.o[k]?"checked":""}>${l}</label>`).join("")}</div>
+    <div class="row" style="display:flex;gap:14px;flex-wrap:wrap">${[["einzel","Einzelnoten"],["schnitte","Schnitte"],["spiegel","Notenspiegel"],["bem","Bemerkungen"],["sig","Unterschriftszeile"]].map(([k,l])=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" data-o="${k}" ${XS.o[k]?"checked":""}>${l}</label>`).join("")}</div>
     <div id="xfmt" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
     <div class="rubric" style="margin-top:8px">3 · Ausgabe</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="xp">Drucken / als PDF speichern</button><button class="btn" id="xx">${I.exp}Excel-Datei (ein Blatt je Klasse)</button></div>
