@@ -97,7 +97,7 @@ dialog.onedlg{max-width:min(760px,96vw)}
 .orow2{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}.orow2:active{background:var(--row)}
 .orow2 .on{flex:0 0 auto;min-width:86px;font-weight:600}.ochips{display:flex;gap:3px;flex-wrap:wrap;flex:1}.ochips i{font-style:normal;font-size:12px;border-radius:4px;padding:1px 6px;background:var(--bg2);border:1px solid var(--line)}.ochips i.t{background:var(--pet);color:var(--on-pet);border-color:var(--pet)}
 .oav{font-size:12px;color:var(--mut);white-space:nowrap}
-dialog.osheet{max-width:min(460px,96vw)}.osh{gap:12px}
+dialog.osheet{max-width:min(520px,96vw)}.osh{gap:12px}
 .k6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.k6.np{grid-template-columns:repeat(4,1fr)}.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ok{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 0;font-size:20px;font-weight:600;cursor:pointer;touch-action:manipulation}
 .ok.on{background:var(--pet);border-color:var(--pet);color:var(--on-pet)}.ok.mod{font-size:17px;padding:11px 0}.ok.on2{background:var(--hon-l);border-color:var(--hon-b)}.ok:disabled{opacity:.3}
@@ -105,6 +105,15 @@ dialog.osheet{max-width:min(460px,96vw)}.osh{gap:12px}
 .ofin{width:56px;text-align:center;border:1px solid var(--line2);border-radius:4px;padding:5px;background:var(--inp);color:var(--ink);font-weight:600}.ofin.chg{background:var(--hon-l);border-color:var(--hon-b)}.ofin.err{background:var(--red-l)}
 .ost{border:1px solid var(--line2);min-width:28px;height:28px;font-weight:700}
 @media (max-width:820px){.owide,.owide2{display:none!important}.osh .k6{gap:6px}.ok{padding:16px 0}}
+dialog.narrow{max-width:min(400px,94vw)}
+.omore{display:flex;align-items:center;gap:6px;justify-content:center;border:none;background:none;color:var(--mut);font-size:12.5px;cursor:pointer;padding:2px}.omore b{font-weight:400}.omore svg{color:var(--pet)}
+.omorebox{display:flex;flex-direction:column;gap:8px}.omorebox[hidden]{display:none}
+.ounits{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.ocard{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:7px}.ocard.cur{border-color:var(--hon-b);background:var(--hon-l)}
+.ocardh{display:flex;align-items:center;gap:8px;justify-content:space-between;border:none;background:none;padding:0;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer;width:100%}.ocardh b{font-weight:600}
+.och.ro{cursor:default}.olist2{display:flex;flex-direction:column}
+.olrow{display:grid;grid-template-columns:86px 46px 1fr 14px;gap:8px;align-items:center;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;padding:6px 2px;cursor:pointer}.olrow b{font-weight:600}.olrow.sel{background:var(--pet-l)}
+.olab{display:flex;gap:4px;align-items:center;margin-bottom:4px}.olab input{flex:1;border:1px solid var(--line2);border-radius:4px;padding:6px 8px;background:var(--inp);color:var(--ink);font-size:13px}
 /* ---------- Handy (Entwurf B) – am Laptop unsichtbar ---------- */
 .mtop,.mbar,.msum,.seg.mhj,.nshort,.mhjrow{display:none}
 .msheet{position:fixed;inset:0;z-index:60}.msbg{position:absolute;inset:0;background:rgba(10,15,15,.45)}
@@ -406,9 +415,15 @@ const KEYS=(s,h)=>{ // Spalten eines HJ laut Einstellungen (ohne h: alle, die in
 };
 const num=x=>typeof x==="number"&&isFinite(x);
 const avg=a=>{a=a.filter(num);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+/* Schreibweisen aus Excel-Auswahllisten in Zahlen umwandeln:
+   2+ → 1,75 · 2- / 2– → 2,25 · 2-3 / 2–3 → 2,5 · 2,5 / 1,75 bleiben · geschützte Leerzeichen und Gedankenstriche werden bereinigt */
+function gradeText(s){s=String(s==null?"":s).replace(/[\u00a0\u202f\s]+/g," ").trim().replace(/[–—−‐‑]/g,"-");
+  let m=s.match(/^([1-6])\s*-\s*([1-6])$/);if(m&&+m[2]===+m[1]+1)return String(+m[1]+.5);
+  m=s.match(/^([1-6])\s*([+-])$/);if(m)return String(+m[1]+(m[2]==="-"?.25:-.25));
+  return s}
 function parseGrade(str,sys){
   if(str==null)return {ok:true,v:null};
-  str=String(str).trim().replace(",",".");
+  str=gradeText(str).replace(",",".");
   if(str==="")return {ok:true,v:null};
   const m=str.match(/^([1-6])\s*([+-])$/); // 2- → 2,25 ; 2+ → 1,75
   let v=m?(+m[1]+(m[2]==="-"?0.25:-0.25)):Number(str);
@@ -588,7 +603,7 @@ function renderOnboard(){
     const txt=await (await h.getFile()).text();let o;try{o=JSON.parse(txt)}catch(e){o=null}
     if(!o||o.app!=="NotiQ"||!o.data){q("#oberr").textContent="Das ist keine NotiQ-Datei.";return}
     dialog(`<h2>Passwort für „${esc(h.name)}“</h2><p style="margin:0;color:var(--mut)">Das Passwort, mit dem du NotiQ auf dem anderen Gerät nutzt.</p><input type="password" id="cpw" autocomplete="current-password" style="border:1px solid var(--line2);border-radius:4px;padding:9px;background:var(--inp);color:var(--ink)"><div class="err" id="cpe"></div>
-      <div class="row" style="justify-content:flex-end"><button class="btn" id="cpx">Abbrechen</button><button class="btn pri" id="cpo">Verbinden</button></div>`,d=>{
+      <div class="row" style="justify-content:flex-end"><button class="btn" id="cpx">Abbrechen</button><button class="btn pri" id="cpo">Verbinden</button></div>`,d=>{d.classList.add("narrow");
       const go=async()=>{try{const r=await decryptStr(txt,d.querySelector("#cpw").value);DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);
         FS.h=h;FS.name=h.name;FS.perm=true;FS.last=new Date();await idbSet("main",h);d.close();start();toast(`Verbunden mit „${h.name}“ – NotiQ speichert ab jetzt automatisch dort hinein`)}
         catch(e){d.querySelector("#cpe").textContent="Passwort falsch."}};
@@ -1472,7 +1487,7 @@ function openKPaste(L){
     const plan=()=>{const body=hdr?rows.slice(1):rows,used=new Set(),out=[];
       body.forEach((r,bi)=>{let n="",v="";const vals={};let bad=[];
         map.forEach((m,i)=>{const x=(r[i]||"").trim();if(!m)return;if(m==="n")n=x;else if(m==="v")v=x;else if(m==="nv"){const p=x.split(",");n=p[0].trim();v=(p[1]||"").trim()}
-          else if(m==="vn"){const p=x.split(/\s+/);n=p.pop()||"";v=p.join(" ")}else if(x!==""){const y=NR.parseNum(x);if(y===null)bad.push(x);else vals[m]=y}});
+          else if(m==="vn"){const p=x.split(/\s+/);n=p.pop()||"";v=p.join(" ")}else if(x!==""){const y=NR.parseNum(m==="mdl"?gradeText(x):x);if(y===null)bad.push(x);else vals[m]=y}});
         if(!n&&!v&&!Object.keys(vals).length)return;
         let M=pick[bi]!==undefined?{s:pick[bi]===""?null:list()[+pick[bi]],lvl:pick[bi]===""?null:"sicher"}:kMatch(list(),n,v,used);if(M.s)used.add(M.s.id);
         Object.keys(vals).forEach(k=>{if(k[0]==="a"&&vals[k]>L.max+1e-9)bad.push(kf(vals[k]))});
@@ -2070,10 +2085,10 @@ const oNP=c=>c.set.system==="NP";
 /* 2+ = 1,75 · 2,5 · 2- = 2,25 ; Notenpunkte ganz */
 function oLbl(v,np){if(!num(v))return "";if(np)return String(Math.round(v));const b=Math.floor(v+1e-9),f=Math.round((v-b)*100);
   return f===0?String(b):f===75?(b+1)+"+":f===25?b+"-":f===50?b+",5":fmtG(v)}
-function oParse(s,np){s=String(s==null?"":s).trim().replace("−","-");if(!s)return {v:null};
+function oParse(s,np){s=gradeText(s);if(!s)return {v:null};
   if(np){const v=Number(s.replace(",","."));return Number.isInteger(v)&&v>=0&&v<=15?{v}:{err:1}}
   let m=s.match(/^([1-6])\s*([+-]|,5|\.5)?$/);if(m){const v=+m[1]+(m[2]==="+"?-.25:m[2]==="-"?.25:m[2]?.5:0);return v>=1&&v<=6?{v}:{err:1}}
-  const v=Number(s.replace(",","."));if(isFinite(v)&&v>=1&&v<=6&&Math.abs(v*4-Math.round(v*4))<1e-9)return {v};return {err:1}}
+  const v=Number(s.replace(",","."));if(isFinite(v)&&v>=1&&v<=6)return {v:Math.round(v*100)/100};return {err:1}}
 const oEntries=(u,sid)=>u.e.filter(x=>x.sid===sid).sort((a,b)=>a.d.localeCompare(b.d)||a.at-b.at);
 const oAvg=(u,sid)=>avg(oEntries(u,sid).map(x=>x.v));
 function oRound(c,v){if(!num(v))return null;const how=(c.set.oralRound||"viertel");if(oNP(c))return rq(v,1);
@@ -2081,6 +2096,8 @@ function oRound(c,v){if(!num(v))return null;const how=(c.set.oralRound||"viertel
 const oDates=u=>[...new Set(u.e.map(x=>x.d))].sort();
 const oUnitHJ=u=>{const d=u.end||oDates(u).slice(-1)[0]||todayISO(),m=+d.slice(5,7);return m>=2&&m<=7?2:1};
 const oWide=()=>matchMedia("(min-width:821px)").matches;
+const O_LABELS=["gute Rückfrage","eigener Beitrag","unvorbereitet","Referat"];
+const oLabels=()=>Array.isArray(DB.oralLabels)?DB.oralLabels:O_LABELS;
 function oNewUnit(c){const o=ORAL(c),n=o.units.length+1;const u={id:uid(),name:"Einheit "+n,start:todayISO(),end:null,closed:false,e:[],final:{},sent:null};o.units.push(u);return u}
 
 function renderOral(c){
@@ -2134,33 +2151,49 @@ function oBindTop(c){const q=x=>document.querySelector(x);
 }
 /* Bewerten: Pop-up mit 1–6 und + / ,5 / − (Notenpunkte: 0–15) */
 function oSheet(c,u,sid,eid,date){
-  const np=oNP(c);let cur=sid,edit=eid,base=null,mod="",d0=date||todayISO();
+  const np=oNP(c);let cur=sid,edit=eid,base=null,mod="",d0=date||todayISO(),moreOpen=false,nt0="";
   const prevU=()=>{const us=ORAL(c).units;const i=us.indexOf(u);return us.slice(0,i).reverse().find(x=>x.closed)};
   const d=dialog(`<div id="osbox"></div>`,()=>{});d.classList.add("osheet");
-  const load=()=>{const e=edit&&u.e.find(x=>x.id===edit);if(e){d0=e.d;if(np){base=e.v;mod=""}else{const b=Math.round(e.v),f=Math.round((e.v-Math.floor(e.v+1e-9))*100);if(f===75){base=Math.floor(e.v)+1;mod="+"}else if(f===25){base=Math.floor(e.v);mod="-"}else if(f===50){base=Math.floor(e.v);mod="5"}else{base=b;mod=""}}}else{base=null;mod=""}};
+  const load=()=>{nt0="";const e=edit&&u.e.find(x=>x.id===edit);if(e){d0=e.d;if(np){base=e.v;mod=""}else{const b=Math.round(e.v),f=Math.round((e.v-Math.floor(e.v+1e-9))*100);if(f===75){base=Math.floor(e.v)+1;mod="+"}else if(f===25){base=Math.floor(e.v);mod="-"}else if(f===50){base=Math.floor(e.v);mod="5"}else{base=b;mod=""}}}else{base=null;mod=""}};
   const val=()=>base==null?null:np?base:base+(mod==="+"?-.25:mod==="-"?.25:mod==="5"?.5:0);
   const okMod=m=>!(base===1&&m==="+")&&!(base===6&&(m==="-"||m==="5"));
   const draw=()=>{
     const i=c.students.findIndex(x=>x.id===cur),st=c.students[i],E=oEntries(u,cur),pu=prevU(),pf=pu&&pu.final[cur];
     const e=edit&&u.e.find(x=>x.id===edit);
+    const us=ORAL(c).units,closed=us.filter(x=>x.closed&&x!==u),wideS=matchMedia("(min-width:700px)").matches;
+    const tr=[...us.filter(x=>x.closed).map(x=>x.final[cur]),...(u.closed?[]:[avg(E.map(x=>x.v))])].filter(num);
+    const trTxt=tr.length>1?(()=>{const dlt=tr[tr.length-1]-tr[tr.length-2],t=np?1:.25,w=np?(dlt>=t?"besser":dlt<=-t?"schlechter":"gleich"):(dlt<=-t?"besser":dlt>=t?"schlechter":"etwa gleich");return `Trend: ${tr.map(v=>fmtG(Math.round(v*100)/100)).join(" → ")} · ${w}`})():"";
+    const opened=view.oOpen||(view.oOpen=new Set());
+    const more=moreOpen||!!(e&&(e.n||e.d!==todayISO()))||d0!==todayISO();
     d.querySelector("#osbox").innerHTML=`<div class="dlg osh">
      <div class="ohead"><button class="ib onav" id="sp" ${i>0?"":"disabled"} aria-label="Vorherige Person">‹</button><div style="flex:1;text-align:center;min-width:0"><div class="oname" style="font-size:19px">${esc(st.v)} ${esc(st.n)}</div>
-      <div class="note">${esc(u.name)}: ${E.length?E.map(x=>`<button class="och ${x.id===edit?"sel":""}" data-pick="${x.id}" title="${dDMY(x.d)}">${oLbl(x.v,np)}<small> ${dDM(x.d)}</small></button>`).join(""):"noch keine Einträge"}${pu?` · ${esc(pu.name)}: <b>${num(pf)?fmtG(pf):"–"}</b>`:""}</div></div>
+      <div class="note">${edit?`Eintrag vom ${dDMY(e.d)} ändern`:`${esc(u.name)}${u.closed?" · abgeschlossen":" · neuer Eintrag"}`}</div></div>
       <button class="ib onav" id="sn" ${i<c.students.length-1?"":"disabled"} aria-label="Nächste Person">›</button></div>
      ${np?`<div class="k6 np">${[...Array(16).keys()].reverse().map(n=>`<button class="ok ${base===n?"on":""}" data-b="${n}">${n}</button>`).join("")}</div>`
       :`<div class="k6">${[1,2,3,4,5,6].map(n=>`<button class="ok ${base===n?"on":""}" data-b="${n}">${n}</button>`).join("")}</div>
        <div class="k3">${[["+","+"],["5",",5"],["-","−"]].map(([m,l])=>`<button class="ok mod ${mod===m?"on2":""}" data-m="${m}" ${base!=null&&!okMod(m)?"disabled":""}>${l}</button>`).join("")}</div>`}
      <div class="obig">${val()==null?`<span class="note">Note wählen</span>`:`${oLbl(val(),np)}${np?" NP":""} <span class="note">${np?"":"= "+fmtG(val())}</span>`}</div>
-     <div class="row" style="gap:6px;align-items:center"><input type="date" id="sd" value="${d0}"><input type="text" id="snt" placeholder="Notiz (optional)" value="${esc(e?e.n||"":"")}" style="flex:1;min-width:120px"></div>
-     <div class="row" style="gap:6px">${["gute Rückfrage","eigener Beitrag","unvorbereitet","Referat"].map(t=>`<button class="pill2" data-nt="${t}">${t}</button>`).join("")}</div>
-     <div class="row" style="gap:8px">${edit?`<button class="btn" id="sdel" style="color:var(--red)">Löschen</button>`:`<button class="btn" id="sx">Schließen</button>`}<button class="btn pri" id="sok" style="flex:1;justify-content:center">${edit?"Änderung speichern":i<c.students.length-1?"Speichern · weiter ›":"Speichern"}</button></div></div>`;
+     <button class="omore" id="smore">${I.cal}<span>${d0===todayISO()?"heute":dDMY(d0)}</span>·<span>${(e&&e.n)||nt0?esc((e&&e.n)||nt0):"Notiz +"}</span><b>${more?"▴":"▾"}</b></button>
+     <div class="omorebox" ${more?"":"hidden"}><div class="row" style="gap:6px;align-items:center"><input type="date" id="sd" value="${d0}"><input type="text" id="snt" placeholder="Notiz (optional)" value="${esc(e?e.n||"":nt0)}" style="flex:1;min-width:120px"></div>
+      <div class="row" style="gap:6px">${oLabels().map(t=>`<button class="pill2" data-nt="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
+     <div class="row" style="gap:8px">${edit?`<button class="btn" id="sdel" style="color:var(--red)">Löschen</button>`:`<button class="btn" id="sx">Schließen</button>`}<button class="btn pri" id="sok" style="flex:1;justify-content:center">${edit?"Änderung speichern":i<c.students.length-1?"Speichern · weiter ›":"Speichern"}</button></div>
+     <div class="ounits">
+      <div class="ocard cur"><div class="ocardh"><b>${esc(u.name)}</b><span class="note">${E.length?`Ø ${fmt2(avg(E.map(x=>x.v)))} · ${E.length} Eintr${E.length===1?"ag":"äge"}`:"noch keine Einträge"}${u.closed?"":" · läuft"}</span></div>
+       ${E.length?(wideS?`<div class="olist2">${[...E].reverse().map(x=>`<button class="olrow ${x.id===edit?"sel":""}" data-pick="${x.id}"><span class="note">${dDMY(x.d)}</span><b>${oLbl(x.v,np)}</b><span class="note">${esc(x.n||"")}</span><span class="note">›</span></button>`).join("")}</div>`
+        :`<div class="ochips">${E.map(x=>`<button class="och ${x.id===edit?"sel":""}" data-pick="${x.id}">${oLbl(x.v,np)}<small> ${dDM(x.d)}</small>${x.n?"<sup>•</sup>":""}</button>`).join("")}</div>`):""}</div>
+      ${[...closed].reverse().map(x=>{const XE=oEntries(x,cur),f=x.final[cur],op=opened.has(x.id);return `<div class="ocard"><button class="ocardh" data-uo="${x.id}"><b>${esc(x.name)}</b><span class="note">${XE.length} Eintr${XE.length===1?"ag":"äge"}</span><span class="plak ${isBad(f,c.set.system)?"bad":""}" style="margin-left:auto">${num(f)?fmtG(f):"–"}</span><span class="note">${op?"▴":"▾"}</span></button>
+        ${op?`<div class="ochips">${XE.map(y=>`<span class="och ro" title="${esc(y.n||"")}">${oLbl(y.v,np)}<small> ${dDM(y.d)}</small>${y.n?"<sup>•</sup>":""}</span>`).join("")||`<span class="note">keine Einträge</span>`}</div>`:""}</div>`}).join("")}
+      ${trTxt?`<div class="note" style="text-align:center">${trTxt}</div>`:""}
+     </div></div>`;
     const q=x=>d.querySelector(x);
     q("#sp").onclick=()=>{cur=c.students[i-1].id;edit=null;load();draw()};q("#sn").onclick=()=>{cur=c.students[i+1].id;edit=null;load();draw()};
     d.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{edit=b.dataset.pick===edit?null:b.dataset.pick;load();draw()});
     d.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{base=+b.dataset.b;if(!okMod(mod))mod="";draw()});
     d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mod=mod===b.dataset.m?"":b.dataset.m;draw()});
-    d.querySelectorAll("[data-nt]").forEach(b=>b.onclick=()=>{const t=q("#snt");t.value=t.value?t.value+", "+b.dataset.nt:b.dataset.nt});
-    q("#sd").onchange=()=>d0=q("#sd").value||todayISO();
+    d.querySelectorAll("[data-nt]").forEach(b=>b.onclick=()=>{const t=q("#snt");t.value=t.value?t.value+", "+b.dataset.nt:b.dataset.nt;nt0=t.value});
+    q("#smore").onclick=()=>{moreOpen=!more;draw()};q("#snt").oninput=()=>{nt0=q("#snt").value};
+    d.querySelectorAll("[data-uo]").forEach(b=>b.onclick=()=>{const id=b.dataset.uo;opened.has(id)?opened.delete(id):opened.add(id);draw()});
+    q("#sd").onchange=()=>{d0=q("#sd").value||todayISO()};
     if(q("#sx"))q("#sx").onclick=()=>d.close();
     if(q("#sdel"))q("#sdel").onclick=()=>{u.e=u.e.filter(x=>x.id!==edit);edit=null;save();load();draw();renderOral(c)};
     q("#sok").onclick=()=>{const v=val();if(v==null){toast("Bitte eine Note wählen");return}const n=q("#snt").value.trim(),dd=q("#sd").value||todayISO();
@@ -2233,8 +2266,19 @@ function oSettings(c){
    <label>Vorschlag runden<select id="or"><option value="viertel" ${(c.set.oralRound||"viertel")==="viertel"?"selected":""}>auf Viertelnoten</option><option value="buch" ${c.set.oralRound==="buch"?"selected":""}>wie im Notenbuch (${({Noten:"Viertel",Dezimal:"Zehntel",NP:"ganze NP"})[c.set.system]})</option></select></label>
    <label>Hinweis „Einheit beenden?“<select id="oh">${[0,4,6,8,10,12,15,20].map(n=>`<option value="${n}" ${n===(+c.set.oralHint||0)?"selected":""}>${n?"nach "+n+" Stunden":"aus"}</option>`).join("")}</select></label></div>
    <p class="note" style="margin:0">Gezählt werden Stunden, an denen mindestens ein Eintrag gemacht wurde.</p>
+   <div class="rubric">Notiz-Labels · für alle Klassen</div><div id="olab"></div>
+   <div class="row" style="gap:6px"><input type="text" id="olnew" placeholder="Neues Label, z. B. Hausaufgabe vergessen" style="flex:1;min-width:160px;border:1px solid var(--line2);border-radius:4px;padding:7px 9px;background:var(--inp);color:var(--ink)"><button class="btn" id="oladd">${I.plus}Hinzufügen</button></div>
+   <p class="note" style="margin:0">Labels sind nur Schnelltasten für die Notiz. Bereits gespeicherte Notizen ändern sich nicht.</p>
    <div class="row" style="justify-content:flex-end"><button class="btn" id="ox">Abbrechen</button><button class="btn pri" id="oo">Speichern</button></div>`,d=>{
-    d.querySelector("#ox").onclick=()=>d.close();d.querySelector("#oo").onclick=()=>{c.set.oralRound=d.querySelector("#or").value;c.set.oralHint=+d.querySelector("#oh").value;save();d.close();renderOral(c)}});
+    const q=x=>d.querySelector(x);let L=[...oLabels()];
+    const drawL=()=>{q("#olab").innerHTML=L.length?L.map((t,i)=>`<div class="olab"><input value="${esc(t)}" data-li="${i}" aria-label="Label ${i+1}"><button class="ib" data-lu="${i}" ${i?"":"disabled"} aria-label="nach oben">↑</button><button class="ib" data-ld="${i}" ${i<L.length-1?"":"disabled"} aria-label="nach unten">↓</button><button class="ib" data-lx="${i}" aria-label="Label löschen" style="color:var(--red)">✕</button></div>`).join(""):`<div class="note">Keine Labels – die Notiz wird dann frei getippt.</div>`;
+      d.querySelectorAll("[data-li]").forEach(x=>x.oninput=()=>L[+x.dataset.li]=x.value);
+      d.querySelectorAll("[data-lu]").forEach(x=>x.onclick=()=>{const i=+x.dataset.lu;[L[i-1],L[i]]=[L[i],L[i-1]];drawL()});
+      d.querySelectorAll("[data-ld]").forEach(x=>x.onclick=()=>{const i=+x.dataset.ld;[L[i+1],L[i]]=[L[i],L[i+1]];drawL()});
+      d.querySelectorAll("[data-lx]").forEach(x=>x.onclick=()=>{L.splice(+x.dataset.lx,1);drawL()})};
+    const add=()=>{const t=q("#olnew").value.trim();if(!t)return;if(L.some(x=>x.trim().toLowerCase()===t.toLowerCase()))return toast("Label gibt es schon");L.push(t);q("#olnew").value="";drawL()};
+    q("#oladd").onclick=add;q("#olnew").onkeydown=e=>{if(e.key==="Enter")add()};drawL();
+    q("#ox").onclick=()=>d.close();q("#oo").onclick=()=>{c.set.oralRound=q("#or").value;c.set.oralHint=+q("#oh").value;DB.oralLabels=[...new Set(L.map(x=>x.trim()).filter(Boolean))];save();d.close();renderOral(c)}});
 }
 /* Aus Excel einfügen: Kopfzeile mit Daten (TT.MM. oder TT.MM.JJJJ), dann Nachname, Vorname, Noten */
 function oDate(s,u){s=String(s||"").trim();let m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})?$/);if(m){let y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):null;
@@ -2768,7 +2812,7 @@ async function fileLoadText(txt){ // Stand aus der Datei übernehmen
   let obj=null;try{obj=await decryptWithKey(txt)}catch(e){obj=null}
   if(obj){DB=obj;ls.set(STORE,txt);start();toast("Stand aus der Cloud-Datei geladen");return true}
   return new Promise(res=>dialog(`<h2>Passwort der Cloud-Datei</h2><p style="margin:0;color:var(--mut)">Die Datei wurde auf einem anderen Gerät gespeichert. Gib das Passwort ein, mit dem sie verschlüsselt ist.</p><input type="password" id="fp" style="border:1px solid var(--line2);border-radius:4px;padding:8px;background:var(--inp);color:var(--ink)"><div class="err" id="fe"></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn" id="fx">Abbrechen</button><button class="btn pri" id="fo">Laden</button></div>`,d=>{
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="fx">Abbrechen</button><button class="btn pri" id="fo">Laden</button></div>`,d=>{d.classList.add("narrow");
       d.querySelector("#fx").onclick=()=>{d.close();res(false)};
       d.querySelector("#fo").onclick=async()=>{try{const r=await decryptStr(txt,d.querySelector("#fp").value);DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);d.close();start();toast("Stand aus der Cloud-Datei geladen");res(true)}catch(e){d.querySelector("#fe").textContent="Passwort falsch."}}}))
 }
