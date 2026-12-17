@@ -106,6 +106,16 @@ assets/                Bilder für diese Seite
 
 - **Tastatur:** ↑/↓ und Enter/Umschalt+Enter wechseln in Notenbuch und Korrektur die Zeile in derselben Spalte, ←/→ am Anfang bzw. Ende eines Eintrags die Spalte. Strg+L bzw. ⌘+L sperrt sofort.
 - **Sperre:** greift nach der eingestellten Zeit **ohne Nutzung** – Mausbewegung, Klick, Tippen, Scrollen und Berührung setzen sie zurück.
+- **Erster Start:** „Neues Notenbuch anlegen“ (Passwort festlegen) oder „Bestehendes Notenbuch verbinden“ – Cloud-Datei einbinden (Chrome/Edge, speichert danach automatisch hinein) oder Sicherungsdatei einlesen.
+- **Leistungen je Klasse:** Anzahl Klassenarbeiten und mündlicher Noten im Schuljahr; NotiQ verteilt gleichmäßig auf die Halbjahre und fragt bei ungerader Zahl, wohin die zusätzliche kommt. Spalten mit Noten fallen nur nach Rückfrage weg. Gewichtung schriftlich standardmäßig 75 %.
+- **Einzelansicht:** Name anklicken oder „Einzelansicht“ – Noten je Halbjahr, Notenverlauf, Zielnote („Was braucht sie noch?“), Bemerkung und Schülerakte (datierte Notizen, nicht im Export). In der Korrektur: Punkte, Noten, Aufgaben als Balken, Punkte bis zur nächsten Note, Einzelblatt drucken.
+- **Mündlich:** eigener Bereich, jede Klasse aus dem Notenbuch ist automatisch da. Einheiten als Reiter (laufende und frühere). Name antippen → Note 1–6 plus „+“ (2+ = 1,75), „,5“ oder „−“ (2− = 2,25), ohne Zusatz glatt; Notenpunkte-Klassen 0–15; Datum und Notiz optional. Breite Ansicht: je Stunde eine Spalte mit Datum, Einfügen aus Excel (Kopfzeile mit Daten). „Einheit beenden“: Vorschlag = Ø der Einträge (Viertel oder wie im Notenbuch gerundet), mit + / − anpassen, dann ins Notenbuch (mdl.-Spalte) oder in eine vorhandene Korrektur senden oder nur festlegen. Frühere Einheiten bleiben einsehbar und änderbar; nach dem Senden fragt NotiQ, ob die Änderung auch dort übernommen wird. Drucken/Excel für eine, mehrere oder alle Einheiten mit Datum der Einträge.
+- **Statistik:** Notenspiegel je Spalte, Klassenvergleich, Liste gefährdeter Schüler:innen (Schwelle in den App-Einstellungen, Standard Ø ab 4,5 bzw. unter 5 NP).
+- **Nachschreiber:** „f“ in eine Zelle tippen = fehlt; Liste mit Nachterminen, druckbar.
+- **Korrektur → Notenbuch:** Note der Arbeit, mdl. Note und (Pflege) Note Einzel/gesamt gehen in einem Schritt in je eine eigene Spalte; spätere Änderungen werden je Note mit der richtigen Spalte abgefragt.
+- **Pflege:** beim Anlegen „Weitere Kolleg:innen“ 0–4. Allein = eine Note aus deinen Punkten (Schlüssel der Gesamtarbeit); mit Kolleg:innen Note Einzel und Note gesamt.
+- **Korrektur-Timer:** Aktives Sperren hält ihn sofort an. Bei automatischer Sperre läuft er weiter – dauert die Sperre 2 Stunden oder länger, zählt die gesperrte Zeit nicht und er ist angehalten. Nach dem Entsperren fragt NotiQ, ob er weiterlaufen soll.
+- **Handy:** Leiste unten (Noten · Mündlich · Korrektur · Mehr; Export unter „Mehr“), Personen-Symbol für die Einzelansicht neben dem Halbjahr-Umschalter, Klasse oben wählen, Einstellungen und Werkzeuge eingeklappt, Umschalter 1. HJ / 2. HJ / Ergebnis, Namen als „Vorname N.“.
 - **Neues Schuljahr:** pro Klasse weiterführen (mit Schüler:innen, Notensystem und Ausgabe neu wählbar, z. B. GG2 → Kursstufe), leer behalten (für den neuen Jahrgang), beides oder nicht übernehmen.
 
 ## Notenschlüssel
@@ -116,7 +126,9 @@ Unter Korrektur → Notenschlüssel lassen sich alle Schlüssel bearbeiten (Proz
 
 Semikolon-getrennt, UTF-8. Zeile 1 `NotiQ light;1`, danach Schlüssel/Wert-Zeilen: `Bezeichnung`, `Fach` (Deutsch/Englisch/Pflege), `Notenschlüssel` (Name), `Basis` (Standard-Typ), `Grenzen` (je Zelle `Note=Prozent`, z. B. `1,25=86`), `Gesamtpunkte`, `Schrittweite`, `Aufgaben`, `Abzug Sprache` (an/aus), `x,5` (besser/schlechter), `Datum`; bei Pflege zusätzlich `Gesamtwertung` (Name;Basis;Punkte;Schrittweite) und `Grenzen Gesamt`. Optional die Rechenhilfe-Zeilen `Ab Punkten`/`Note` für die Excel-Formeln. Nach einer Leerzeile folgt die Tabelle mit der Kopfzeile
 
-`Nr.;Nachname;Vorname;A1;A2;A3;A4;A5;A6;A7;A8;Punkte;Note;Abzug Sprache;Note final;mdl. Note;Pkt. KuK 1;Pkt. KuK 2;Pkt. gesamt;Note gesamt`
+`Nr.;Nachname;Vorname;A1;A2;A3;A4;A5;A6;A7;A8;Punkte;Note;Abzug Sprache;Note final;mdl. Note;Pkt. KuK 1;Pkt. KuK 2;Pkt. KuK 3;Pkt. KuK 4;Pkt. gesamt;Note gesamt`
+
+Bei Pflege steht zusätzlich `Kolleg:innen` (0–4) in den Kopfzeilen; 0 heißt allein korrigiert – dann gibt es nur `Note`. Ältere Dateien mit nur KuK 1–2 werden weiterhin gelesen.
 
 Punkte und Noten stehen als Excel-Formeln (deutsche Funktionsnamen) in der Datei; beim Import ignoriert NotiQ alle Zellen, die mit `=` beginnen, und rechnet aus den Punkten mit den Grenzen aus der Datei neu. Namen werden unscharf zugeordnet (Umlaute, Reihenfolge, Tippfehler) und vor dem Import angezeigt.
 
@@ -133,6 +145,10 @@ Punkte und Noten stehen als Excel-Formeln (deutsche Funktionsnamen) in der Datei
 - [ ] NotiQ light – schnelle Korrektur unterwegs ohne Speichern, Export im Austauschformat
 - [x] Bereich **Korrektur**: Klassenarbeiten auswerten und mit einem Klick ins Notenbuch übernehmen
 - [x] Entsperren mit Face ID / Touch ID / Fingerabdruck / Windows Hello (Passkey mit PRF)
+- [x] Einzelansicht mit Notenverlauf, Zielnote und Schülerakte
+- [x] Statistik, Gefährdungsliste, Nachschreiber
+- [x] Handyansicht mit Leiste unten
+- [x] Mündliche Noten mit Einheiten, Vorschlägen und Übernahme
 - [ ] Individuell anpassbare Exportvorlagen speichern
 
 ## Danksagung
