@@ -140,6 +140,7 @@ async function saveNow(){
   if(DEMO)return toast("In der Demo wird nichts gespeichert");
   if(!KEY)return;
   const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);ls.set(`${KENNUNG}.savedAt`,String(Date.now()));lastSaved=new Date();
+  if(cloudOn()&&C.st.p==="google"&&!(C.st.at&&Date.now()<C.st.exp)){C.st.dirty=true;cloudSave();gLogin("push");return}
   if(cloudOn()){clearTimeout(C.pushT);if(await cloudPushNow(s)){toast(`In ${cloudName()} gespeichert · ${hm(new Date())}`);return}if(C.err){toast(C.err);return}}
   if(FS.h){if(!FS.perm)await fileAllow();
     if(FS.perm){try{clearTimeout(fileT);const w=await FS.h.createWritable();await w.write(s);await w.close();FS.last=new Date();FS.err="";markBackup();renderStatus();toast("In Cloud-Datei gespeichert · "+hm(FS.last));return}

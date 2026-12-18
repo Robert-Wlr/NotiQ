@@ -23,9 +23,10 @@ self.NOTIQ_CONFIG = {
   },
 
   // Cloud-Konto direkt verbinden (Computer, iPad, Handy). Schlüssel einmal anlegen, Anleitung im README.
-  // Leer = Option erscheint ausgegraut.
+  // Leer = Dienst wird nicht angeboten.
   cloud: {
-    dropbox: { appKey: "" },      // Dropbox App Console → App key
+    dropbox: { appKey: "n2gj4hu82x517xb" },      // Dropbox App Console → App key
+    google: { clientId: "604046289407-4g2ivu87othqgso895uest09f0gbl9ds.apps.googleusercontent.com" },  // Google Cloud → Clients → Client-ID
     onedrive: { clientId: "" }    // Microsoft Entra → App-Registrierung → Anwendungs-ID (Client-ID)
   },
 

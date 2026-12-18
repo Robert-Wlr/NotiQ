@@ -19,6 +19,13 @@
 > Die Vorstellungsseite mit allen Funktionen findest du unter **`about.html`** – auf GitHub Pages z. B. `https://<dein-name>.github.io/NotiQ/about.html`.
 
 
+## Neu in Version 20 – Google Drive
+
+- Google Drive steht neben Dropbox zur Auswahl (`cloud.google.clientId` in `config.js`). Die Datei `NotiQ.notiq` liegt sichtbar in „Meine Ablage“; NotiQ sieht nur Dateien, die es selbst angelegt hat (Bereich `drive.file`).
+- Google erlaubt Web-Apps ohne eigenen Server keine Dauer-Anmeldung: Nach etwa einer Stunde zeigt NotiQ „Neu anmelden“. Ein Tipp darauf (oder auf Speichern) öffnet kurz das Google-Fenster; bis dahin wird auf dem Gerät gespeichert, danach wird nachgeholt.
+- Dienste ohne Schlüssel in `config.js` werden nicht mehr angezeigt.
+- Einrichtung Google: console.cloud.google.com → Projekt → Google Drive API aktivieren → Google Auth Platform (Extern, Bereich `…/auth/drive.file`, Testnutzer bzw. „App veröffentlichen“) → Client „Webanwendung“ mit JavaScript-Quelle `https://robert-wlr.github.io` → Client-ID in `config.js`.
+
 ## Neu in Version 19 – Dropbox und OneDrive direkt
 
 NotiQ kann sich jetzt direkt mit **Dropbox** oder **OneDrive** verbinden – auch auf iPad und Handy, wo das Einbinden einer Cloud-Datei vom Browser her nicht geht.
