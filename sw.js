@@ -1,5 +1,5 @@
 // NotiQ – Service Worker: hält die App offline verfügbar. Daten liegen nie hier, sondern verschlüsselt im Browser-Speicher.
-const CACHE = "notiq-v15";
+const CACHE = "notiq-v16";
 const SHELL = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest", "./vendor/exceljs.min.js",
   "./fonts/ibm-plex-sans-latin-400-normal.woff2", "./fonts/ibm-plex-sans-latin-600-normal.woff2", "./fonts/ibm-plex-sans-latin-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });

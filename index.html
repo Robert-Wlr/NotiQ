@@ -2367,7 +2367,7 @@ function oSheet(c,u,sid,eid,date){
      <button class="omore" id="smore">${I.cal}<span>${d0===todayISO()?"heute":dDMY(d0)}</span>·<span>${(e&&e.n)||nt0?esc((e&&e.n)||nt0):"Notiz +"}</span><b>${more?"▴":"▾"}</b></button>
      <div class="omorebox" ${more?"":"hidden"}><div class="row" style="gap:6px;align-items:center"><input type="date" id="sd" value="${d0}"><input type="text" id="snt" placeholder="Notiz (optional)" value="${esc(e?e.n||"":nt0)}" style="flex:1;min-width:120px"></div>
       <div class="row" style="gap:6px">${oLabels().map(t=>`<button class="pill2" data-nt="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
-     <div class="row" style="gap:8px">${edit?`<button class="btn" id="sdel" style="color:var(--red)">Löschen</button>`:`<button class="btn" id="sx">Schließen</button>`}<button class="btn pri" id="sok" style="flex:1;justify-content:center">${edit?"Änderung speichern":i<c.students.length-1?"Speichern · weiter ›":"Speichern"}</button></div>
+     <div class="row" style="gap:8px">${edit?`<button class="btn" id="sdel" style="color:var(--red)">Löschen</button>`:`<button class="btn ghost" id="sx" title="Schließen ohne Eintrag">Abbrechen</button>${i<c.students.length-1?`<button class="btn" id="snx" title="Speichern und die nächste Person öffnen">Eintragen &amp; nächste ›</button>`:""}`}<button class="btn pri" id="sok" style="flex:1;justify-content:center" title="Speichern und zurück zur Liste">${edit?"Änderung speichern":"✓ Eintragen"}</button></div>
      <div class="ounits">
       <div class="ocard cur"><div class="ocardh"><b>${esc(u.name)}</b><span class="note">${E.length?`Ø ${fmt2(avg(E.map(x=>x.v)))} · ${E.length} Eintr${E.length===1?"ag":"äge"}`:"noch keine Einträge"}${u.closed?"":" · läuft"}</span></div>
        ${E.length?(wideS?`<div class="olist2">${[...E].reverse().map(x=>`<button class="olrow ${x.id===edit?"sel":""}" data-pick="${x.id}"><span class="note">${dDMY(x.d)}</span><b>${oLbl(x.v,np)}</b><span class="note">${esc(x.n||"")}</span><span class="note">›</span></button>`).join("")}</div>`
@@ -2387,11 +2387,13 @@ function oSheet(c,u,sid,eid,date){
     q("#sd").onchange=()=>{d0=q("#sd").value||todayISO()};
     if(q("#sx"))q("#sx").onclick=()=>d.close();
     if(q("#sdel"))q("#sdel").onclick=()=>{u.e=u.e.filter(x=>x.id!==edit);edit=null;save();load();draw();renderOral(c)};
-    q("#sok").onclick=()=>{const v=val();if(v==null){toast("Bitte eine Note wählen");return}const n=q("#snt").value.trim(),dd=q("#sd").value||todayISO();
+    const store=next=>{const v=val();if(v==null){toast("Bitte eine Note wählen");return}const n=q("#snt").value.trim(),dd=q("#sd").value||todayISO();
       if(edit){const e2=u.e.find(x=>x.id===edit);Object.assign(e2,{v,n,d:dd})}else u.e.push({id:uid(),sid:cur,d:dd,v,n,at:Date.now()});
       if(u.closed&&!u.end)u.end=dd;save();renderOral(c);
       if(edit){edit=null;load();draw();toast("Geändert");return}
-      if(i<c.students.length-1){cur=c.students[i+1].id;load();draw()}else d.close()};
+      const who=c.students[i];
+      if(next&&i<c.students.length-1){cur=c.students[i+1].id;load();draw();toast(`${who.v} ${who.n}: ${oLbl(v,oNP(c))} eingetragen`)}else{d.close();toast(`${who.v} ${who.n}: ${oLbl(v,oNP(c))} eingetragen`)}};
+    q("#sok").onclick=()=>store(false);if(q("#snx"))q("#snx").onclick=()=>store(true);
   };
   d.addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(/^[1-6]$/.test(e.key)&&!np){base=+e.key;draw()}if(e.key==="+"){mod=mod==="+"?"":"+";draw()}if(e.key==="-"){mod=mod==="-"?"":"-";draw()}if(e.key==="Enter")d.querySelector("#sok").click()});
   load();draw();
