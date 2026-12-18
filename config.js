@@ -22,5 +22,12 @@ self.NOTIQ_CONFIG = {
     arten: { t: { n1: 2, n2: 2, mode: "s", f: 1, p: 20, rule: "alle", min: 2, drop: 0 } }
   },
 
+  // Cloud-Konto direkt verbinden (Computer, iPad, Handy). Schlüssel einmal anlegen, Anleitung im README.
+  // Leer = Option erscheint ausgegraut.
+  cloud: {
+    dropbox: { appKey: "" },      // Dropbox App Console → App key
+    onedrive: { clientId: "" }    // Microsoft Entra → App-Registrierung → Anwendungs-ID (Client-ID)
+  },
+
   fachkuerzel: { "Deutsch": "D", "Englisch": "E", "Mathematik": "M", "Gemeinschaftskunde": "GK", "Kunst": "Ku", "Musik": "Mu", "Literatur und Theater": "LuT", "Pflege": "" }
 };

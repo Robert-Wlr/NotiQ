@@ -19,6 +19,41 @@
 > Die Vorstellungsseite mit allen Funktionen findest du unter **`about.html`** – auf GitHub Pages z. B. `https://<dein-name>.github.io/NotiQ/about.html`.
 
 
+## Neu in Version 19 – Dropbox und OneDrive direkt
+
+NotiQ kann sich jetzt direkt mit **Dropbox** oder **OneDrive** verbinden – auch auf iPad und Handy, wo das Einbinden einer Cloud-Datei vom Browser her nicht geht.
+
+- Jede Änderung wird nach wenigen Sekunden **verschlüsselt** in einem eigenen App-Ordner gespeichert (`Apps/<App-Name>/NotiQ.notiq` bzw. OneDrive `Apps/<App-Name>`). NotiQ sieht nur diesen Ordner, nichts sonst.
+- Beim Entsperren und beim Zurückkehren in die App holt NotiQ den neuesten Stand.
+- Wurde auf zwei Geräten gleichzeitig geändert, fragt NotiQ, welcher Stand gelten soll. Nichts wird stillschweigend überschrieben.
+- Neues Gerät: Startseite → „Mit Dropbox verbinden“ bzw. „Mit OneDrive verbinden“ → anmelden → Passwort eingeben.
+- Verbinden auf einem Gerät, das schon läuft: Sicherung → „Cloud-Konto verbinden …“.
+- Die bisherige „Cloud-Datei einbinden“ (am Computer) bleibt daneben bestehen.
+
+### Einmalig einrichten (je ca. 5 Minuten)
+
+Damit NotiQ mit den Diensten sprechen darf, braucht es pro Dienst einen App-Schlüssel. Er ist nicht geheim und kommt in `config.js`. Du brauchst nur einen der beiden, wenn du nur einen Dienst nutzen willst – nicht eingetragene Dienste erscheinen ausgegraut.
+
+**Dropbox**
+1. https://www.dropbox.com/developers/apps → „Create app“.
+2. „Scoped access“ → „App folder“ → Name, z. B. `NotiQ-Robert`.
+3. Reiter **Permissions**: `files.content.write` und `files.content.read` anhaken → „Submit“.
+4. Reiter **Settings** → „OAuth 2“ → **Redirect URIs**: `https://robert-wlr.github.io/NotiQ/` eintragen → „Add“. „Allow public clients (Implicit Grant & PKCE)“ auf **Allow** lassen.
+5. Den **App key** kopieren und in `config.js` bei `cloud.dropbox.appKey` eintragen.
+6. Hinweis: Neue Dropbox-Apps sind im „Development“-Status. Für dich und bis zu 50 Personen reicht das ohne Antrag.
+
+**OneDrive (Microsoft)**
+1. https://entra.microsoft.com → „App-Registrierungen“ → „Neue Registrierung“ (geht auch mit einem privaten Microsoft-Konto über https://portal.azure.com).
+2. Name `NotiQ`; Kontotypen: **„Konten in einem beliebigen Organisationsverzeichnis und persönliche Microsoft-Konten“**.
+3. Umleitungs-URI: Plattform **„Single-Page-Anwendung (SPA)“**, Adresse `https://robert-wlr.github.io/NotiQ/`.
+4. „API-Berechtigungen“ → Microsoft Graph → Delegiert → `Files.ReadWrite.AppFolder` und `offline_access` hinzufügen.
+5. Die **Anwendungs-ID (Client-ID)** aus der Übersicht kopieren und in `config.js` bei `cloud.onedrive.clientId` eintragen.
+6. Hinweise: Microsoft lässt Web-Apps nur 24 Stunden angemeldet. Danach erscheint in der Seitenleiste „Neu anmelden“ – ein Tipp, fertig; bis dahin speichert NotiQ lokal weiter. Mit einem **Schulkonto** kann es sein, dass die IT der App erst zustimmen muss; mit einem privaten Microsoft-Konto geht es sofort.
+
+Die Redirect-Adresse muss genau der Adresse entsprechen, unter der NotiQ läuft (mit Schrägstrich am Ende). Läuft NotiQ unter einer anderen Adresse, diese eintragen.
+
+**Datenschutz:** In der Cloud liegt nur die mit deinem Passwort verschlüsselte Datei (AES-256). Ohne Passwort kann weder der Dienst noch sonst jemand die Noten lesen. Ob die Nutzung eines privaten Cloud-Kontos für Schuldaten erlaubt ist, regelt deine Schule – im Zweifel kurz mit der Schulleitung oder dem Datenschutzbeauftragten abklären.
+
 ## Neu in Version 18 – eine Version für alle
 
 NotiQ ist jetzt die einzige Version (NotiQ base ist darin aufgegangen). Der Code liegt in `config.js`, `css/app.css` und `js/…`. Persönliches steht nicht mehr im Code, sondern kommt über Dateien dazu. Deine Daten bleiben im gleichen Browserspeicher (`notiq.v1`), Sicherungen und Cloud-Datei funktionieren weiter.
