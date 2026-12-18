@@ -18,6 +18,16 @@
 
 > Die Vorstellungsseite mit allen Funktionen findest du unter **`about.html`** – auf GitHub Pages z. B. `https://<dein-name>.github.io/NotiQ/about.html`.
 
+
+## Neu in Version 18 – eine Version für alle
+
+NotiQ ist jetzt die einzige Version (NotiQ base ist darin aufgegangen). Der Code liegt in `config.js`, `css/app.css` und `js/…`. Persönliches steht nicht mehr im Code, sondern kommt über Dateien dazu. Deine Daten bleiben im gleichen Browserspeicher (`notiq.v1`), Sicherungen und Cloud-Datei funktionieren weiter.
+
+- **Alles aus NotiQ base:** frei gewichtete Leistungsarten je Klasse (Tests, GFS, Projekte, praktische Noten, eigene), Korrektur für jede Art von Leistung mit Assistent (Arbeit → Punkte → Zusätze → Fertig), Vorlagen, eigene Notenschlüssel und -formate, Ergebnis-Leiste, einklappbare Einstellungen, Handy-Ansichten Liste / Einzeln / Spalte / Schnell.
+- **Hilfen beim Korrigieren**, pro Korrektur anklickbar (Assistent „Zusätze“ oder Einstellungen der Korrektur): *Fehler pro Seite*, *Additionshilfe*, *Inhalt & Sprache*. Sprache entsteht aus Korrektheit und Ausdruck – Gewichtung wählbar (Standard 50 : 50, z. B. auch 60 : 40), die Rechnung steht darunter. Summe bzw. Gesamt lassen sich mit „→ in A… übernehmen“ in die zuletzt angetippte Punktezelle eintragen.
+- **Vorlagen als Datei:** Korrektur → Vorlagen → *Exportieren* sichert alle Klassen- und Korrektur-Vorlagen in eine JSON-Datei, *Importieren …* fügt sie wieder hinzu (gleichnamige ersetzen oder als Kopie dazulegen). So lassen sich Vorlagen wiederherstellen oder an Kolleg:innen weitergeben – ohne Schülerdaten.
+- **Ältere Daten einlesen:** Unter *Sicherung → Sicherung öffnen …* nimmt NotiQ verschlüsselte Sicherungen aller früheren Versionen (NotiQ, NotiQ base, Notenwerk) und unverschlüsselte JSON-Dateien alter Versionen. Die werden nach Rückfrage übernommen und mit dem aktuellen Passwort verschlüsselt. Vorhandene Vorlagen bleiben dabei erhalten.
+
 ## Auf einen Blick
 
 | | |
