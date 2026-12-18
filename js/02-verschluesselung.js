@@ -16,5 +16,5 @@ async function decryptStr(str,pw){
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(o.iv)},key,unb64(o.data));
   return {obj:JSON.parse(new TextDecoder().decode(pt)),key,salt};
 }
-let saveT=null,lastSaved=null;
-function save(){if(LIGHT){LDIRTY=true;lightPersist();return}clearTimeout(saveT);saveT=setTimeout(async()=>{if(!KEY)return;const s=await encryptObj(DB,KEY,SALT);if(ls.set(STORE,s)){ls.set(`${KENNUNG}.savedAt`,String(Date.now()));lastSaved=new Date();renderStatus();if(typeof fileWrite==="function")fileWrite(s);if(typeof cloudPush==="function")cloudPush(s)}},300)}
+let saveT=null,lastSaved=null,SAVE_PENDING=false;
+function save(){if(LIGHT){LDIRTY=true;lightPersist();return}clearTimeout(saveT);SAVE_PENDING=true;saveT=setTimeout(async()=>{SAVE_PENDING=false;if(!KEY)return;const s=await encryptObj(DB,KEY,SALT);if(ls.set(STORE,s)){ls.set(`${KENNUNG}.savedAt`,String(Date.now()));lastSaved=new Date();renderStatus();if(typeof fileWrite==="function")fileWrite(s);if(typeof cloudPush==="function")cloudPush(s)}},300)}

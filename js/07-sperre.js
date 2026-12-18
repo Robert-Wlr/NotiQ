@@ -127,11 +127,14 @@ addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey
 /* Abmelden: erst speichern, Timer beenden, Ansicht zurücksetzen, dann Sperrbildschirm */
 async function logout(){
   if(DEMO){lock();return}
-  const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);ls.set(`${KENNUNG}.savedAt`,String(Date.now()));
-  if(FS.h){if(!FS.perm)await fileAllow();if(FS.perm){try{const w=await FS.h.createWritable();await w.write(s);await w.close();FS.last=new Date();markBackup()}catch(e){toast("Cloud-Datei konnte nicht gespeichert werden")}}}
-  const last=+ls.get(`${KENNUNG}.lastBackup`)||0,changed=(+ls.get(`${KENNUNG}.savedAt`)||0)>last+3000;
-  if(!(FS.h&&FS.perm)&&changed){
-    const yes=await askYesNo("Sicherung herunterladen?","Seit der letzten Sicherung hast du etwas geändert. Auf diesem Gerät ist alles gespeichert – für ein anderes Gerät oder als Reserve lohnt sich eine Sicherungsdatei.","Sicherung speichern",false,"Ohne Sicherung abmelden");
+  /* nur als geändert zählen, was seit der letzten Sicherung wirklich geändert wurde – Abmelden selbst ist keine Änderung */
+  const pend=SAVE_PENDING;clearTimeout(saveT);SAVE_PENDING=false;
+  const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);if(pend){ls.set(`${KENNUNG}.savedAt`,String(Date.now()));if(cloudOn()){C.st.dirty=true;cloudSave()}}
+  if(FS.h&&unsynced()){if(!FS.perm)await fileAllow();if(FS.perm){try{clearTimeout(fileT);const w=await FS.h.createWritable();await w.write(s);await w.close();FS.last=new Date();markBackup()}catch(e){toast("Cloud-Datei konnte nicht gespeichert werden")}}}
+  await flushCloud();
+  if(unsynced()){
+    const cl=cloudOn()&&C.err?`<b>${esc(C.err)}.</b> `:"";
+    const yes=await askYesNo("Sicherung herunterladen?",`${cl}Deine letzten Änderungen liegen nur auf diesem Gerät. Für ein anderes Gerät oder als Reserve lohnt sich eine Sicherungsdatei.`,"Sicherung speichern",false,"Ohne Sicherung abmelden");
     if(yes){download(new Blob([s],{type:"application/json"}),`${DATEI}_${new Date().toLocaleDateString("sv")}.notiq`);markBackup()}}
   view.mode="buch";view.kid=null;view.ksub=null;view.mopen=false;view.oneSid=null;view.cls=Y().classes[0]?.id;
   lock("logout");toast("Abgemeldet")}

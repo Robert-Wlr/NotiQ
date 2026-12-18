@@ -90,7 +90,14 @@ async function shareBackup(){const s=await encryptObj(DB,KEY,SALT),name=`${DATEI
 
 /* ---------- Erinnerung zum Sichern ---------- */
 const remindMin=()=>DB&&DB.remind!==undefined?DB.remind:60;
-const backupDue=()=>{const m=remindMin();if(!m||DEMO||!KEY)return false;const last=+ls.get(`${KENNUNG}.lastBackup`)||0;return Date.now()-last>m*60000};
+/* Gibt es Änderungen, die noch nirgends außerhalb des Geräts liegen (Cloud-Konto, Cloud-Datei, Sicherungsdatei)? */
+const unsynced=()=>SAVE_PENDING||(+ls.get(`${KENNUNG}.savedAt`)||0)>(+ls.get(`${KENNUNG}.lastBackup`)||0)+3000;
+/* noch wartende Cloud-Speicherung sofort ausführen */
+async function flushCloud(){if(typeof cloudOn!=="function"||!cloudOn()||DEMO)return;
+  if(SAVE_PENDING){clearTimeout(saveT);SAVE_PENDING=false;const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);ls.set(`${KENNUNG}.savedAt`,String(Date.now()));C.st.dirty=true;cloudSave()}
+  if(C.st.dirty&&C.st.at&&Date.now()<C.st.exp||C.st.dirty&&C.st.rt){clearTimeout(C.pushT);await cloudPushNow(ls.get(STORE))}
+  else if(C.st.dirty&&C.st.p==="google"){C.needLogin=true;C.err="Google Drive: Anmeldung abgelaufen";renderStatus()}}
+const backupDue=()=>{const m=remindMin();if(!m||DEMO||!KEY)return false;const last=+ls.get(`${KENNUNG}.lastBackup`)||0;return unsynced()&&Date.now()-last>m*60000};
 let remindSnooze=0;
 setInterval(()=>{if(!KEY||DEMO||!backupDue()||Date.now()<remindSnooze||document.getElementById("kremind"))return;
   const el=document.createElement("div");el.id="kremind";el.className="ksync";el.style.borderTopColor="var(--pet)";
@@ -99,11 +106,12 @@ setInterval(()=>{if(!KEY||DEMO||!backupDue()||Date.now()<remindSnooze||document.
   el.querySelector("#krl").onclick=()=>{remindSnooze=Date.now()+remindMin()*60000;el.remove()};
   el.querySelector("#krs").onclick=()=>{el.remove();quickBackup()};
 },30000);
-async function quickBackup(){if(FS.h){if(!FS.perm)await fileAllow();if(FS.perm){const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);fileWrite(s);toast("In die Cloud-Datei gespeichert");return}}
+async function quickBackup(){if(typeof cloudOn==="function"&&cloudOn()){return saveNow()}if(FS.h){if(!FS.perm)await fileAllow();if(FS.perm){const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);fileWrite(s);toast("In die Cloud-Datei gespeichert");return}}
   if(fsSupported())openBackup(false);else shareBackup()}
-function requestLock(){
+async function requestLock(){
+  await flushCloud();
   if(!backupDue()||FS.perm){lock();return}
-  dialog(`<h2>Vor dem Sperren sichern?</h2><p style="margin:0;color:var(--mut)">Deine Daten sind auf diesem Gerät gespeichert, aber seit über ${remindMin()} Minuten nicht in der Cloud bzw. als Sicherungsdatei.</p>
+  dialog(`<h2>Vor dem Sperren sichern?</h2><p style="margin:0;color:var(--mut)">Deine Daten sind auf diesem Gerät gespeichert, aber seit über ${remindMin()} Minuten nicht in der Cloud bzw. als Sicherungsdatei.${typeof cloudOn==="function"&&cloudOn()&&C.err?`<br><b>${esc(C.err)}.</b>`:""}</p>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="ql">Ohne Sicherung sperren</button><button class="btn pri" id="qs">Jetzt sichern</button></div>`,d=>{
     d.querySelector("#ql").onclick=()=>{d.close();lock()};d.querySelector("#qs").onclick=()=>{d.close();quickBackup()}});
 }
