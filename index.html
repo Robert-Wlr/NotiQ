@@ -114,6 +114,37 @@ dialog.narrow{max-width:min(400px,94vw)}
 .och.ro{cursor:default}.olist2{display:flex;flex-direction:column}
 .olrow{display:grid;grid-template-columns:86px 46px 1fr 14px;gap:8px;align-items:center;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;padding:6px 2px;cursor:pointer}.olrow b{font-weight:600}.olrow.sel{background:var(--pet-l)}
 .olab{display:flex;gap:4px;align-items:center;margin-bottom:4px}.olab input{flex:1;border:1px solid var(--line2);border-radius:4px;padding:6px 8px;background:var(--inp);color:var(--ink);font-size:13px}
+dialog.onedlg::backdrop,dialog.osheet::backdrop{background:rgba(18,26,26,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body.privacy #root{filter:blur(14px);-webkit-filter:blur(14px);pointer-events:none;user-select:none}
+body.privacy #root::after{content:"";position:fixed;inset:0;background:rgba(240,243,242,.35)}
+[data-theme="dark"] body.privacy #root::after,body.privacy[data-theme="dark"] #root::after{background:rgba(20,26,26,.45)}
+@media print{body.privacy #root{filter:none}}
+.biosteps{display:flex;gap:6px;margin:0;padding:0;list-style:none;counter-reset:bs;font-size:12px;color:var(--mut)}.biosteps li{flex:1;border-top:3px solid var(--line2);padding-top:5px;counter-increment:bs}.biosteps li::before{content:counter(bs)". "}
+.biosteps li.on{border-color:var(--hon-b);color:var(--ink);font-weight:600}.biosteps li.ok{border-color:var(--pet);color:var(--pet)}
+.biodiag summary{cursor:pointer;font-size:12px;color:var(--mut)}.biodiag pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg2);border:1px solid var(--line);padding:8px;max-height:180px;overflow:auto}
+tr.kmrow td{background:var(--bg2)}tr.kmrow td:not(.name) input.c,tr.kmrow .v{color:var(--faint)}tr.kmrow td.name{opacity:.6}
+tr.kmrow input[data-f="a0"]{font-style:italic;color:var(--red)!important;text-align:center}
+.kaw{display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle}.kab{width:20px;height:20px;border:1px solid var(--line2);border-radius:3px;background:var(--bg);color:var(--pet);font:600 13px/1 "IBM Plex Sans",sans-serif;cursor:pointer;padding:0}
+.kab:hover:not(:disabled){background:var(--pet-l)}.kab:disabled{opacity:.35;cursor:default}
+.lockcard{width:min(440px,100%)}
+.obgrp{display:flex;flex-direction:column;gap:8px}.obsmall{align-self:flex-start;padding-left:0;color:var(--pet);font-weight:600;font-size:13px}
+.obc.off{opacity:.55;cursor:not-allowed;background:var(--bg2)}.obc.off:hover{border-color:var(--line2)}
+.lother{border-top:1px solid var(--line);padding-top:10px}.lother summary{cursor:pointer;font-size:13px;color:var(--mut);list-style:none}.lother summary::before{content:"▸ ";}.lother[open] summary::before{content:"▾ "}
+.lotherin{display:flex;flex-direction:column;gap:8px;margin-top:8px}.lotherin .obc{padding:10px}
+.lfoot{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:12.5px}.lfoot .btn{padding:4px 0;font-size:12.5px;color:var(--mut)}
+.lrm{margin-left:auto;display:inline-flex;align-items:center;gap:4px}.lrm .btn{color:var(--faint)}.linfo{display:inline-flex;width:15px;height:15px;border-radius:50%;border:1px solid var(--line2);font-size:10px;color:var(--mut);align-items:center;justify-content:center;cursor:help}
+.lockrow{display:flex;gap:5px}.lockrow .lockbtn{width:auto;flex:1 1 auto;min-width:0;padding:7px 6px;gap:5px;font-size:12.5px;white-space:nowrap}.lockrow .lockbtn kbd{font-size:9.5px;margin-left:2px}.lockrow .lockbtn svg{flex:none}.lockrow .lout{flex:0 0 auto;font-weight:500;color:var(--mut)}
+.bksave{justify-content:center;font-size:12px;padding:5px 8px;margin-top:4px;gap:6px}.bksave kbd{font:inherit;font-size:10px;color:var(--faint);margin-left:4px}
+.lockcard .err:empty{display:none}
+/* ---------- NotiQ light ---------- */
+.wm-o{background:transparent;color:var(--pet);box-shadow:inset 0 0 0 .075em var(--pet)}
+.wm-l{font-weight:500;color:var(--faint);font-size:.62em;letter-spacing:0;margin-left:.22em;align-self:flex-end;padding-bottom:.08em}
+body.light .topline{background:var(--hon-b)}
+.lnote{margin:4px 2px 0;padding:10px 12px;border-left:3px solid var(--hon-b);background:var(--hon-l);display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.45}.lnote span{color:var(--mut)}
+.monly{display:none}@media (max-width:820px){.monly{display:inline-flex}}
+.mss{display:flex;flex-direction:column;gap:8px}.mss>.rubric{display:flex;gap:8px;align-items:baseline;border-bottom:2px solid var(--pet);padding-bottom:4px}.mss>.rubric b{color:var(--ink);font-size:12px}
+.msg{border:1px solid var(--line);border-left:3px solid var(--hon-b)}.msgh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:var(--bg2);font-weight:600;font-size:13px}.msgh>span{font-weight:400;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:0 7px;font-size:11.5px}
+.mst{width:100%;border-collapse:collapse}.mst td{padding:5px 10px;border-top:1px solid var(--line);font-size:13px;vertical-align:middle}.msd{flex-direction:row!important;align-items:center;gap:6px;font-size:12px;color:var(--mut);font-weight:400}.msd input{padding:3px 5px}
 /* ---------- Handy (Entwurf B) – am Laptop unsichtbar ---------- */
 .mtop,.mbar,.msum,.seg.mhj,.nshort,.mhjrow{display:none}
 .msheet{position:fixed;inset:0;z-index:60}.msbg{position:absolute;inset:0;background:rgba(10,15,15,.45)}
@@ -368,6 +399,18 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const STORE="notiq.v1";
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let DEMO=false,KEY=null,SALT=null,DB=null,view={mode:"buch",cls:null,showTests:false},lockTimer=null;
+/* NotiQ light: nur Korrektur + Timer, ohne Passwort, Schülerdaten nur im Arbeitsspeicher */
+const LIGHT=!!window.NOTIQ_LIGHT;let LDIRTY=false;
+const LKEY="notiq-light.settings";
+function lightDB(){let st={};try{st=JSON.parse(ls.get(LKEY)||"{}")||{}}catch(e){}
+  const y={id:uid(),name:"",classes:[],locked:false,korr:[]};
+  return {v:2,years:[y],cur:y.id,teacher:st.teacher||"",theme:ls.get("notiq.theme")||"auto",lock:{on:false,min:10},scales:{over:{},own:{}},
+    timer:{on:false,view:"big",total:25,stack:5,min:15,done:0,cur:null,vol:.4,tickS:"uhr",endS:"klingel",...(st.timer||{}),cur:null,done:0,on:false}}}
+function lightPersist(){if(!LIGHT||!DB)return;const t=DB.timer||{};
+  ls.set(LKEY,JSON.stringify({teacher:DB.teacher||"",timer:{view:t.view,stack:t.stack,min:t.min,vol:t.vol,tickS:t.tickS,endS:t.endS,total:t.total}}))}
+function startLight(){DEMO=false;KEY=null;SALT=null;DB=lightDB();view={mode:"erst",cls:null,showTests:false};document.body.classList.add("light");document.title="NotiQ light";start()}
+const lightUsed=()=>LIGHT&&DB&&KL().some(L=>L.rows.some(r=>kUsed(r)||r.miss));
+addEventListener("beforeunload",e=>{if(LIGHT&&LDIRTY&&lightUsed()){e.preventDefault();e.returnValue="Export nicht vergessen – ohne Export gehen die Punkte verloren."}});
 const lockCfg=()=>({on:DB?.lock?.on!==false,min:DB?.lock?.min||10});
 
 /* ================== Verschlüsselung (AES-GCM, PBKDF2) ================== */
@@ -388,7 +431,7 @@ async function decryptStr(str,pw){
   return {obj:JSON.parse(new TextDecoder().decode(pt)),key,salt};
 }
 let saveT=null,lastSaved=null;
-function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{if(!KEY)return;const s=await encryptObj(DB,KEY,SALT);if(ls.set(STORE,s)){ls.set("notiq.savedAt",String(Date.now()));lastSaved=new Date();renderStatus();if(typeof fileWrite==="function")fileWrite(s)}},300)}
+function save(){if(LIGHT){LDIRTY=true;lightPersist();return}clearTimeout(saveT);saveT=setTimeout(async()=>{if(!KEY)return;const s=await encryptObj(DB,KEY,SALT);if(ls.set(STORE,s)){ls.set("notiq.savedAt",String(Date.now()));lastSaved=new Date();renderStatus();if(typeof fileWrite==="function")fileWrite(s)}},300)}
 
 /* ================== Datenmodell ================== */
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -490,19 +533,23 @@ async function bioGet(credId,salt){
     allowCredentials:[{type:"public-key",id:credId}],extensions:{prf:{eval:{first:salt}}}}});
   const r=a&&a.getClientExtensionResults().prf;if(!r||!r.results||!r.results.first)throw new Error("noprf");return r.results.first;
 }
-async function bioSetup(pw){
+/* Einrichtung in Schritten – jeder Schritt mit eigenem Antippen, weil iOS/Android Passkeys nur direkt nach einer Geste erlauben */
+let BIOERR=null;
+async function bioCreate(){
   const salt=crypto.getRandomValues(new Uint8Array(32));
+  let uidB=ls.get("notiq.bioUser");if(!uidB){uidB=b64(crypto.getRandomValues(new Uint8Array(16)));ls.set("notiq.bioUser",uidB)}
   const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"NotiQ",id:location.hostname},
-    user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"NotiQ",displayName:"NotiQ – Notenbuch"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
-    authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000,attestation:"none",
+    user:{id:unb64(uidB),name:"NotiQ",displayName:"NotiQ – Notenbuch"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"required",requireResidentKey:true},hints:["client-device"],timeout:120000,attestation:"none",
     extensions:{prf:{eval:{first:salt}}}}});
   const ext=cred.getClientExtensionResults().prf;
   if(ext&&ext.enabled===false)throw new Error("noprf");
-  let prf=ext&&ext.results&&ext.results.first;
-  if(!prf)prf=await bioGet(cred.rawId,salt); // manche Geräte liefern das Geheimnis erst bei der ersten Anmeldung
+  return {id:cred.rawId,salt,prf:ext&&ext.results&&ext.results.first||null};
+}
+async function bioStore(pw,id,salt,prf){
   const k=await bioKey(prf),iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(pw));
-  ls.set(BIO,JSON.stringify({id:b64(cred.rawId),salt:b64(salt),iv:b64(iv),ct:b64(ct),at:Date.now(),label:bioLabel()}));
+  ls.set(BIO,JSON.stringify({id:b64(id),salt:b64(salt),iv:b64(iv),ct:b64(ct),at:Date.now(),label:bioLabel()}));
 }
 async function bioUnlock(){
   const b=bioData();if(!b)throw new Error("none");
@@ -510,23 +557,43 @@ async function bioUnlock(){
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(b.iv)},await bioKey(prf),unb64(b.ct));
   return new TextDecoder().decode(pt);
 }
-const bioErr=e=>e&&e.name==="NotAllowedError"?"Abgebrochen oder nicht erkannt.":e&&e.message==="noprf"?"Dieses Gerät oder dieser Browser unterstützt die biometrische Entsperrung für Web-Apps noch nicht.":e&&e.name==="InvalidStateError"?"Auf diesem Gerät ist schon ein Zugang eingerichtet.":e&&e.name==="SecurityError"?"Biometrie geht nur über https (z. B. GitHub Pages), nicht über eine lokale Datei.":"Hat nicht geklappt"+(e&&e.name?` (${e.name})`:"")+".";
+const bioErr=e=>{BIOERR=e?`${e.name||"Error"}: ${e.message||""}`:null;
+  return e&&e.name==="NotAllowedError"?"Abgebrochen, Zeit abgelaufen oder vom Gerät abgelehnt. Bitte noch einmal antippen.":e&&e.message==="noprf"?"Dieses Gerät bzw. dieser Browser kann das noch nicht. Nötig: iPhone/iPad ab iOS 18 mit iCloud-Schlüsselbund oder Android mit aktuellem Chrome und Google Passwortmanager.":e&&e.name==="InvalidStateError"?"Auf diesem Gerät ist schon ein Zugang eingerichtet – in den Passwort-Einstellungen den alten NotiQ-Passkey löschen und neu einrichten.":e&&e.name==="SecurityError"?"Biometrie geht nur über https (z. B. GitHub Pages), nicht über eine lokale Datei.":"Hat nicht geklappt"+(e&&e.name?` (${e.name})`:"")+"."};
+async function bioDiag(){const o={Gerät:navigator.userAgent,Plattform:navigator.platform,"Home-Bildschirm-App":isStandalone(),Adresse:location.hostname};
+  try{o.Plattformauthentifizierung=window.PublicKeyCredential?await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable():"keine WebAuthn-Unterstützung"}catch(e){o.Plattformauthentifizierung="Fehler "+e.name}
+  try{o.Fähigkeiten=PublicKeyCredential.getClientCapabilities?JSON.stringify(await PublicKeyCredential.getClientCapabilities()):"nicht abfragbar"}catch(e){o.Fähigkeiten="Fehler "+e.name}
+  o.Eingerichtet=!!bioData();o["Letzter Fehler"]=BIOERR||"–";return Object.entries(o).map(([k,v])=>k+": "+v).join("\n")}
 function openBio(){
-  const b=bioData();
-  dialog(`<h2>Entsperren mit ${bioLabel()}</h2>
-  <p style="margin:0;color:var(--mut);line-height:1.55">Statt das Passwort zu tippen, entsperrst du NotiQ auf <b>diesem Gerät</b> mit Gesicht oder Fingerabdruck. Dafür legt NotiQ einen Passkey an. Dein Passwort wird damit verschlüsselt auf dem Gerät abgelegt und ist nur nach erfolgreicher Erkennung lesbar. Weder dein Gesicht noch dein Fingerabdruck gelangen in die App.</p>
-  <p class="note" style="margin:0">Das Passwort bleibt der Hauptschlüssel: Du brauchst es auf jedem neuen Gerät, nach dem Öffnen einer Sicherung mit anderem Passwort und falls du die Biometrie entfernst.</p>
-  ${b?`<div style="background:var(--pet-l);padding:10px 14px;font-size:13px;border-left:3px solid var(--pet)"><b>Eingerichtet</b> seit ${new Date(b.at).toLocaleDateString("de-DE")} · ${esc(b.label||bioLabel())}</div>
-  <div class="row" style="justify-content:space-between"><button class="btn" id="bdel" style="color:var(--red)">Auf diesem Gerät entfernen</button><button class="btn pri" id="bx">Fertig</button></div>`
-  :`<label>Zur Bestätigung dein Passwort<input type="password" id="bpw" autocomplete="current-password"></label><div class="err" id="berr"></div>
-  <div class="row" style="justify-content:flex-end"><button class="btn" id="bx">Abbrechen</button><button class="btn pri" id="bgo">Einrichten</button></div>`}`,d=>{
-    const q=s=>d.querySelector(s);q("#bx").onclick=()=>d.close();
-    if(b){q("#bdel").onclick=()=>{ls.del(BIO);d.close();toast("Biometrische Entsperrung entfernt");renderStatus()};return}
-    const go=async()=>{const pw=q("#bpw").value;q("#berr").textContent="";
-      try{await decryptStr(ls.get(STORE),pw)}catch(e){q("#berr").textContent="Passwort falsch.";return}
-      try{q("#bgo").disabled=true;await bioSetup(pw);d.close();toast(`${bioLabel()} eingerichtet`);renderStatus()}catch(e){q("#berr").textContent=bioErr(e)}finally{if(q("#bgo"))q("#bgo").disabled=false}};
-    q("#bgo").onclick=go;q("#bpw").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>q("#bpw").focus(),50);
-  });
+  const b=bioData();let step=b?"done":"pw",pw="",cr=null;
+  const d=dialog(`<div id="biobox"></div>`,()=>{});d.classList.add("narrow");
+  const draw=(err)=>{const L=bioLabel();
+    d.querySelector("#biobox").innerHTML=`<h2>Entsperren mit ${L}</h2>
+    ${step==="done"?`<p style="margin:0;color:var(--mut);line-height:1.55">Auf <b>diesem Gerät</b> entsperrst du NotiQ mit Gesicht oder Fingerabdruck. Das Passwort bleibt der Hauptschlüssel.</p>
+      <div style="background:var(--pet-l);padding:10px 14px;font-size:13px;border-left:3px solid var(--pet)"><b>Eingerichtet</b> seit ${new Date((bioData()||{}).at||Date.now()).toLocaleDateString("de-DE")} · ${esc((bioData()||{}).label||L)}</div>
+      <div class="row" style="justify-content:space-between"><button class="btn" id="bdel" style="color:var(--red)">Auf diesem Gerät entfernen</button><button class="btn pri" id="bx">Fertig</button></div>`
+    :`<p style="margin:0;color:var(--mut);line-height:1.55">Statt das Passwort zu tippen, entsperrst du NotiQ auf <b>diesem Gerät</b> mit Gesicht oder Fingerabdruck. Dafür legt NotiQ einen Passkey an; dein Passwort wird damit verschlüsselt auf dem Gerät abgelegt. Gesicht und Fingerabdruck gelangen nie in die App.</p>
+      <ol class="biosteps"><li class="${step==="pw"?"on":"ok"}">Passwort bestätigen</li><li class="${step==="create"?"on":step==="confirm"?"ok":""}">${L} einrichten</li><li class="${step==="confirm"?"on":""}">einmal bestätigen</li></ol>
+      ${step==="pw"?`<label>Dein Passwort<input type="password" id="bpw" autocomplete="current-password"></label>`
+       :step==="create"?`<p style="margin:0">Tippe auf den Knopf – dein Gerät fragt nach ${L}.</p>`
+       :`<p style="margin:0">Fast fertig: Einmal bestätigen, damit NotiQ den Schlüssel bekommt.</p>`}
+      <div class="err" id="berr">${err?esc(err):""}</div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" id="bx">Abbrechen</button><button class="btn pri" id="bgo">${step==="pw"?"Weiter":step==="create"?`Mit ${L} einrichten`:"Einmal bestätigen"}</button></div>
+      <p class="note" style="margin:0">iPhone/iPad: ab iOS 18, in Safari und in der Home-Bildschirm-App jeweils getrennt einrichten. Android: aktuelles Chrome mit Google Passwortmanager.</p>`}
+    <details class="biodiag"><summary>Diagnose</summary><pre id="bdg">wird ermittelt …</pre><button class="btn" id="bcp">Kopieren</button></details>`;
+    const q=x=>d.querySelector(x);
+    q("#bx").onclick=()=>d.close();
+    bioDiag().then(t=>{const e=q("#bdg");if(e)e.textContent=t});
+    q("#bcp").onclick=async()=>{const t=q("#bdg").textContent;try{await navigator.clipboard.writeText(t);toast("Diagnose kopiert")}catch(e){const r=document.createRange();r.selectNodeContents(q("#bdg"));getSelection().removeAllRanges();getSelection().addRange(r);toast("Markiert – bitte kopieren")}};
+    if(step==="done"){q("#bdel").onclick=()=>{ls.del(BIO);d.close();toast("Biometrische Entsperrung entfernt");renderStatus()};return}
+    const go=q("#bgo");
+    if(step==="pw"){const f=async()=>{pw=q("#bpw").value;go.disabled=true;try{await decryptStr(ls.get(STORE),pw)}catch(e){go.disabled=false;return draw("Passwort falsch.")}step="create";draw()};
+      go.onclick=f;q("#bpw").onkeydown=e=>{if(e.key==="Enter")f()};setTimeout(()=>q("#bpw")&&q("#bpw").focus(),50)}
+    else if(step==="create")go.onclick=async()=>{let r;try{r=await bioCreate()}catch(e){return draw(bioErr(e))}
+      cr=r;if(r.prf){try{await bioStore(pw,r.id,r.salt,r.prf)}catch(e){return draw(bioErr(e))}step="done";draw();toast(`${L} eingerichtet`);renderStatus()}else{step="confirm";draw()}};
+    else go.onclick=async()=>{let prf;try{prf=await bioGet(cr.id,cr.salt)}catch(e){return draw(bioErr(e))}
+      try{await bioStore(pw,cr.id,cr.salt,prf)}catch(e){return draw(bioErr(e))}step="done";draw();toast(`${L} eingerichtet`);renderStatus()};
+  };
+  draw();
 }
 
 /* ================== Sperre ================== */
@@ -537,19 +604,22 @@ function renderLock(){
   if(!exists&&OB!=="neu")return renderOnboard();
   $("#root").innerHTML=`<div class="lock"><div class="lockcard"><div class="topline"></div><div class="in">
   <div class="logo" style="padding:0">${wordmark(30)}</div>
-  <div class="rubric">${exists?"Entsperren":"Erste Einrichtung"}</div>
-  <p style="margin:0;color:var(--mut);font-size:13px;line-height:1.5">${exists?"Deine Daten liegen verschlüsselt in diesem Browser. Gib dein Passwort ein.":"Lege ein Passwort fest. Damit werden alle Daten in diesem Browser verschlüsselt. <b>Ohne Passwort gibt es keinen Zugang</b> – bewahre es sicher auf."}</p>
+  <div class="rubric">${exists?"Entsperren":"Neues Notenbuch anlegen"}</div>
+  <p style="margin:0;color:var(--mut);font-size:13px;line-height:1.5">${exists?"Deine Daten liegen verschlüsselt auf diesem Gerät. Gib dein Passwort ein.":"Lege ein Passwort fest. Damit werden alle Daten auf diesem Gerät verschlüsselt. <b>Ohne Passwort gibt es keinen Zugang</b> – bewahre es sicher auf."}</p>
   <input id="pw" type="password" placeholder="Passwort" autocomplete="${exists?"current-password":"new-password"}">
   ${exists?"":`<input id="pw2" type="password" placeholder="Passwort wiederholen" autocomplete="new-password">`}
   <div class="err" id="perr"></div>
   <button class="btn pri" id="go" style="justify-content:center;padding:10px">${exists?"Entsperren":"Einrichten"}</button>
   ${exists&&bioData()?`<button class="btn" id="bioGo" style="justify-content:center;padding:10px;border-color:var(--pet);color:var(--pet);font-weight:600">${I.face}Mit ${bioLabel()} entsperren</button>`:""}
-  ${exists?`<button class="btn" id="demoGo" style="justify-content:center;padding:10px">Erst mal ansehen – Demo mit Musterdaten</button>
-  <p class="note" style="margin:-4px 0 0;text-align:center">In der Demo wird nichts gespeichert. <a href="about.html" style="color:var(--pet);font-weight:600">Was ist NotiQ?</a></p>`:`<button class="btn ghost" id="obBack" style="padding-left:0;color:var(--mut)">← zurück zur Auswahl</button>`}
-  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
-    ${exists?`<button class="btn ghost" id="imp" style="padding-left:0">Sicherungsdatei öffnen …</button>`:""}
-    ${exists?`<button class="btn ghost" id="reset" style="color:var(--red)">Alles löschen</button>`:""}
-  </div></div></div></div>`;
+  ${exists?`<details class="lother"><summary>Anderes Notenbuch laden</summary>
+    <div class="lotherin"><p class="note" style="margin:0">Ersetzt den Stand auf diesem Gerät durch ein anderes Notenbuch.</p>
+    ${obCard("obCloud",I.cloud,"Cloud-Datei einbinden",fsSupported()?"Die .notiq-Datei im OneDrive-, Google-Drive- oder Dropbox-Ordner.":"Geht in diesem Browser nicht (z. B. iPad, Safari) – nimm „Sicherung einlesen“.",false,!fsSupported())}
+    ${obCard("obFile",I.exp,"Sicherung einlesen","Eine .notiq-Datei, z. B. aus Dateien, Downloads oder OneDrive.")}</div></details>
+  <div class="lfoot"><button class="btn ghost" id="demoGo">Demo ansehen</button><a href="about.html" class="btn ghost">Was ist NotiQ?</a>
+    <span class="lrm"><button class="btn ghost" id="reset">Von diesem Gerät entfernen</button><span class="linfo" tabindex="0" title="Löscht NotiQ nur auf diesem Gerät. Cloud-Datei, Sicherungen und andere Geräte bleiben unberührt.">i</span></span></div>`
+  :`<button class="btn ghost" id="obBack" style="padding-left:0;color:var(--mut)">← zurück zur Auswahl</button>`}
+  <div class="err" id="oberr"></div>
+  </div></div></div>`;
   const go=async()=>{
     const pw=$("#pw").value;
     if(!crypto?.subtle){$("#perr").textContent="Verschlüsselung nicht verfügbar – die App braucht https.";return}
@@ -567,54 +637,64 @@ function renderLock(){
     try{const r=await decryptStr(ls.get(STORE),pw);DB=r.obj;KEY=r.key;SALT=r.salt;start()}
     catch(e){ls.del(BIO);$("#perr").textContent="Das Passwort hat sich geändert – bitte einmal mit Passwort entsperren und die Biometrie neu einrichten.";bg.remove()}};
   const p2=$("#pw2");if(p2)p2.onkeydown=e=>{if(e.key==="Enter")go()};
-  if($("#imp"))$("#imp").onclick=()=>openBackup(true);
+  const replaceOk=()=>askYesNo("Anderes Notenbuch laden?","Der Stand auf <b>diesem Gerät</b> wird durch das geladene Notenbuch ersetzt. Deine Cloud-Datei und Sicherungen bleiben unverändert.","Ja, laden",false);
+  if($("#obFile"))$("#obFile").onclick=async()=>{if(!(await replaceOk()))return;openBackup(true)};
+  if($("#obCloud"))$("#obCloud").onclick=async()=>{if(!fsSupported()){$("#oberr").textContent="Dieser Browser kann keine Datei dauerhaft einbinden. Bitte „Sicherung einlesen“ verwenden.";return}if(!(await replaceOk()))return;obCloudConnect()};
   if($("#demoGo"))$("#demoGo").onclick=startDemo;
   if($("#obBack"))$("#obBack").onclick=()=>{OB=null;renderLock()};
-  const rs=$("#reset");if(rs)rs.onclick=()=>{if(confirm("Wirklich alle lokalen Daten löschen? Das lässt sich nicht rückgängig machen.")){ls.del(STORE);ls.del(BIO);renderLock()}};
+  const rs=$("#reset");if(rs)rs.onclick=removeFromDevice;
+  const li=document.querySelector(".linfo");if(li)li.onclick=()=>toast(li.title);
   if(!bioData())$("#pw").focus();
 }
-/* Erster Start: Was willst du tun? */
+const obCard=(id,ic,t,d,pri,off)=>`<button class="obc${pri?" pri":""}${off?" off":""}" id="${id}" ${off?'aria-disabled="true"':""}><span class="obi">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="obarr">›</span></button>`;
+/* „Von diesem Gerät entfernen“ – löscht nur den lokalen Stand */
+async function removeFromDevice(){
+  const last=+ls.get("notiq.lastBackup")||0,hasCloud=!!(await idbGet("main").catch(()=>null)),recent=last&&Date.now()-last<24*3600*1000;
+  const warn=!hasCloud&&!recent?`<div style="background:var(--hon-l);border-left:3px solid var(--hon-b);padding:8px 12px;margin-top:10px;color:var(--ink)"><b>Achtung:</b> Auf diesem Gerät ist keine Cloud-Datei verbunden${last?` und die letzte Sicherung ist vom ${new Date(last).toLocaleDateString("de-DE")}`:" und es gibt keine Sicherung"}. Entsperre lieber erst und speichere eine Sicherung.</div>`:"";
+  const ok=await askYesNo("Von diesem Gerät entfernen?",`<b>Was passiert:</b> NotiQ löscht das verschlüsselte Notenbuch, die Biometrie-Entsperrung und die Verbindung zur Cloud-Datei <b>nur auf diesem Gerät</b>.<br><b>Was bleibt:</b> deine Cloud-Datei, alle Sicherungsdateien und NotiQ auf anderen Geräten. Mit Passwort kannst du alles wieder einbinden.${warn}`,"Ja, von diesem Gerät entfernen",true);
+  if(!ok)return;
+  ls.del(STORE);ls.del(BIO);ls.del("notiq.savedAt");ls.del("notiq.lastBackup");try{await idbSet("main",null)}catch(e){}
+  FS.h=null;FS.perm=false;FS.name="";OB=null;renderLock();toast("NotiQ wurde von diesem Gerät entfernt")}
+/* Cloud-Datei einbinden (Erststart oder „Anderes Notenbuch laden“) */
+async function obCloudConnect(){
+  const err=t=>{const e=$("#oberr");if(e)e.textContent=t;else toast(t)};
+  let h;try{[h]=await showOpenFilePicker({types:[{description:"NotiQ-Daten",accept:{"application/json":[".notiq",".json"]}}]})}catch(e){return}
+  try{if((await h.requestPermission({mode:"readwrite"}))!=="granted"){err("Ohne Schreibzugriff kann NotiQ nicht in die Datei speichern.");return}}catch(e){}
+  const txt=await (await h.getFile()).text();
+  if(!isNotiqFile(txt)){err(`„${h.name}“ ist keine NotiQ-Datei.`);return}
+  dialog(`<h2>Passwort für „${esc(h.name)}“</h2><p style="margin:0;color:var(--mut)">Das Passwort, mit dem du NotiQ auf dem anderen Gerät nutzt.</p><input type="password" id="cpw" autocomplete="current-password" style="border:1px solid var(--line2);border-radius:4px;padding:9px;background:var(--inp);color:var(--ink)"><div class="err" id="cpe"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="cpx">Abbrechen</button><button class="btn pri" id="cpo">Verbinden</button></div>`,d=>{d.classList.add("narrow");
+    const go=async()=>{try{const r=await decryptStr(txt,d.querySelector("#cpw").value);DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);ls.del(BIO);
+      FS.h=h;FS.name=h.name;FS.perm=true;FS.last=new Date();await idbSet("main",h);markBackup();d.close();start();toast(`Verbunden mit „${h.name}“ – NotiQ speichert ab jetzt automatisch dort hinein`)}
+      catch(e){d.querySelector("#cpe").textContent="Passwort falsch."}};
+    d.querySelector("#cpx").onclick=()=>d.close();d.querySelector("#cpo").onclick=go;d.querySelector("#cpw").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>d.querySelector("#cpw").focus(),50)})}
 function renderOnboard(){
   const fsOk=fsSupported();
-  const card=(id,ic,t,d,pri)=>`<button class="obc${pri?" pri":""}" id="${id}"><span class="obi">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="obarr">›</span></button>`;
-  $("#root").innerHTML=`<div class="lock"><div class="lockcard" style="width:min(480px,100%)"><div class="topline"></div><div class="in">
+  $("#root").innerHTML=`<div class="lock"><div class="lockcard"><div class="topline"></div><div class="in">
   <div class="logo" style="padding:0">${wordmark(30)}</div>
-  <div class="rubric">${OB==="verbinden"?"Bestehendes Notenbuch verbinden":"Willkommen"}</div>
-  ${OB==="verbinden"?`<p style="margin:0;color:var(--mut);font-size:13px;line-height:1.5">Du nutzt NotiQ schon auf einem anderen Gerät? Hol dein Notenbuch hierher – du brauchst dafür dein bisheriges Passwort.</p>
-   ${card("obCloud",I.cloud,"Cloud-Datei einbinden",fsOk?"Die .notiq-Datei in deinem OneDrive-, Google-Drive- oder Dropbox-Ordner. NotiQ liest sie und speichert ab jetzt automatisch hinein.":"Geht in diesem Browser nicht – nutze Chrome oder Edge am Laptop, oder lies die Datei unten einmalig ein.",fsOk)}
-   ${card("obFile",I.exp,"Sicherungsdatei einlesen","Eine .notiq- oder .json-Sicherung einmalig öffnen. Danach liegt alles verschlüsselt in diesem Browser.")}
-   <div class="err" id="oberr"></div>
-   <button class="btn ghost" id="obBack" style="padding-left:0;color:var(--mut)">← zurück</button>`
-  :`<p style="margin:0;color:var(--mut);font-size:13px;line-height:1.5">Was willst du tun?</p>
-   ${card("obNew",I.plus,"Neues Notenbuch anlegen","Zum ersten Mal hier: Passwort festlegen, Klassen anlegen, loslegen.",true)}
-   ${card("obCon",I.cloud,"Bestehendes Notenbuch verbinden","Schon auf einem anderen Gerät im Einsatz: Cloud-Datei einbinden oder Sicherung einlesen.")}
-   ${card("obDemo",I.book,"Erst mal ansehen","Demo mit Musterdaten – nichts wird gespeichert.")}
-   <p class="note" style="margin:0;text-align:center"><a href="about.html" style="color:var(--pet);font-weight:600">Was ist NotiQ?</a></p>`}
+  <div class="obgrp"><div class="rubric">Neu hier</div>
+   ${obCard("obNew",I.plus,"Neues Notenbuch anlegen","Passwort festlegen, Klassen anlegen, loslegen.",true)}
+   <button class="btn ghost obsmall" id="obDemo">Erst mal ansehen – Demo mit Musterdaten ›</button></div>
+  <div class="obgrp"><div class="rubric">Schon in Benutzung</div>
+   ${obCard("obCloud",I.cloud,"Cloud-Datei einbinden",fsOk?"Die .notiq-Datei in deinem OneDrive-, Google-Drive- oder Dropbox-Ordner. NotiQ speichert ab jetzt automatisch hinein.":"Geht in diesem Browser nicht (z. B. iPad, iPhone, Safari, Firefox). Nimm „Sicherung einlesen“ – über Dateien kommst du auch an OneDrive.",false,!fsOk)}
+   ${obCard("obFile",I.exp,"Sicherung einlesen","Eine .notiq-Sicherung einmalig öffnen, z. B. aus Dateien, Downloads oder OneDrive.")}
+   <div class="err" id="oberr"></div></div>
+  <p class="note" style="margin:0;text-align:center"><a href="about.html" style="color:var(--pet);font-weight:600">Was ist NotiQ?</a></p>
   </div></div></div>`;
   const q=x=>document.querySelector(x);
-  if(q("#obNew"))q("#obNew").onclick=()=>{OB="neu";renderLock()};
-  if(q("#obCon"))q("#obCon").onclick=()=>{OB="verbinden";renderOnboard()};
-  if(q("#obDemo"))q("#obDemo").onclick=startDemo;
-  if(q("#obBack"))q("#obBack").onclick=()=>{OB=null;renderOnboard()};
-  if(q("#obFile"))q("#obFile").onclick=()=>openBackup(true);
-  if(q("#obCloud"))q("#obCloud").onclick=async()=>{if(!fsOk){q("#oberr").textContent="Dieser Browser kann keine Datei dauerhaft einbinden. Bitte „Sicherungsdatei einlesen“ verwenden.";return}
-    let h;try{[h]=await showOpenFilePicker({types:[{description:"NotiQ-Daten",accept:{"application/json":[".notiq",".json"]}}]})}catch(e){return}
-    try{if((await h.requestPermission({mode:"readwrite"}))!=="granted"){q("#oberr").textContent="Ohne Schreibzugriff kann NotiQ nicht in die Datei speichern.";return}}catch(e){}
-    const txt=await (await h.getFile()).text();let o;try{o=JSON.parse(txt)}catch(e){o=null}
-    if(!o||o.app!=="NotiQ"||!o.data){q("#oberr").textContent="Das ist keine NotiQ-Datei.";return}
-    dialog(`<h2>Passwort für „${esc(h.name)}“</h2><p style="margin:0;color:var(--mut)">Das Passwort, mit dem du NotiQ auf dem anderen Gerät nutzt.</p><input type="password" id="cpw" autocomplete="current-password" style="border:1px solid var(--line2);border-radius:4px;padding:9px;background:var(--inp);color:var(--ink)"><div class="err" id="cpe"></div>
-      <div class="row" style="justify-content:flex-end"><button class="btn" id="cpx">Abbrechen</button><button class="btn pri" id="cpo">Verbinden</button></div>`,d=>{d.classList.add("narrow");
-      const go=async()=>{try{const r=await decryptStr(txt,d.querySelector("#cpw").value);DB=r.obj;KEY=r.key;SALT=r.salt;ls.set(STORE,txt);
-        FS.h=h;FS.name=h.name;FS.perm=true;FS.last=new Date();await idbSet("main",h);d.close();start();toast(`Verbunden mit „${h.name}“ – NotiQ speichert ab jetzt automatisch dort hinein`)}
-        catch(e){d.querySelector("#cpe").textContent="Passwort falsch."}};
-      d.querySelector("#cpx").onclick=()=>d.close();d.querySelector("#cpo").onclick=go;d.querySelector("#cpw").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>d.querySelector("#cpw").focus(),50)})};
+  q("#obNew").onclick=()=>{OB="neu";renderLock()};
+  q("#obDemo").onclick=startDemo;
+  q("#obFile").onclick=()=>openBackup(true);
+  q("#obCloud").onclick=()=>{if(!fsOk){q("#oberr").textContent="Dieser Browser kann keine Datei dauerhaft einbinden. Bitte „Sicherung einlesen“ verwenden.";return}obCloudConnect()};
 }
 /* Korrektur-Timer beim Sperren: aktives Sperren hält ihn sofort an; bei automatischer Sperre läuft er weiter,
    wird aber angehalten, wenn die Sperre mindestens 2 Stunden dauert – die gesperrte Zeit zählt dann nicht. */
 const TLOCK_MAX=2*3600*1000;
-function timerOnLock(auto){const t=DB&&DB.timer;if(!t||!t.cur||!t.cur.run)return;
-  if(auto){t.lockedAt=Math.min(Date.now(),lastAct+lockCfg().min*60000);return}
-  t.cur.acc=t.cur.acc+(Date.now()-t.cur.start)/1000;t.cur.run=false;t.pausedByLock=true;delete t.lockedAt}
+/* Sperren (von Hand oder automatisch): Timer läuft weiter; ab 2 Stunden Sperre wird er angehalten. Abmelden: Timer-Sitzung endet. */
+function timerOnLock(mode){const t=DB&&DB.timer;if(!t)return;
+  if(mode==="logout"){t.cur=null;t.on=false;delete t.lockedAt;delete t.pausedByLock;return}
+  if(!t.cur||!t.cur.run)return;
+  t.lockedAt=mode==="auto"?Math.min(Date.now(),lastAct+lockCfg().min*60000):Date.now()}
 function timerOnUnlock(){const t=DB&&DB.timer;if(!t)return;
   if(t.lockedAt&&t.cur&&t.cur.run&&Date.now()-t.lockedAt>=TLOCK_MAX){t.cur.acc=t.cur.acc+Math.max(0,(t.lockedAt-t.cur.start)/1000);t.cur.run=false;t.pausedByLock=true}
   delete t.lockedAt;
@@ -624,7 +704,7 @@ function timerHint(){const t=T();if(!t||!t.cur||t.cur.run||document.getElementBy
   el.innerHTML=`<div class="rubric">Korrektur-Timer</div><div>Timer wurde beim Sperren angehalten – fortsetzen?</div><div class="note">Stand: ${fmtMS(t.min*60-tNow())} übrig · Arbeit ${Math.min(t.total,t.done+1)} von ${t.total}</div>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="thl">Später</button><button class="btn pri" id="thy">Fortsetzen</button></div>`;document.body.appendChild(el);
   el.querySelector("#thl").onclick=()=>el.remove();el.querySelector("#thy").onclick=()=>{el.remove();if(!T().on)openTimer();timerAct("resume")}}
-function lock(auto){clearTimeout(saveT);if(DB&&!DEMO)timerOnLock(auto===true);if(KEY&&DB&&!DEMO){const k=KEY,sa=SALT,db=DB;encryptObj(db,k,sa).then(s=>{ls.set(STORE,s);if(typeof fileWrite==="function")fileWrite(s)})}
+function lock(auto){clearTimeout(saveT);if(DB&&!DEMO)timerOnLock(auto===true?"auto":auto==="logout"?"logout":"manual");if(KEY&&DB&&!DEMO){const k=KEY,sa=SALT,db=DB;encryptObj(db,k,sa).then(s=>{ls.set(STORE,s);if(typeof fileWrite==="function")fileWrite(s)})}
   document.querySelectorAll("dialog").forEach(d=>{try{d.close()}catch(e){}d.remove()});["ksync","thint","kremind","msheet"].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});
   unmountTimer();KEY=null;DB=null;DEMO=false;renderLock()}
 /* Sperre nach Nichtnutzung: jede Bewegung, jeder Klick, jedes Tippen oder Scrollen setzt die Zeit zurück */
@@ -635,19 +715,42 @@ let _mv=0;["pointerdown","keydown","wheel","touchstart","scroll","input"].forEac
 addEventListener("pointermove",()=>{const n=Date.now();if(n-_mv>2000){_mv=n;if(KEY)lastAct=n}},{passive:true});
 setInterval(checkIdle,15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkIdle()});
-addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="l"&&KEY){e.preventDefault();requestLock()}});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="l"&&KEY){e.preventDefault();requestLock()}
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="s"&&KEY){e.preventDefault();saveNow()}});
+/* Abmelden: erst speichern, Timer beenden, Ansicht zurücksetzen, dann Sperrbildschirm */
+async function logout(){
+  if(DEMO){lock();return}
+  const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);ls.set("notiq.savedAt",String(Date.now()));
+  if(FS.h){if(!FS.perm)await fileAllow();if(FS.perm){try{const w=await FS.h.createWritable();await w.write(s);await w.close();FS.last=new Date();markBackup()}catch(e){toast("Cloud-Datei konnte nicht gespeichert werden")}}}
+  const last=+ls.get("notiq.lastBackup")||0,changed=(+ls.get("notiq.savedAt")||0)>last+3000;
+  if(!(FS.h&&FS.perm)&&changed){
+    const yes=await askYesNo("Sicherung herunterladen?","Seit der letzten Sicherung hast du etwas geändert. Auf diesem Gerät ist alles gespeichert – für ein anderes Gerät oder als Reserve lohnt sich eine Sicherungsdatei.","Sicherung speichern",false,"Ohne Sicherung abmelden");
+    if(yes){download(new Blob([s],{type:"application/json"}),`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`);markBackup()}}
+  view.mode="buch";view.kid=null;view.ksub=null;view.mopen=false;view.oneSid=null;view.cls=Y().classes[0]?.id;
+  lock("logout");toast("Abgemeldet")}
+/* Speichern: in die Cloud-Datei, sonst als Sicherungsdatei */
+async function saveNow(){
+  if(DEMO)return toast("In der Demo wird nichts gespeichert");
+  if(!KEY)return;
+  const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);ls.set("notiq.savedAt",String(Date.now()));lastSaved=new Date();
+  if(FS.h){if(!FS.perm)await fileAllow();
+    if(FS.perm){try{clearTimeout(fileT);const w=await FS.h.createWritable();await w.write(s);await w.close();FS.last=new Date();FS.err="";markBackup();renderStatus();toast("In Cloud-Datei gespeichert · "+hm(FS.last));return}
+      catch(e){FS.err="Speichern in die Datei fehlgeschlagen";renderStatus();toast("Cloud-Datei nicht erreichbar – Sicherung wird heruntergeladen")}}}
+  const name=`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`;download(new Blob([s],{type:"application/json"}),name);markBackup();renderStatus();if(!isIOS())toast("Sicherung gespeichert")}
 
 
 /* ================== Icon ================== */
 function icon(s){return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--icon-bg)"/><rect x="14" y="20" width="72" height="60" rx="10" fill="#3E5C5A"/><path d="M68 20h8a10 10 0 0 1 10 10v8a18 18 0 0 1-18-18z" fill="#E7B44F"/><text x="49" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="40" letter-spacing="-1" fill="#fff">iQ</text></svg>`}
 /* Schriftzug – Entwurf 2 „Plakette“; austauschbar */
-function wordmark(px){return `<span class="wm" style="font-size:${px}px" aria-label="NotiQ">Not<span class="wm-p">iQ<i></i></span></span>`}
+function wordmark(px){return LIGHT?`<span class="wm wml" style="font-size:${px}px" aria-label="NotiQ light">Not<span class="wm-p wm-o">iQ<i></i></span><span class="wm-l">light</span></span>`:`<span class="wm" style="font-size:${px}px" aria-label="NotiQ">Not<span class="wm-p">iQ<i></i></span></span>`}
 const I={
  calc:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg>',
  book:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
  paste:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="4" width="8" height="4" rx="1"/><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"/></svg>',
  exp:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
  cog:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ disk:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>',
+ door:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H6v16h8"/><path d="M10 12h10M17 9l3 3-3 3"/></svg>',
  lock:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
  cloud:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg>',
  moon:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
@@ -673,7 +776,7 @@ function migrate(){if(!DB.years){const y={id:uid(),name:DB.year||"2026/27",class
   DB.years.forEach(y=>(y.korr||[]).forEach(kMigrate))}
 const Y=()=>DB.years.find(y=>y.id===DB.cur)||DB.years[DB.years.length-1];
 const RO=()=>!!Y().locked;
-function start(){migrate();if(!DEMO)timerOnUnlock();applyTheme();bumpLock();loadRepoScales();if(!ls.get("notiq.lastBackup"))markBackup();setTimeout(fileInit,0);setTimeout(mountTimer,0);if(!view.cls||!Y().classes.find(c=>c.id===view.cls))view.cls=Y().classes[0]?.id;render()}
+function start(){migrate();if(!DEMO&&!LIGHT)timerOnUnlock();applyTheme();bumpLock();loadRepoScales();if(!LIGHT){if(!ls.get("notiq.lastBackup"))markBackup();setTimeout(fileInit,0)}setTimeout(mountTimer,0);if(!view.cls||!Y().classes.find(c=>c.id===view.cls))view.cls=Y().classes[0]?.id;render()}
 const cur=()=>Y().classes.find(c=>c.id===view.cls);
 function render(){
   const c=cur();
@@ -681,36 +784,48 @@ function render(){
   $("#root").innerHTML=`<div class="app">
   <nav class="side" aria-label="Navigation">
     <div class="logo">${wordmark(22)}</div>
+    ${LIGHT?`<div class="navs" style="display:flex;flex-direction:column;gap:2px">
+      <button class="navbtn ${view.ksub!=="key"?"on":""}" id="lnk">${I.calc}Auswertungen</button>
+      <button class="navbtn ${view.ksub==="key"?"on":""}" id="lnkey">${I.key}Notenschlüssel</button>
+      <button class="navbtn" id="lntm">${I.clock}Korrektur-Timer</button></div>`:`
     <div class="navs" style="display:flex;flex-direction:column;gap:2px">
       <button class="navbtn ${view.mode==="buch"?"on":""}" data-mode="buch">${I.book}Notenbuch</button>
       <button class="navbtn ${view.mode==="mdl"?"on":""}" data-mode="mdl">${I.mic}Mündlich</button>
       <button class="navbtn ${view.mode==="erst"?"on":""}" data-mode="erst">${I.calc}Korrektur</button>
       <button class="navbtn ${view.mode==="exp"?"on":""}" data-mode="exp">${I.exp}Export</button>
-    </div>
-    ${DEMO?"":`<button class="lockbtn" id="lockbtn" title="Sperren (Strg+L / ⌘+L)">${I.lock}Sperren<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘L":"Strg+L"}</kbd></button>`}
-    <div class="clist" style="display:flex;flex-direction:column;gap:2px">
+    </div>`}
+    ${DEMO||LIGHT?"":`<div class="lockrow"><button class="lockbtn" id="lockbtn" title="Sperren – Ansicht und Timer bleiben (Strg+L / ⌘+L)">${I.lock}Sperren<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘L":"Strg+L"}</kbd></button><button class="lockbtn lout" id="outbtn" title="Abmelden – speichert, beendet den Timer und setzt die Ansicht zurück">${I.door}Abmelden</button></div>`}
+    ${LIGHT?"":`<div class="clist" style="display:flex;flex-direction:column;gap:2px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px 6px 10px;width:100%"><span class="rubric">Klassen</span>
       <select id="ysel" aria-label="Schuljahr wählen" style="border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:3px;font-size:12px;padding:2px 4px">${yearOpts()}</select></div>
       ${Y().classes.map(k=>`<button class="cls ${k.id===view.cls&&(view.mode==="buch"||view.mode==="mdl")?"on":""}" data-cls="${k.id}">${esc(k.name)} ${esc(short(k.fach))}<span>${k.students.length||""}</span></button>`).join("")}
       <button class="cls" id="addcls" style="color:var(--mut);justify-content:flex-start;gap:6px">${I.plus} Klasse anlegen</button>
-    </div>
+    </div>`}
     <div class="sfoot" id="status"></div>
   </nav>
   <main><div class="topline"></div>
-  <div class="mtop"><b class="mtitle">${area}</b>${(view.mode==="buch"||view.mode==="mdl")&&Y().classes.length?`<select id="mcls" aria-label="Klasse wählen">${Y().classes.map(k=>`<option value="${k.id}" ${k.id===view.cls?"selected":""}>${esc(k.name)} ${esc(short(k.fach)||k.fach)}</option>`).join("")}<option value="__add">+ Klasse anlegen …</option></select>`:`<span style="flex:1"></span>`}<button class="ib" id="mcog" aria-label="Einstellungen">${I.cog}</button></div>
+  <div class="mtop"><b class="mtitle">${LIGHT?wordmark(17):area}</b>${(view.mode==="buch"||view.mode==="mdl")&&Y().classes.length?`<select id="mcls" aria-label="Klasse wählen">${Y().classes.map(k=>`<option value="${k.id}" ${k.id===view.cls?"selected":""}>${esc(k.name)} ${esc(short(k.fach)||k.fach)}</option>`).join("")}<option value="__add">+ Klasse anlegen …</option></select>`:`<span style="flex:1"></span>`}<button class="ib" id="mcog" aria-label="Einstellungen">${I.cog}</button></div>
   ${DEMO?`<div class="demobar"><span><b>Demo mit Musterdaten</b> · Alle Namen sind fiktiv, Änderungen werden nicht gespeichert.</span><span style="display:flex;gap:8px"><a class="btn" href="about.html" style="text-decoration:none;color:var(--ink)">Über NotiQ</a><button class="btn pri" id="demoEnd">Eigenes Notenbuch einrichten</button></span></div>`:""}<div class="content ${view.mopen?"mopen":""}" id="content"></div></main>
-  <nav class="mbar" aria-label="Navigation (mobil)">
+  <nav class="mbar" aria-label="Navigation (mobil)">${LIGHT?`
+    <button class="${view.ksub!=="key"?"on":""}" id="mlk">${I.calc}<span>Auswertungen</span></button>
+    <button class="${view.ksub==="key"?"on":""}" id="mlkey">${I.key}<span>Schlüssel</span></button>
+    <button id="mltm">${I.clock}<span>Timer</span></button>
+    <button id="mmore">${I.more}<span>Mehr</span></button>`:`
     <button class="${view.mode==="buch"?"on":""}" data-mode="buch">${I.book}<span>Noten</span></button>
     <button class="${view.mode==="mdl"?"on":""}" data-mode="mdl">${I.mic}<span>Mündlich</span></button>
     <button class="${view.mode==="erst"?"on":""}" data-mode="erst">${I.calc}<span>Korrektur</span></button>
-    <button id="mmore">${I.more}<span>Mehr</span></button>
+    <button id="mmore">${I.more}<span>Mehr</span></button>`}
   </nav></div>`;
+  if(LIGHT){const go=(k)=>{view.mode="erst";view.ksub=k;if(!k)view.kid=null;render()},tm=()=>{openTimer();if(DB.timer)DB.timer.view=isMobile()?"mini":DB.timer.view;mountTimer()};
+    ["#lnk","#mlk"].forEach(x=>{const b=$(x);if(b)b.onclick=()=>go(null)});["#lnkey","#mlkey"].forEach(x=>{const b=$(x);if(b)b.onclick=()=>go("key")});
+    ["#lntm","#mltm"].forEach(x=>{const b=$(x);if(b)b.onclick=tm})}
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{view.mode=b.dataset.mode;render()});
   document.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{view.cls=b.dataset.cls;if(view.mode!=="mdl")view.mode="buch";render()});
   const de=$("#demoEnd");if(de)de.onclick=()=>{if(confirm("Demo beenden? Die Musterdaten werden verworfen."))lock()};
   const lb=$("#lockbtn");if(lb)lb.onclick=()=>requestLock();
-  $("#addcls").onclick=()=>{if(RO())return toast("Archiviertes Schuljahr – erst Bearbeitung freigeben");openSettings(null)};
-  $("#ysel").onchange=e=>yearChange(e.target);
+  const ob=$("#outbtn");if(ob)ob.onclick=()=>logout();
+  if($("#addcls"))$("#addcls").onclick=()=>{if(RO())return toast("Archiviertes Schuljahr – erst Bearbeitung freigeben");openSettings(null)};
+  if($("#ysel"))$("#ysel").onchange=e=>yearChange(e.target);
   const mc=$("#mcls");if(mc)mc.onchange=()=>{if(mc.value==="__add"){mc.value=view.cls;if(RO())return toast("Archiviertes Schuljahr – erst Bearbeitung freigeben");openSettings(null);return}view.cls=mc.value;render()};
   $("#mcog").onclick=()=>{if(view.mode==="buch"&&c){if(RO())return toast("Archiv – erst Bearbeitung freigeben");openSettings(c)}else if(view.mode==="erst"&&view.kid){const L=KL().find(k=>k.id===view.kid);if(L&&!RO())return openKSettings(L);openAppSettings()}else openAppSettings()};
   $("#mmore").onclick=openMore;
@@ -728,23 +843,27 @@ function openMore(){
   const el=document.createElement("div");el.id="msheet";el.className="msheet";
   el.innerHTML=`<div class="msbg"></div><div class="mspan" role="dialog" aria-label="Mehr">
    <div class="msrow" style="justify-content:space-between"><span class="rubric">Mehr</span><button class="ib" id="msx" aria-label="Schließen">✕</button></div>
-   ${DEMO?"":`<button class="msi" id="msl">${I.lock}<span><b>Sperren</b><small>sofort · Strg/⌘+L</small></span></button>`}
-   <button class="msi" id="msb">${I.cloud}<span><b>Sicherung</b><small>${esc(bkText())}</small></span></button>
-   <label class="msi">${I.cal}<span><b>Schuljahr</b><select id="msy">${yearOpts()}</select></span></label>
+   ${DEMO||LIGHT?"":`<button class="msi" id="msl">${I.lock}<span><b>Sperren</b><small>Ansicht und Timer bleiben</small></span></button>
+   <button class="msi" id="mso">${I.door}<span><b>Abmelden</b><small>speichert, beendet Timer</small></span></button>
+   <button class="msi" id="mss">${I.disk}<span><b>Speichern</b><small>${FS.h?"in die Cloud-Datei":"Sicherungsdatei sichern"}</small></span></button>`}
+   ${LIGHT?"":`<button class="msi" id="msb">${I.cloud}<span><b>Sicherung</b><small>${esc(bkText())}</small></span></button>
+   <label class="msi">${I.cal}<span><b>Schuljahr</b><select id="msy">${yearOpts()}</select></span></label>`}
    <button class="msi" id="mst">${I.moon}<span><b>Hell / Dunkel</b><small>${({auto:"automatisch",light:"hell",dark:"dunkel"})[DB.theme||"auto"]}</small></span></button>
-   <button class="msi" id="msa">${I.cog}<span><b>App-Einstellungen</b><small>Sperre, Erinnerung, Biometrie</small></span></button>
-   <button class="msi" id="msx2">${I.exp}<span><b>Export</b><small>mehrere Klassen drucken oder als Excel</small></span></button>
+   <button class="msi" id="msa">${I.cog}<span><b>${LIGHT?"Einstellungen":"App-Einstellungen"}</b><small>${LIGHT?"Kürzel auf Ausdrucken":"Sperre, Erinnerung, Biometrie"}</small></span></button>
+   ${LIGHT?"":`<button class="msi" id="msx2">${I.exp}<span><b>Export</b><small>mehrere Klassen drucken oder als Excel</small></span></button>`}
    <button class="msi" id="mstm">${I.clock}<span><b>Korrektur-Timer</b><small>${DB.timer&&DB.timer.on?"geöffnet":"öffnen"}</small></span></button>
-   <a class="msi" href="about.html">${I.info}<span><b>Über NotiQ</b><small>Funktionen und Datenschutz</small></span></a>
+   <a class="msi" href="about.html">${I.info}<span><b>Über NotiQ${LIGHT?" light":""}</b><small>Funktionen und Datenschutz</small></span></a>
    ${DEMO?`<button class="msi" id="msd">${I.lock}<span><b>Demo beenden</b><small>Musterdaten verwerfen</small></span></button>`:""}</div>`;
   document.body.appendChild(el);const q=x=>el.querySelector(x),close=()=>el.remove();
   q(".msbg").onclick=close;q("#msx").onclick=close;
   if(q("#msl"))q("#msl").onclick=()=>{close();requestLock()};
-  q("#msb").onclick=()=>{close();openBackup(false)};
-  q("#msy").onchange=e=>{close();yearChange(e.target)};
+  if(q("#mso"))q("#mso").onclick=()=>{close();logout()};
+  if(q("#mss"))q("#mss").onclick=()=>{close();saveNow()};
+  if(q("#msb"))q("#msb").onclick=()=>{close();openBackup(false)};
+  if(q("#msy"))q("#msy").onchange=e=>{close();yearChange(e.target)};
   q("#mst").onclick=()=>{toggleTheme();close()};
   q("#msa").onclick=()=>{close();openAppSettings()};
-  q("#msx2").onclick=()=>{close();view.mode="exp";render()};
+  if(q("#msx2"))q("#msx2").onclick=()=>{close();view.mode="exp";render()};
   q("#mstm").onclick=()=>{close();openTimer();if(DB.timer)DB.timer.view="mini";mountTimer()};
   if(q("#msd"))q("#msd").onclick=()=>{close();if(confirm("Demo beenden? Die Musterdaten werden verworfen."))lock()};
 }
@@ -756,6 +875,7 @@ function renderStatus(){
   const el=$("#status");if(!el)return;
   const l=lockCfg(),bio=bioData();
   const icons=`<span class="sic"><a class="ib" href="about.html" aria-label="Über NotiQ" title="Über NotiQ">${I.info}</a><button class="ib" id="th" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">${I.moon}</button><button class="ib" id="as" aria-label="App-Einstellungen" title="App-Einstellungen">${I.cog}</button></span>`;
+  if(LIGHT){el.innerHTML=`<div class="srow"><span class="note">NotiQ light</span>${icons}</div>`;$("#as").onclick=openAppSettings;$("#th").onclick=toggleTheme;return}
   el.innerHTML=DEMO?`<div class="bkcard"><span class="rubric">Demo</span><span>Nichts wird gespeichert.</span><button class="btn" id="lk" style="margin-top:4px;justify-content:center;font-size:12px;padding:5px 8px">Demo beenden</button></div><div class="srow"><span></span>${icons}</div>`
   :`<div class="bkcard" id="bkc" role="button" tabindex="0" title="Sicherung öffnen">
     <span style="display:flex;justify-content:space-between;align-items:center"><span class="rubric">Sicherung</span><span class="bkmore">…</span></span>
@@ -763,9 +883,11 @@ function renderStatus(){
       :`<span class="bks">${I.cloud}„${esc(FS.name)}“</span><button class="btn" id="fallow2" style="justify-content:center;font-size:12px;padding:5px 8px;background:var(--hon-l);border-color:var(--hon-b);color:var(--ink);font-weight:600">Zugriff erlauben</button>`)
       :`<span class="bks">${I.cloud}keine Cloud-Datei</span>`}
     <span class="bks">${I.book}lokal${lastSaved?" · "+hm(lastSaved):" gespeichert"}</span>
+    <button class="btn bksave" id="bksave" title="Speichern (Strg+S / ⌘+S)">${I.disk}Speichern<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘S":"Strg+S"}</kbd></button>
   </div>
   <div class="srow"><span class="slock" title="${l.on?"Automatische Sperre nach "+l.min+" min ohne Nutzung":"Automatische Sperre aus"}${bio?" · "+esc(bioLabel()):""}">${I.lock}${l.on?l.min+" min":"aus"}${bio?" · "+(bioLabel().split(" ")[0]):""}</span>${icons}</div>`;
-  const bk=$("#bkc");if(bk){bk.onclick=e=>{if(e.target.closest("#fallow2"))return;openBackup(false)};bk.onkeydown=e=>{if(e.key==="Enter")openBackup(false)}}
+  const bs2=$("#bksave");if(bs2)bs2.onclick=e=>{e.stopPropagation();saveNow()};
+  const bk=$("#bkc");if(bk){bk.onclick=e=>{if(e.target.closest("#fallow2")||e.target.closest("#bksave"))return;openBackup(false)};bk.onkeydown=e=>{if(e.key==="Enter")openBackup(false)}}
   if($("#fallow2"))$("#fallow2").onclick=fileAllow;
   if($("#lk"))$("#lk").onclick=lock;
   if($("#as"))$("#as").onclick=openAppSettings;
@@ -863,7 +985,8 @@ const schulartFromClass=(c,type)=>c.set.system==="NP"?"BG: Kursstufe":type==="pf
 function kCompute(L){
   const lim=kLim(L),limG=kG(L)?kLim(L,1):[];
   const rows=L.rows.map(r=>{
-    const sum=NR.sum(r.a),note=sum===null?null:NR.gradeFor(lim,sum),c={sum,note};
+    if(r.miss)return {sum:null,note:null,fin:null,eff:null,st:null,own:null,tot:null,noteG:null,stG:null,miss:true};
+    const sum=NR.sum(r.a.slice(0,L.nA)),note=sum===null?null:NR.gradeFor(lim,sum),c={sum,note};
     if(L.type==="deutsch"&&L.abz!==false){c.fin=NR.finalGrade(note,r.abz,L.schulart);c.eff=c.fin!==null?c.fin:note;c.st=NR.stufe(c.eff,L.schulart,L.tie)}
     else if(L.type==="deutsch"){c.fin=null;c.eff=note;c.st=NR.stufe(note,L.schulart,L.tie)}
     else{c.eff=note;c.st=NR.stufe(note,L.schulart,L.tie)}
@@ -871,7 +994,7 @@ function kCompute(L){
       c.tot=(sum!==null&&has)?sum+ks.reduce((a,k)=>a+(r[k]||0),0):null;c.noteG=c.tot===null?null:NR.gradeFor(limG,c.tot);c.stG=NR.stufe(c.noteG,L.schulartG,L.tie)}
     return c;
   });
-  const cnt=t=>L.rows.filter(r=>NR.num(r.a[t-1])!==null).length;
+  const cnt=t=>L.rows.filter(r=>!r.miss&&NR.num(r.a[t-1])!==null).length;
   const dist=k=>{const d=[0,0,0,0,0,0];rows.forEach(r=>{if(r[k]!=null)d[r[k]-1]++});return d};
   return {lim,limG,rows,cnt,dist};
 }
@@ -900,20 +1023,22 @@ function renderErst(){
   if(L)return renderKEditor(L);
   view.kid=null;
   const list=KL();
-  $("#content").innerHTML=`<div class="head"><div><div class="rubric">Korrektur · Schuljahr ${esc(Y().name)}</div><h1>Arbeiten auswerten</h1>
-    <p class="note" style="margin:0">Punkte pro Aufgabe eintragen, Note und Notenverteilung rechnen sich sofort. Fertige Noten übernimmst du mit einem Klick ins Notenbuch.</p></div>
-    <div class="tools"><button class="btn" id="ktm0">${I.clock}Timer</button>${list.length?`<button class="btn" id="kall">${I.print}Alle drucken / PDF</button>`:""}<button class="btn" id="kkey">${I.key}Notenschlüssel</button><button class="btn" id="klight">${I.paste}Aus NotiQ light importieren</button><button class="btn pri" id="knew">${I.plus}Neue Auswertung</button></div></div>
+  $("#content").innerHTML=`<div class="head"><div><div class="rubric">Korrektur${LIGHT?"":" · Schuljahr "+esc(Y().name)}</div><h1>Arbeiten auswerten</h1>
+    <p class="note" style="margin:0">${LIGHT?"Namen eintippen oder aus Excel einfügen, Punkte pro Aufgabe eintragen – Note und Notenverteilung rechnen sich sofort. Am Ende als CSV exportieren und in NotiQ importieren.":"Punkte pro Aufgabe eintragen, Note und Notenverteilung rechnen sich sofort. Fertige Noten übernimmst du mit einem Klick ins Notenbuch."}</p></div>
+    <div class="tools"><button class="btn" id="ktm0">${I.clock}Timer</button>${list.length?`<button class="btn" id="kall">${I.print}Alle drucken / PDF</button>`:""}<button class="btn" id="kkey">${I.key}Notenschlüssel</button>${LIGHT?"":`<button class="btn" id="klight">${I.paste}Aus NotiQ light importieren</button>`}<button class="btn pri" id="knew">${I.plus}Neue Auswertung</button></div></div>
   ${list.length?`<div class="klist">${list.map(L=>{const C=kCompute(L),t=L.tasks[0],d=C.cnt(t),n=kSus(L),cl=L.cls&&Y().classes.find(c=>c.id===L.cls);
     const nk=kMainKey(L),av=kAvg(C.rows.map(r=>r[nk]));
     const SS=kSends(L),sent=SS.length&&Y().classes.find(c=>c.id===SS[0].cid);
     return `<button class="kitem" data-k="${L.id}"><span class="kt"><b>${esc(L.name)}</b><span class="note">${KTYPE[L.type]} · ${esc(kSc(L).name)} · ${kf(L.max)} P.${cl?` · ${esc(cl.name)} ${esc(short(cl.fach))}`:""}</span></span>
       <span class="kprog"><span class="note">${d} von ${n} korrigiert</span><span class="kbar"><i style="width:${n?d/n*100:0}%"></i></span></span>
       <span class="kav"><span class="note">Ø ${kG(L)?"gesamt":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b></span>
-      <span class="kst ${sent?"on":""}">${L.cls&&!cl?`<span style="color:var(--warn);font-weight:600">Klasse im Notenbuch gelöscht – Daten hier erhalten</span>`:sent?`im Notenbuch · ${esc(SS[0].name)}${SS.length>1?` + ${SS.length-1} weitere`:""}`:"noch nicht übernommen"}</span></button>`}).join("")}</div>`
+      <span class="kst ${sent?"on":""}">${LIGHT?(L.exportedAt?`exportiert ${hm(new Date(L.exportedAt))}`:"noch nicht exportiert"):L.cls&&!cl?`<span style="color:var(--warn);font-weight:600">Klasse im Notenbuch gelöscht – Daten hier erhalten</span>`:sent?`im Notenbuch · ${esc(SS[0].name)}${SS.length>1?` + ${SS.length-1} weitere`:""}`:"noch nicht übernommen"}</span></button>`}).join("")}</div>`
+  :LIGHT?`<div class="empty"><b>Noch keine Auswertung.</b><span style="color:var(--mut);line-height:1.55">Lege eine Auswertung für Deutsch, Englisch oder Pflege an. Die Namen tippst du ein oder fügst sie aus Excel ein.</span>
+    <div class="tools"><button class="btn pri" id="knew2">${I.plus}Neue Auswertung</button><button class="btn" id="kkey2">${I.key}Notenschlüssel ansehen</button></div></div>`
   :`<div class="empty"><b>Noch keine Auswertung in ${esc(Y().name)}.</b><span style="color:var(--mut);line-height:1.55">Lege eine Auswertung für Deutsch, Englisch oder Pflege an. Wählst du dabei eine Klasse aus dem Notenbuch, stehen die Namen schon drin und die Noten lassen sich später direkt übernehmen.</span>
     <div class="tools"><button class="btn pri" id="knew2">${I.plus}Neue Auswertung</button><button class="btn" id="kkey2">${I.key}Notenschlüssel ansehen</button></div></div>`}`;
   const nw=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openNewKorr()};
-  $("#knew").onclick=nw;$("#klight").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openLightImport()};$("#ktm0").onclick=()=>{openTimer();render()};const ka=$("#kall");if(ka)ka.onclick=()=>openKPrint(KL());if($("#knew2"))$("#knew2").onclick=nw;
+  $("#knew").onclick=nw;if($("#klight"))$("#klight").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openLightImport()};$("#ktm0").onclick=()=>{openTimer();render()};const ka=$("#kall");if(ka)ka.onclick=()=>openKPrint(KL());if($("#knew2"))$("#knew2").onclick=nw;
   const ky=()=>{view.ksub="key";renderErst()};$("#kkey").onclick=ky;if($("#kkey2"))$("#kkey2").onclick=ky;
   document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{view.kid=b.dataset.k;renderErst()});
 }
@@ -923,7 +1048,8 @@ function kTargetsFor(c,hj){ // Notenbuch-Spalten einer Klasse für ein Halbjahr,
     out.push({key:hj+k.k,l,short:k.l,t:k.t})}return out;
 }
 const kKeyLabel=(c,key)=>{if(!c||!key)return "";const t=kTargetsFor(c,+key[0]).find(x=>x.key===key);return t?`${t.short} · ${key[0]}. HJ`:key};
-const kSus=L=>L.sus>0?L.sus:L.rows.length;
+const kMissN=L=>L.rows.filter(r=>r.miss).length;
+const kSus=L=>Math.max(0,(L.sus>0?L.sus:L.rows.length)-kMissN(L));
 const kSrcMain=L=>kG(L)?"noteG":L.type==="deutsch"?"eff":"note";
 /* Werte, die ins Notenbuch gehen können: [Quelle, Bezeichnung, ist Note der Arbeit] */
 function kSrcs(L){
@@ -944,11 +1070,11 @@ const kTgText=(L,c)=>{c=c||kTgCls(L);if(!c||!L.tg)return "";const ks=Object.entr
   return ks.map(([src,k],i)=>`${i?"":esc(c.name)+" · "}${ks.length>1?esc(kSrcLabel(L,src).replace(/ \(mein Teil\)| ohne Abzug Sprache/,""))+" → ":""}${esc(kKeyLabel(c,k))}`).join(" · ")};
 function openNewKorr(){
   const y=Y(),cls=y.classes.filter(c=>c.students.length);
-  if(!cls.length){toast("Lege zuerst im Notenbuch eine Klasse mit Schüler:innen an");return}
+  if(!cls.length&&!LIGHT){toast("Lege zuerst im Notenbuch eine Klasse mit Schüler:innen an");return}
   const hjNow=(new Date().getMonth()+1)>=2&&(new Date().getMonth()+1)<=7?2:1;
   dialog(`<h2>Neue Auswertung</h2>
-  <p style="margin:0;color:var(--mut)">Die Namen kommen aus dem Notenbuch. Die Noten landen später genau in der Spalte, die du hier wählst.</p>
-  <div class="row"><label style="flex:1;min-width:200px">Klasse<select id="nc">${cls.map(c=>`<option value="${c.id}" ${c.id===view.cls?"selected":""}>${esc(c.name)} ${esc(c.fach)} (${c.students.length})</option>`).join("")}<option value="">Ohne Klasse – Namen selbst eintragen</option></select></label>
+  <p style="margin:0;color:var(--mut)">${LIGHT?"Leere Zeilen für die Namen werden angelegt – eintippen oder später „Aus Excel einfügen“.":"Die Namen kommen aus dem Notenbuch. Die Noten landen später genau in der Spalte, die du hier wählst."}</p>
+  <div class="row"><label style="flex:1;min-width:200px${LIGHT?";display:none":""}">Klasse<select id="nc">${cls.map(c=>`<option value="${c.id}" ${c.id===view.cls?"selected":""}>${esc(c.name)} ${esc(c.fach)} (${c.students.length})</option>`).join("")}<option value="">Ohne Klasse – Namen selbst eintragen</option></select></label>
   <label style="width:150px" id="nhw">Halbjahr<select id="nh"><option value="1" ${hjNow===1?"selected":""}>1. Halbjahr</option><option value="2" ${hjNow===2?"selected":""}>2. Halbjahr</option></select></label>
   <label style="flex:1;min-width:200px" id="nkw"><span id="nkl">Art der Arbeit → Spalte im Notenbuch</span><select id="nk"></select></label>
   <label id="nsw" style="width:110px;display:none">Anzahl SuS<input type="number" id="ns" min="1" max="40" value="25"></label></div>
@@ -1012,7 +1138,7 @@ function kTargetCheck(L,S){ // prüft, dass Klasse, Spalte und Notensystem noch 
   if(!S)return null;const c=Y().classes.find(x=>x.id===S.cid);if(!c)return null;
   if(!targets(c).some(x=>x[0]===S.key))return null;return c;
 }
-function kRaw(L,i,C,src){const r=L.rows[i];return src==="mdl"?r.mdl:C.rows[i][src]}
+function kRaw(L,i,C,src){const r=L.rows[i];if(r.miss)return null;return src==="mdl"?r.mdl:C.rows[i][src]}
 function kValFor(L,i,C,c,S){const src=S.src;const raw=kRaw(L,i,C,src);if(!num(raw))return null;
   const typ=src==="noteG"?L.schulartG:L.schulart;
   const cv=src==="mdl"?(()=>{const p=parseGrade(String(raw),c.set.system);return p.ok?{v:p.v}:{err:1}})():kConvert(raw,typ,c.set.system);
@@ -1030,7 +1156,7 @@ function kCheckRows(L,idx){
 }
 function kSyncApply(L,p){const S=L.sents&&L.sents[p.src];const c2=kTargetCheck(L,S);if(!c2)return false;const s2=c2.students.find(x=>x.id===p.sid);const r2=L.rows[p.i];
   if(!s2||!r2||r2.sid!==p.sid)return false;const v2=kValFor(L,p.i,kCompute(L),c2,S);if(v2==null)return false;
-  s2.g[S.key]=v2;S.vals[p.sid]=v2;delete S.skip[p.sid];return {s:s2,v:v2,c:c2,S}}
+  s2.g[S.key]=v2;if(s2.miss&&s2.miss[S.key])delete s2.miss[S.key];S.vals[p.sid]=v2;delete S.skip[p.sid];return {s:s2,v:v2,c:c2,S}}
 function kDrawSync(){
   let el=document.getElementById("ksync");const L=KS.L;
   if(!L||!KS.pend.size||view.mode!=="erst"||view.kid!==L.id){if(el)el.remove();return}
@@ -1065,24 +1191,24 @@ function renderKEditor(L){
     <div class="rubric">Korrektur · ${KTYPE[L.type]}${cl?` · ${esc(cl.name)} ${esc(cl.fach)}`:""}</div><h1>${esc(L.name)}</h1>
     <button class="msum" id="msum"><span><b>${esc(kScLabel(L))}</b> · ${kf(L.max)} P.${pf?` · ${kG(L)?kNK(L)+" KuK":"allein"}`:""}${kTgCls(L)?" · → "+esc(kTgCls(L).name):""}</span></button>
     <div class="chips mfold">${(()=>{const tc=kTgCls(L);return tc?`<span class="chip" style="border-color:var(--pet);color:var(--pet);font-weight:600;cursor:default">→ Notenbuch: ${kTgText(L,tc)}</span>`:""})()}${chip(esc(kScLabel(L)))}${chip(`${L.nA} Aufgabe${L.nA>1?"n":""}`)}${chip(`${kf(L.max)} Punkte · ${STEPN[L.step]}`)}${pf?chip(kG(L)?`${kNK(L)} Kolleg:in${kNK(L)>1?"nen":""} · Gesamt: ${esc(L.schulartG)} · ${kf(L.maxG)} P.`:"allein korrigiert · eine Note"):""}${chip(`x,5 zählt zur ${L.tie==="besser"?"besseren":"schlechteren"} Note`)}${chip(I.cog+" Einstellungen")}</div></div>
-    <div class="tools mfold"><button class="btn" id="ktm">${I.clock}Timer</button><button class="btn" id="kone">${I.person}Einzelansicht</button><button class="btn" id="kpaste">${I.paste}Aus Excel einfügen</button><button class="btn" id="kpr">${I.print}Drucken / PDF</button><button class="btn" id="kxl">${I.exp}Excel</button><button class="btn" id="kmore" aria-label="Weitere Aktionen">⋯</button><button class="btn pri" id="ktr">${I.next}${kSends(L).length?"Mit Notenbuch abgleichen":"Ins Notenbuch übernehmen"}</button></div></div>
+    <div class="tools mfold"><button class="btn" id="ktm">${I.clock}Timer</button><button class="btn" id="kone">${I.person}Einzelansicht</button><button class="btn" id="kpaste">${I.paste}Aus Excel einfügen</button><button class="btn" id="kpr">${I.print}Drucken / PDF</button>${LIGHT?`<button class="btn" id="kmore" aria-label="Weitere Aktionen">⋯</button><button class="btn pri" id="kxl">${I.exp}CSV exportieren</button>`:`<button class="btn" id="kxl">${I.exp}Excel</button><button class="btn" id="kmore" aria-label="Weitere Aktionen">⋯</button><button class="btn pri" id="ktr">${I.next}${kSends(L).length?"Mit Notenbuch abgleichen":"Ins Notenbuch übernehmen"}</button>`}</div></div>
   ${ro?`<div style="background:var(--hon-l);border-left:3px solid var(--hon-b);padding:10px 14px;font-size:13px"><b>Archiv ${esc(Y().name)}</b> · nur lesen.</div>`:""}
   ${L.cls&&!cl?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--warn-l);border-left:3px solid var(--warn);padding:10px 14px;font-size:13px"><span><b>${esc(L.clsName||"Die Klasse")} gibt es im Notenbuch nicht mehr.</b> Alle Einzelleistungen dieser Arbeit sind hier vollständig erhalten.</span>${ro?"":`<button class="btn" id="krest">Klasse daraus neu anlegen</button>`}</div>`:""}
   <div class="kstrip" id="kstrip"></div>
   <div class="gridwrap"><table class="g kg"><thead><tr class="cols"><th class="name" style="padding-left:38px;text-align:left">Name</th>`;
-  cols.forEach(c=>{h+=`<th class="${c.sep?"sep ":""}${c.lil?"lil ":""}${c.note?"nt ":""}${c.in?"":"cl"}">${c.h}${c.grp?`<div style="font-size:9px;color:var(--mut);letter-spacing:.08em">${c.grp}</div>`:""}</th>`});
+  cols.forEach(c=>{h+=`<th class="${c.sep?"sep ":""}${c.lil?"lil ":""}${c.note?"nt ":""}${c.in?"":"cl"}">${c.h}${c.grp?`<div style="font-size:9px;color:var(--mut);letter-spacing:.08em">${c.grp}</div>`:""}${!ro&&c.k==="a"+(L.nA-1)?`<span class="kaw"><button class="kab" id="kaplus" title="Aufgabe hinzufügen" aria-label="Aufgabe hinzufügen" ${L.nA>=8?"disabled":""}>+</button><button class="kab" id="kaminus" title="Letzte Aufgabe entfernen" aria-label="Letzte Aufgabe entfernen" ${L.nA<=1?"disabled":""}>−</button></span>`:""}</th>`});
   h+=`</tr></thead><tbody>`;
   const SN=shortNames(L.rows.map((r,i)=>({id:i,n:r.k,v:r.v})));
   L.rows.forEach((r,i)=>{
-    h+=`<tr data-i="${i}"><td class="name"${r.sid&&L.cls?` title="${esc(r.k)}, ${esc(r.v)} – Einzelansicht"`:""}><span style="display:flex;align-items:center"><span class="nr knum" style="display:inline-block;width:30px;text-align:right;padding-right:8px;color:var(--faint)">${i+1}</span>${r.sid&&L.cls?`<span class="nfull" style="overflow:hidden;text-overflow:ellipsis"><span class="nm">${esc(r.k)}</span><span style="color:var(--mut);margin-left:6px">${esc(firstGiven(r.v))}${String(r.v||"").trim().includes(" ")?"…":""}</span></span><span class="nshort nm" style="padding-left:8px">${esc(SN[i])}</span>`:`<input class="nmi" data-i="${i}" data-f="k" value="${esc(r.k)}" placeholder="Nachname" aria-label="Nachname ${i+1}" ${ro?"disabled":""}><input class="nmi v" data-i="${i}" data-f="v" value="${esc(r.v)}" placeholder="Vorname" aria-label="Vorname ${i+1}" ${ro?"disabled":""}>`}</span></td>`;
+    h+=`<tr data-i="${i}" class="${r.miss?"kmrow":""}"><td class="name"${r.sid&&L.cls?` title="${esc(r.k)}, ${esc(r.v)} – Einzelansicht"`:""}><span style="display:flex;align-items:center"><span class="nr knum" style="display:inline-block;width:30px;text-align:right;padding-right:8px;color:var(--faint)">${i+1}</span>${r.sid&&L.cls?`<span class="nfull" style="overflow:hidden;text-overflow:ellipsis"><span class="nm">${esc(r.k)}</span><span style="color:var(--mut);margin-left:6px">${esc(firstGiven(r.v))}${String(r.v||"").trim().includes(" ")?"…":""}</span></span><span class="nshort nm" style="padding-left:8px">${esc(SN[i])}</span>`:`<input class="nmi" data-i="${i}" data-f="k" value="${esc(r.k)}" placeholder="Nachname" aria-label="Nachname ${i+1}" ${ro?"disabled":""}><input class="nmi v" data-i="${i}" data-f="v" value="${esc(r.v)}" placeholder="Vorname" aria-label="Vorname ${i+1}" ${ro?"disabled":""}>`}</span></td>`;
     cols.forEach(c=>{
-      if(c.in){const v=kGet(r,c.k);h+=`<td class="${c.sep?"sep ":""}${c.lil?"lil":""}" id="kt-${c.k}-${i}"><input class="c" data-i="${i}" data-f="${c.k}" data-dec="${c.dec}" inputmode="decimal" value="${v==null?"":kf(v)}" aria-label="${c.h} ${i+1}" ${ro?"disabled":""}></td>`}
+      if(c.in){const v=kGet(r,c.k),fm=r.miss&&c.k==="a0";h+=`<td class="${c.sep?"sep ":""}${c.lil?"lil":""}" id="kt-${c.k}-${i}"><input class="c" data-i="${i}" data-f="${c.k}" ${fm?"":`data-dec="${c.dec}"`} inputmode="decimal" value="${fm?"fehlt":v==null?"":kf(v)}" aria-label="${c.h} ${i+1}" ${ro?"disabled":""}></td>`}
       else h+=`<td class="${c.sep?"sep ":""}${c.note?"tend":""}"><span class="v" id="kc-${c.k}-${i}" data-dec="${c.dec}"></span></td>`;
     });
     h+=`</tr>`;
   });
   h+=`<tr class="kavg"><td class="name"><span style="padding-left:38px;font-weight:600" class="kavl">Ø Klasse</span></td>${cols.map(c=>`<td class="${c.sep?"sep":""}"><span class="v" id="ka-${c.k}" data-dec="${c.note||c.k==="mdl"?2:1}"></span></td>`).join("")}</tr></tbody></table></div>
-  ${ro?"":`<div class="tools"><button class="btn ghost" id="kadd">${I.plus}Zeile</button><button class="btn ghost" id="kdel">− letzte Zeile</button></div>`}
+  ${ro?"":`<div class="tools"><button class="btn ghost" id="kadd">${I.plus}Zeile</button><button class="btn ghost" id="kdel">− letzte Zeile</button><button class="btn ghost monly" id="kaplus2" ${L.nA>=8?"disabled":""}>${I.plus}Aufgabe</button><button class="btn ghost monly" id="kaminus2" ${L.nA<=1?"disabled":""}>− Aufgabe</button></div>`}
   <div class="kpanels">
     <section><div class="rubric">Notenverteilung · Skala 1–6</div><div id="kdist"></div></section>
     <section><div class="rubric">Notenschlüssel · Punkte-Untergrenzen</div><div id="kns"></div></section>
@@ -1094,11 +1220,14 @@ function renderKEditor(L){
 function bindKEditor(L){
   const box=$("#content");
   box.oninput=e=>{const t=e.target;if(!t.dataset||!t.dataset.f||t.closest("#ktools"))return;const r=L.rows[+t.dataset.i],f=t.dataset.f;
-    if(f==="k"||f==="v")r[f]=t.value;else kSet(r,f,NR.parseNum(t.value));save();kRefresh(L)};
+    if(f==="k"||f==="v")r[f]=t.value;
+    else if(f[0]==="a"&&f!=="abz"&&/^\s*f(e(h(l(t)?)?)?)?\s*$/i.test(t.value)){if(!r.miss){r.miss=true;kSet(r,f,null);if(f!=="a0"){const a0=box.querySelector(`input[data-f="a0"][data-i="${t.dataset.i}"]`);if(a0)a0.value="fehlt";t.value=""}}}
+    else{const v=NR.parseNum(t.value);if(r.miss&&(v!==null||(f==="a0"&&!t.value.trim()))){r.miss=false;if(f!=="a0"){const a0=box.querySelector(`input[data-f="a0"][data-i="${t.dataset.i}"]`);if(a0&&a0.value==="fehlt")a0.value=""}}kSet(r,f,v)}
+    save();kRefresh(L)};
   box.onchange=e=>{const t=e.target;
-    if(t.classList&&t.classList.contains("ksus")){const x=parseInt(t.value,10);L.sus=(x>0&&x<=99&&x!==L.rows.length)?x:null;save();kRefresh(L);
+    if(t.classList&&t.classList.contains("ksus")){const x=parseInt(t.value,10),mN=kMissN(L);L.sus=(x>0&&x<=99&&x+mN!==L.rows.length)?x+mN:null;save();kRefresh(L);
       if(DB.timer&&DB.timer.label===L.name&&!DB.timer.cur){DB.timer.total=kSus(L);save();mountTimer()}return}
-    if(!t.dataset||!t.dataset.f||t.dataset.f==="k"||t.dataset.f==="v"||t.closest("#ktools"))return;const v=kGet(L.rows[+t.dataset.i],t.dataset.f);t.value=v===null?"":kf(v);kCheckRows(L,[+t.dataset.i])};
+    if(!t.dataset||!t.dataset.f||t.dataset.f==="k"||t.dataset.f==="v"||t.closest("#ktools"))return;const r0=L.rows[+t.dataset.i],v=kGet(r0,t.dataset.f);t.value=r0.miss&&t.dataset.f==="a0"?"fehlt":v===null?"":kf(v);if(r0.miss&&t.dataset.f==="a0")delete t.dataset.dec;else if(t.dataset.f[0]==="a"&&t.dataset.f!=="abz")t.dataset.dec=L.step<1?1:0;kCheckRows(L,[+t.dataset.i])};
   box.onkeydown=e=>{const t=e.target;if(e.key==="Enter"&&t.classList&&t.classList.contains("ksus")){t.blur();return}if(!t.dataset||!t.dataset.f||t.closest("#ktools"))return;{const nav=navKey(e,t);if(nav){e.preventDefault();const g=navTarget(t.closest("tr"),t,nav);if(g)focusSel(g);return}}if(e.key!=="Enter")return;e.preventDefault();
     const n=box.querySelector(`input[data-f="${t.dataset.f}"][data-i="${+t.dataset.i+(e.shiftKey?-1:1)}"]`);if(n){n.focus();n.select()}};
   $("#kback").onclick=()=>{view.kid=null;renderErst()};
@@ -1106,12 +1235,17 @@ function bindKEditor(L){
   box.querySelectorAll("tr[data-i] td.name").forEach(td=>{const i=+td.closest("tr").dataset.i;if(L.rows[i].sid&&L.cls)td.style.cursor="pointer",td.onclick=()=>openKOne(L,i)});
   $("#kone").onclick=()=>{const i=L.rows.findIndex(kUsed);openKOne(L,i<0?0:i)};
   document.querySelectorAll("[data-kset]").forEach(b=>b.onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKSettings(L)});
-  $("#ktr").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKTransfer(L)};
-  $("#kxl").onclick=()=>kExport(L,"xlsx");
+  if($("#ktr"))$("#ktr").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKTransfer(L)};
+  $("#kxl").onclick=()=>kExport(L,LIGHT?"csv":"xlsx");
   $("#kpr").onclick=()=>openKPrint([L]);
   $("#kpaste").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openKPaste(L)};
   $("#ktm").onclick=()=>{const fresh=!DB.timer||!DB.timer.cur;openTimer();if(fresh){const C=kCompute(L);DB.timer.label=L.name;DB.timer.total=kSus(L);DB.timer.done=Math.min(...L.tasks.map(t=>C.cnt(t)),kSus(L));save();mountTimer()}render()};
   $("#kmore").onclick=()=>openKMore(L);
+  const kp=$("#kaplus");if(kp)kp.onclick=()=>{if(L.nA>=8)return toast("Höchstens 8 Aufgaben");L.nA++;save();renderKEditor(L);toast(`Aufgabe ${L.nA} ergänzt`)};
+  const kp2=$("#kaplus2");if(kp2)kp2.onclick=()=>kp&&kp.onclick();const km2=$("#kaminus2");if(km2)km2.onclick=()=>km&&km.onclick();
+  const km=$("#kaminus");if(km)km.onclick=async()=>{if(L.nA<=1)return;const j=L.nA-1,n=L.rows.filter(r=>NR.num(r.a[j])!==null).length;
+    if(n&&!(await askYesNo(`Aufgabe ${j+1} entfernen?`,`Bei <b>${n}</b> Schüler:in${n>1?"nen":""} sind Punkte in A${j+1} eingetragen. Die Spalte wird ausgeblendet und zählt nicht mehr zur Summe. Die Punkte bleiben gespeichert und sind wieder da, wenn du die Aufgabe erneut hinzufügst.`,"Ja, entfernen",false)))return;
+    L.nA--;L.tasks=L.tasks.map(t=>Math.min(t,L.nA));save();renderKEditor(L);toast(`Aufgabe ${j+1} ausgeblendet`)};
   const kr=$("#krest");if(kr)kr.onclick=async()=>{
     const named=L.rows.filter(r=>r.k||r.v);
     if(!(await askYesNo("Klasse neu anlegen?",`NotiQ legt <b>${esc(L.clsName||L.name)}</b> mit ${named.length} Schüler:innen aus dieser Auswertung im Notenbuch an. Danach kannst du die Noten wie gewohnt übertragen. Einstellungen wie Gewichtung prüfst du anschließend im Notenbuch.`,"Ja, anlegen",false)))return;
@@ -1124,18 +1258,18 @@ function bindKEditor(L){
 function kRefresh(L){
   const C=kCompute(L),cols=kCols(L),fg=(g,t)=>NR.fmtGrade(g,t);
   const set=(id,t,bad)=>{const e=document.getElementById(id);if(e){e.textContent=t;e.classList.toggle("bad",!!bad)}};
-  L.rows.forEach((r,i)=>{const c=C.rows[i];
+  L.rows.forEach((r,i)=>{const c=C.rows[i];{const tr=document.querySelector(`tr[data-i="${i}"]`);if(tr)tr.classList.toggle("kmrow",!!r.miss)}
     set(`kc-sum-${i}`,kf(c.sum));{const e=document.getElementById(`kc-sum-${i}`);if(e){const o=c.sum!=null&&c.sum>L.max+1e-9;e.classList.toggle("over",o);e.title=o?"Mehr Punkte als die Gesamtpunktzahl":""}}set(`kc-note-${i}`,fg(c.note,L.schulart),kFail(c.note,L.schulart,L.tie));
     if(L.type==="deutsch"){set(`kc-fin-${i}`,fg(c.fin,L.schulart),kFail(c.fin,L.schulart,L.tie));
       const td=document.getElementById(`kt-abz-${i}`);if(td){const done=NR.num(r.a[L.tasks[0]-1])!==null,has=r.abz!==null;td.className=done?(has?"kok":"kmiss"):(has?"kwarn":"")}}
     if(kG(L)){set(`kc-own-${i}`,kf(c.own));set(`kc-tot-${i}`,kf(c.tot));set(`kc-noteG-${i}`,fg(c.noteG,L.schulartG),kFail(c.noteG,L.schulartG,L.tie))}
   });
-  cols.forEach(c=>{const vals=L.rows.map((r,i)=>["sum","note","fin","own","tot","noteG"].includes(c.k)?C.rows[i][c.k]:kGet(r,c.k));const a=kAvg(vals);
+  cols.forEach(c=>{const vals=L.rows.map((r,i)=>r.miss?null:["sum","note","fin","own","tot","noteG"].includes(c.k)?C.rows[i][c.k]:kGet(r,c.k));const a=kAvg(vals);
     set(`ka-${c.k}`,a===null?"":(c.note||c.k==="mdl")?NR.fmtNum(a,2):kf(a,1))});
   // Fortschritt
   const n=kSus(L),ro=RO();let s="";
   L.tasks.forEach((t,i)=>{const d=C.cnt(t),o=Math.max(0,n-d);
-    s+=`<div class="kpbox"><span class="note">${L.type==="englisch"?`Teil ${i+1} · `:""}Aufgabe ${t} korrigiert</span><b>${d} <small>von</small> <input class="ksus" inputmode="numeric" value="${n}" title="Anzahl der Arbeiten (z. B. ohne Fehlende) – Ausgangswert ist die Klassengröße" aria-label="Anzahl der Arbeiten" ${ro?"disabled":""}></b><span class="kbar"><i style="width:${n?Math.min(100,d/n*100):0}%"></i></span><span class="note">${o===0?"alle fertig ✓":o+" offen"}${L.sus>0&&L.sus!==L.rows.length?` · Klasse: ${L.rows.length}`:""}</span></div>`});
+    s+=`<div class="kpbox"><span class="note">${L.type==="englisch"?`Teil ${i+1} · `:""}Aufgabe ${t} korrigiert</span><b>${d} <small>von</small> <input class="ksus" inputmode="numeric" value="${n}" title="Anzahl der Arbeiten (z. B. ohne Fehlende) – Ausgangswert ist die Klassengröße" aria-label="Anzahl der Arbeiten" ${ro?"disabled":""}></b><span class="kbar"><i style="width:${n?Math.min(100,d/n*100):0}%"></i></span><span class="note">${o===0?"alle fertig ✓":o+" offen"}${kMissN(L)?` · ${kMissN(L)} fehlt`:""}${L.sus>0&&L.sus!==L.rows.length?` · Klasse: ${L.rows.length}`:""}</span></div>`});
   const nk=kMainKey(L),av=kAvg(C.rows.map(r=>r[nk])),tp=kG(L)?L.schulartG:L.schulart;
   const fails=C.rows.filter(r=>kFail(r[nk],tp,L.tie)).length;
   s+=`<div class="kpbox"><span class="note">Ø ${kG(L)?"Note gesamt":L.type==="deutsch"&&L.abz!==false?"Note final":"Note"}</span><b>${av==null?"–":NR.fmtNum(av,2)}</b><span class="note">${fails?`<span style="color:var(--red);font-weight:600">${fails} × nicht ausreichend</span>`:"keine 5 oder 6"}</span></div>`;
@@ -1224,13 +1358,13 @@ function openKSettings(L){
 function openKMore(L){
   dialog(`<h2>${esc(L.name)}</h2>
   <div class="grid2" style="grid-template-columns:1fr 1fr">
-   <button class="tpl" id="mcsv"><b>CSV exportieren</b><span class="note">Mit Excel-Formeln, im NotiQ-light-Format – lässt sich wieder importieren</span></button>
+   ${LIGHT?`<button class="tpl" id="mxl"><b>Excel exportieren</b><span class="note">Werte als .xlsx – zum Weiterarbeiten in der eigenen Excel</span></button>`:`<button class="tpl" id="mcsv"><b>CSV exportieren</b><span class="note">Mit Excel-Formeln, im NotiQ-light-Format – lässt sich wieder importieren</span></button>`}
    <button class="tpl" id="mdup"><b>Duplizieren</b><span class="note">Gleiche Einstellungen und Namen, ohne Punkte</span></button>
    <button class="tpl" id="mkey"><b>Notenschlüssel drucken</b><span class="note">Punktegrenzen dieser Arbeit, z. B. für die Rückgabe</span></button>
    <button class="tpl" id="mdel"><b style="color:var(--red)">Auswertung löschen</b><span class="note">Mit Sicherheitsfrage; Noten im Notenbuch bleiben</span></button>
   </div><div class="row" style="justify-content:flex-end"><button class="btn" id="mx">Schließen</button></div>`,d=>{
     const q=s=>d.querySelector(s);q("#mx").onclick=()=>d.close();
-    q("#mcsv").onclick=()=>{d.close();kExport(L,"csv")};
+    if(q("#mcsv"))q("#mcsv").onclick=()=>{d.close();kExport(L,"csv")};if(q("#mxl"))q("#mxl").onclick=()=>{d.close();kExport(L,"xlsx")};
     q("#mkey").onclick=()=>{d.close();const a={label:kG(L)?"EINZEL · ":"",name:kScLabel(L),type:L.schulart,rows:kSc(L).rows,max:L.max,step:L.step};printKey(kG(L)?[a,{label:"GESAMT · ",name:kScLabel(L,1),type:L.schulartG,rows:kSc(L,1).rows,max:L.maxG,step:L.stepG}]:[a],L.name)};
     q("#mdup").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");const c=JSON.parse(JSON.stringify(L));c.id=uid();c.name=L.name+" (Kopie)";c.created=Date.now();c.sents=null;
       c.rows=L.rows.map(r=>kRow(r.k,r.v,r.sid));c.tools={pages:null,errors:null,add:Array(10).fill(null),eng:[null,null,null]};KL().unshift(c);save();d.close();view.kid=c.id;renderErst()};
@@ -1282,11 +1416,12 @@ function openKTransfer(L){
       const byId=new Map(c.students.map(s=>[s.id,s])),byName=new Map(),byN=new Map();
       c.students.forEach(s=>{byName.set(kNorm(s.n)+"|"+kNorm(s.v),s);const k=kNorm(s.n);byN.set(k,byN.has(k)?null:s)});
       plan={};rowsS=[];
-      L.rows.forEach((r,i)=>{if(!on.some(([src])=>num(kRaw(L,i,C,src))))return;
+      L.rows.forEach((r,i)=>{if(!r.miss&&!on.some(([src])=>num(kRaw(L,i,C,src))))return;
         const s=st.pick[i]!==undefined?(st.pick[i]?byId.get(st.pick[i]):null):(r.sid&&byId.get(r.sid))||byName.get(kNorm(r.k)+"|"+kNorm(r.v))||(r.k&&byN.get(kNorm(r.k)))||null;
         rowsS.push({i,r,s})});
       for(const [src] of on){const key=st.key[src],typ=src==="noteG"?L.schulartG:L.schulart;plan[src]=[];
-        for(const {i,r,s} of rowsS){const raw=kRaw(L,i,C,src);if(!num(raw)){plan[src].push(null);continue}
+        for(const {i,r,s} of rowsS){if(r.miss){plan[src].push(src!=="mdl"&&s?{i,r,s,miss:true,v:null,stt:num(s.g[key])?`fehlt – vorhandene ${fmtG(s.g[key])} bleibt`:"fehlt → Nachschreiber-Liste",cl:"warn",go:false}:s?null:{i,r,s,miss:true,v:null,stt:"fehlt · keine Zuordnung",cl:"bad",go:false});continue}
+          const raw=kRaw(L,i,C,src);if(!num(raw)){plan[src].push(null);continue}
           const cv=src==="mdl"?(()=>{const p=parseGrade(String(raw),sys);return p.ok?{v:p.v}:kConvert(raw,sys==="NP"?"BG: Kursstufe":"",sys)})():kConvert(raw,typ,sys);
           const old=s?s.g[key]:null;let stt,cl="";
           if(cv.err){stt=cv.err;cl="bad"}else if(!s){stt="keine Zuordnung";cl="bad"}
@@ -1297,10 +1432,11 @@ function openKTransfer(L){
       const dupK=on.map(([src])=>st.key[src]).find((k,i,a)=>a.indexOf(k)!==i);
       const opts=s=>`<option value="">— nicht übernehmen —</option>`+c.students.map(x=>`<option value="${x.id}" ${s&&s.id===x.id?"selected":""}>${esc(x.n)}, ${esc(x.v)}</option>`).join("");
       q("#tp").innerHTML=dupK?`<div class="kswarn">Zwei Noten zeigen auf dieselbe Spalte (${esc(kKeyLabel(c,dupK))}). Bitte eine andere Zielspalte wählen.</div>`
-        :rowsS.length&&on.length?`<div class="prev" style="max-height:340px"><table style="width:100%"><thead><tr><th style="text-align:left">Korrektur</th><th style="text-align:left">→ Schüler:in im Notenbuch</th>${on.map(([src,lab])=>`<th style="text-align:left">${esc(lab.replace(/ \(mein Teil\)| ohne Abzug Sprache/,""))}<br><span style="font-weight:400;color:var(--mut);text-transform:none">→ ${esc(kKeyLabel(c,st.key[src]))}</span></th>`).join("")}</tr></thead><tbody>${rowsS.map((x,ri)=>`<tr><td>${esc(x.r.k)}${x.r.v?", "+esc(x.r.v):""}</td><td><select data-pk="${x.i}" style="font-size:12px;padding:3px;border:1px solid var(--line2);border-radius:3px;background:var(--inp);color:var(--ink)">${opts(x.s)}</select></td>${on.map(([src])=>{const p=plan[src][ri];return p?`<td class="kts ${p.cl}"><b style="color:var(--ink)">${p.v==null?"–":fmtG(p.v)}</b> · ${esc(p.stt)}</td>`:`<td class="note">–</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`
+        :rowsS.length&&on.length?`<div class="prev" style="max-height:340px"><table style="width:100%"><thead><tr><th style="text-align:left">Korrektur</th><th style="text-align:left">→ Schüler:in im Notenbuch</th>${on.map(([src,lab])=>`<th style="text-align:left">${esc(lab.replace(/ \(mein Teil\)| ohne Abzug Sprache/,""))}<br><span style="font-weight:400;color:var(--mut);text-transform:none">→ ${esc(kKeyLabel(c,st.key[src]))}</span></th>`).join("")}</tr></thead><tbody>${rowsS.map((x,ri)=>`<tr><td>${esc(x.r.k)}${x.r.v?", "+esc(x.r.v):""}</td><td><select data-pk="${x.i}" style="font-size:12px;padding:3px;border:1px solid var(--line2);border-radius:3px;background:var(--inp);color:var(--ink)">${opts(x.s)}</select></td>${on.map(([src])=>{const p=plan[src][ri];return p?`<td class="kts ${p.cl}"><b style="color:var(--ink)">${p.miss?"fehlt":p.v==null?"–":fmtG(p.v)}</b> · ${esc(p.stt)}</td>`:`<td class="note">–</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`
         :`<div class="empty" style="padding:16px">${on.length?"Noch keine Werte für die gewählten Noten eingetragen.":"Bitte mindestens eine Note zum Übertragen auswählen."}</div>`;
       d.querySelectorAll("[data-pk]").forEach(s=>s.onchange=()=>{st.pick[+s.dataset.pk]=s.value;build()});
-      const go=dupK?0:on.reduce((a,[src])=>a+plan[src].filter(p=>p&&p.go).length,0),miss=c.students.filter(s=>!rowsS.some(x=>x.s&&x.s.id===s.id)).length;
+      const nm=dupK?0:on.reduce((a,[src])=>a+plan[src].filter(p=>p&&p.miss&&p.s&&!num(p.s.g[st.key[src]])).length,0);
+      const go=dupK?0:on.reduce((a,[src])=>a+plan[src].filter(p=>p&&p.go).length,0)+nm,miss=c.students.filter(s=>!rowsS.some(x=>x.s&&x.s.id===s.id)).length;
       q("#ti").textContent=dupK?"":`${go} Note${go===1?"":"n"} werden übernommen${on.length>1?` (${on.map(([src,lab])=>plan[src].filter(p=>p&&p.go).length+" × "+lab.split(" (")[0].replace(" ohne Abzug Sprache"," o. Abzug")).join(", ")})`:""}${miss?` · ${miss} Schüler:innen ohne Wert`:""}`;
       q("#tg").disabled=!go;
     };
@@ -1311,7 +1447,8 @@ function openKTransfer(L){
       if(!L.sents)L.sents={};L.tg={cid:c.id,keys:{...(L.tg&&L.tg.cid===c.id?L.tg.keys:{})}};
       for(const [src,lab] of on){const key=st.key[src],go=plan[src].filter(p=>p&&p.go);
         const old=L.sents[src],same=old&&old.cid===c.id&&old.key===key,vals=same?(old.vals||{}):{};
-        go.forEach(p=>{p.s.g[key]=p.v;if(!p.r.sid)p.r.sid=p.s.id;vals[p.s.id]=p.v});
+        go.forEach(p=>{p.s.g[key]=p.v;if(!p.r.sid)p.r.sid=p.s.id;vals[p.s.id]=p.v;if(p.s.miss&&p.s.miss[key])delete p.s.miss[key]});
+        plan[src].filter(p=>p&&p.miss&&p.s&&!num(p.s.g[key])).forEach(p=>{p.s.miss=p.s.miss||{};if(!p.s.miss[key])p.s.miss[key]={at:Date.now(),d:""};if(!p.r.sid)p.r.sid=p.s.id});
         plan[src].filter(p=>p&&p.s&&/unverändert/.test(p.stt)).forEach(p=>vals[p.s.id]=p.v);
         const kl=(targets(c).find(t=>t[0]===key)||[0,key])[1];
         L.sents[src]={cid:c.id,key,src,name:`${c.name} · ${kl}`,at:Date.now(),n:go.length,vals,skip:{}};L.tg.keys[src]=key;tot+=go.length;labs.push(kl)}
@@ -1386,13 +1523,19 @@ function openScaleEditor({name,L,g,max,onDone}){
     q("#scown").onclick=()=>{if(!check())return;let nm=prompt("Name für den eigenen Schlüssel:",`${base} – eigener`);if(!nm)return;nm=nm.trim();
       if(NR.SCALES[nm]){alert("So heißt schon ein Standard-Schlüssel.");return}
       if(SCDB().own[nm]&&!confirm(`„${nm}“ gibt es schon. Überschreiben?`))return;
-      SCDB().own[nm]={base,rows:cloneRows(rows)};applyL(nm,false);finish(`Eigener Schlüssel „${nm}“ gespeichert`)};
+      SCDB().own[nm]={base,rows:cloneRows(rows)};applyL(nm,false);finish(`Eigener Schlüssel „${nm}“ gespeichert`);if(LIGHT)setTimeout(lightScaleHint,300)};
     q("#scok").onclick=()=>{if(!check())return;
       if(L&&mode==="arbeit"){applyL(cur.name,!sameRows(rows,scGet(cur.name).rows));finish("Grenzen nur für diese Arbeit angepasst");return}
       const S=SCDB();if(e.kind==="own")S.own[e.name].rows=cloneRows(rows);else{if(sameRows(rows,NR.SCALES[e.name]))delete S.over[e.name];else S.over[e.name]=cloneRows(rows)}
-      applyL(e.name,false);finish(L?"Schlüssel dauerhaft geändert und für diese Arbeit übernommen":"Schlüssel gespeichert – gilt für neue Arbeiten")};
+      applyL(e.name,false);finish(L?"Schlüssel dauerhaft geändert und für diese Arbeit übernommen":"Schlüssel gespeichert – gilt für neue Arbeiten");if(LIGHT)setTimeout(lightScaleHint,300)};
   });
 }
+/* NotiQ light: dauerhafte Schlüssel gehen nur über notenschluessel.json im GitHub-Ordner */
+function lightScaleHint(){dialog(`<h2>Dauerhaft speichern</h2>
+  <p style="margin:0;color:var(--mut);line-height:1.55">NotiQ light merkt sich keine Daten. Der geänderte Schlüssel gilt, bis du das Fenster schließt. Damit er <b>dauerhaft</b> gilt – auch auf anderen Geräten:</p>
+  <ol style="margin:0;padding-left:20px;line-height:1.6;color:var(--ink)"><li><b>notenschluessel.json</b> hier exportieren.</li><li>Auf GitHub das NotiQ-light-Repository öffnen → <b>Add file → Upload files</b>.</li><li>Datei hineinziehen (vorhandene wird ersetzt) → <b>Commit changes</b>.</li><li>Nach ein bis zwei Minuten lädt NotiQ light den Schlüssel bei jedem Start automatisch.</li></ol>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="lsx">Später</button><button class="btn pri" id="lse">${I.exp}notenschluessel.json exportieren</button></div>`,d=>{d.classList.add("narrow");
+  d.querySelector("#lsx").onclick=()=>d.close();d.querySelector("#lse").onclick=()=>{download(new Blob([JSON.stringify(scalesJSON(),null,1)],{type:"application/json"}),"notenschluessel.json");d.close()}})}
 function renderKeyView(){
   if(!DB.kkey)DB.kkey={schulart:"BG: Eingangsklasse",max:100,step:.5};const K=DB.kkey;
   const e=scGet(K.schulart);K.schulart=e.name;
@@ -1435,7 +1578,7 @@ function printKey(list,title){
   $("#print").innerHTML=`<style>@page{size:A4 portrait;margin:14mm}</style><div class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">NOTENSCHLÜSSEL</div><h3>${esc(title||"Punkteverteilung")}</h3></div><div class="pm">${esc(DB.teacher||"")}<br>${new Date().toLocaleDateString("de-DE")}</div></div>
   <div style="display:flex;gap:18pt;align-items:flex-start">${list.map(one).join("")}</div>
   <div class="foot"><span>Bei gleicher Untergrenze zählt die bessere Note. „–“: Notenstufe fällt bei dieser Punktzahl weg.</span><span>NotiQ</span></div></div>`;
-  setTimeout(()=>window.print(),50);
+  doPrint();
 }
 
 /* ---------- Namensabgleich (verzeiht Umlaute, Groß/klein, vertauschte Reihenfolge, kleine Tippfehler) ---------- */
@@ -1487,7 +1630,7 @@ function openKPaste(L){
     const plan=()=>{const body=hdr?rows.slice(1):rows,used=new Set(),out=[];
       body.forEach((r,bi)=>{let n="",v="";const vals={};let bad=[];
         map.forEach((m,i)=>{const x=(r[i]||"").trim();if(!m)return;if(m==="n")n=x;else if(m==="v")v=x;else if(m==="nv"){const p=x.split(",");n=p[0].trim();v=(p[1]||"").trim()}
-          else if(m==="vn"){const p=x.split(/\s+/);n=p.pop()||"";v=p.join(" ")}else if(x!==""){const y=NR.parseNum(m==="mdl"?gradeText(x):x);if(y===null)bad.push(x);else vals[m]=y}});
+          else if(m==="vn"){const p=x.split(/\s+/);n=p.pop()||"";v=p.join(" ")}else if(x!==""){if(m[0]==="a"&&m!=="abz"&&/^f(ehlt)?$/i.test(x)){vals.__miss=1;return}const y=NR.parseNum(m==="mdl"?gradeText(x):x);if(y===null)bad.push(x);else vals[m]=y}});
         if(!n&&!v&&!Object.keys(vals).length)return;
         let M=pick[bi]!==undefined?{s:pick[bi]===""?null:list()[+pick[bi]],lvl:pick[bi]===""?null:"sicher"}:kMatch(list(),n,v,used);if(M.s)used.add(M.s.id);
         Object.keys(vals).forEach(k=>{if(k[0]==="a"&&vals[k]>L.max+1e-9)bad.push(kf(vals[k]))});
@@ -1504,11 +1647,11 @@ function openKPaste(L){
       q("#kpi").textContent=`${P.filter(p=>p.M.s&&!p.bad.length).length} zugeordnet · ${P.filter(p=>!p.M.s).length} offen · ${P.filter(p=>p.bad.length).length} ungültig`};
     q("#kpt").addEventListener("input",parse);if(q("#kpn"))q("#kpn").onchange=draw;
     q("#kpx").onclick=()=>d.close();
-    q("#kpg").onclick=()=>{if(!map.some(m=>m&&!["n","v","nv","vn"].includes(m))){alert("Bitte mindestens eine Spalte mit Punkten oder Noten zuordnen.");return}
+    q("#kpg").onclick=()=>{if(!map.some(m=>m&&!["n","v","nv","vn"].includes(m))&&!(q("#kpn")&&q("#kpn").checked&&map.some(m=>["n","v","nv","vn"].includes(m)))){alert("Bitte mindestens eine Spalte mit Punkten oder Noten zuordnen.");return}
       const P=plan(),over=q("#kpo").checked,addNew=q("#kpn")&&q("#kpn").checked;let n=0,skip=0,neu=0;const touched=[];
       for(const p of P){if(p.bad.length)continue;let i=p.M.s?+p.M.s.id:null;
-        if(i===null){if(!addNew||!(p.n||p.v)||L.rows.length>=40)continue;L.rows.push(kRow(p.n,p.v));i=L.rows.length-1;neu++}
-        const r=L.rows[i];for(const [k,v] of Object.entries(p.vals)){const old=kGet(r,k);if(old!==null&&old!==undefined&&!over){if(Math.abs(old-v)>1e-9)skip++;continue}kSet(r,k,v);n++}touched.push(i)}
+        if(i===null){if(!addNew||!(p.n||p.v))continue;const e=L.rows.findIndex(r=>!r.sid&&!kUsed(r)&&!r.miss);if(e>=0){L.rows[e].k=p.n;L.rows[e].v=p.v;i=e}else{if(L.rows.length>=40)continue;L.rows.push(kRow(p.n,p.v));i=L.rows.length-1}neu++}
+        const r=L.rows[i];if(p.vals.__miss){if(!r.a.some(x=>x!==null))r.miss=true;touched.push(i);continue}for(const [k,v] of Object.entries(p.vals)){const old=kGet(r,k);if(old!==null&&old!==undefined&&!over){if(Math.abs(old-v)>1e-9)skip++;continue}kSet(r,k,v);n++}touched.push(i)}
       save();d.close();renderKEditor(L);kCheckRows(L,touched);
       toast(`${n} Werte eingetragen${neu?` · ${neu} neue Zeilen`:""}${skip?` · ${skip} vorhandene nicht überschrieben`:""}`)};
   });
@@ -1539,12 +1682,12 @@ function lightCSV(L){
   lines.push([],LIGHT_HDR);
   L.rows.forEach((r,i)=>{const R=lines.length+1,c=C.rows[i];
     const f=(s)=>"="+s;
-    const row=[i+1,r.k,r.v,...r.a.map(x=>x),
+    const m=r.miss,row=[i+1,r.k,r.v,...r.a.map((x,j)=>m?(j===0?"fehlt":null):j<L.nA?x:null),
       f(`WENN(ANZAHL(D${R}:K${R})=0;"";SUMME(D${R}:K${R}))`),
       f(`WENN(L${R}="";"";VERWEIS(L${R};${rng(r1,lim.length)};${rng(r1+1,lim.length)}))`),
-      de&&L.abz!==false?r.abz:null,
+      de&&L.abz!==false&&!m?r.abz:null,
       de&&L.abz!==false?f(`WENN(ODER(M${R}="";N${R}="");"";${kurs?`MAX(0;M${R}-ABS(N${R}))`:`MIN(6;M${R}+ABS(N${R}))`})`):null,
-      r.mdl,...KK.map((k,j)=>kG(L)&&j<kNK(L)?r[k]:null),
+      m?null:r.mdl,...KK.map((k,j)=>kG(L)&&j<kNK(L)&&!m?r[k]:null),
       kG(L)?f(`WENN(ODER(L${R}="";ANZAHL(Q${R}:T${R})=0);"";L${R}+SUMME(Q${R}:T${R}))`):null,
       kG(L)?f(`WENN(U${R}="";"";VERWEIS(U${R};${rng(rG,kLim(L,1).length)};${rng(rG+1,kLim(L,1).length)}))`):null];
     lines.push(row)});
@@ -1571,11 +1714,12 @@ function parseLightCSV(text){
   if(type==="pflege"&&meta["Gesamtwertung"]&&M.nK>0){const g=meta["Gesamtwertung"];M.G={scName:(g[0]||g[1]).replace(/ · angepasst.*$/,""),base:NR.SCALES[g[1]]?g[1]:"Pflege: 3BFP",max:NR.parseNum(g[2])||45,step:NR.parseNum(g[3])||.5,rows:grenzen(meta["Grenzen Gesamt"])};if(!M.G.rows.length)M.G.rows=cloneRows(NR.SCALES[M.G.base])}
   M.rows_=[];for(let i=h+1;i<lines.length;i++){const l=lines[i];if(!l.some(x=>x&&x.trim()))continue;
     const r={k:(l[ix("Nachname")]||"").trim(),v:(l[ix("Vorname")]||"").trim(),a:[1,2,3,4,5,6,7,8].map(n=>num(l[ix("A"+n)])),abz:num(l[ix("Abzug Sprache")]),mdl:num(l[ix("mdl. Note")]),k1:num(l[ix("Pkt. KuK 1")]),k2:num(l[ix("Pkt. KuK 2")]),k3:num(l[ix("Pkt. KuK 3")]),k4:num(l[ix("Pkt. KuK 4")])};
-    if(r.k||r.v||r.a.some(x=>x!==null)||r.mdl!==null)M.rows_.push(r)}
+    if(/^\s*(f|fehlt)\s*$/i.test(l[ix("A1")]||"")){r.miss=true;r.a=r.a.map(()=>null)}
+    if(r.miss||r.k||r.v||r.a.some(x=>x!==null)||r.mdl!==null)M.rows_.push(r)}
   return M;
 }
 function openLightImport(){
-  const inp=document.createElement("input");inp.type="file";inp.accept=".csv,text/csv,text/plain";
+  const inp=document.createElement("input");inp.type="file";if(!isIOS())inp.accept=".csv,text/csv,text/plain";
   inp.onchange=async()=>{const f=inp.files[0];if(!f)return;let M;try{M=parseLightCSV(await f.text())}catch(e){alert("Die Datei ist kein NotiQ-light-Export ("+e.message+").");return}lightImportDialog(M,f.name)};inp.click();
 }
 function lightImportDialog(M,fname){
@@ -1605,7 +1749,7 @@ function lightImportDialog(M,fname){
       return M.rows_.map((r,i)=>{let m=pick[i]!==undefined?{s:pick[i]?list.find(x=>x.id===pick[i]):null,lvl:pick[i]?"sicher":null}:kMatch(list,r.k,r.v,used);if(m.s)used.add(m.s.id);return {i,r,m}})};
     const draw=()=>{const c=C(),P=plan();
       q("#lp").innerHTML=`<div class="prev" style="max-height:320px"><table style="width:100%"><thead><tr><th style="text-align:left">NotiQ light</th><th style="text-align:right">Punkte</th><th style="text-align:left">→ Schüler:in in ${esc(c.name)}</th><th style="text-align:left">Zuordnung</th></tr></thead><tbody>${P.map(p=>{const lv=p.m.lvl?LVL[p.m.lvl]:null;
-        return `<tr><td>${esc(p.r.k)}${p.r.v?", "+esc(p.r.v):""}</td><td style="text-align:right">${kf(NR.sum(p.r.a))}</td><td><select data-lp="${p.i}" style="font-size:12px;padding:3px;border:1px solid var(--line2);border-radius:3px;background:var(--inp);color:var(--ink)"><option value="">— nicht übernehmen —</option>${c.students.map(s=>`<option value="${s.id}" ${p.m.s&&p.m.s.id===s.id?"selected":""}>${esc(s.n)}, ${esc(s.v)}</option>`).join("")}</select></td><td class="kts ${lv?lv[0]:"bad"}">${lv?lv[1]:"nicht gefunden"}</td></tr>`}).join("")}</tbody></table></div>`;
+        return `<tr><td>${esc(p.r.k)}${p.r.v?", "+esc(p.r.v):""}</td><td style="text-align:right">${p.r.miss?"fehlt":kf(NR.sum(p.r.a))}</td><td><select data-lp="${p.i}" style="font-size:12px;padding:3px;border:1px solid var(--line2);border-radius:3px;background:var(--inp);color:var(--ink)"><option value="">— nicht übernehmen —</option>${c.students.map(s=>`<option value="${s.id}" ${p.m.s&&p.m.s.id===s.id?"selected":""}>${esc(s.n)}, ${esc(s.v)}</option>`).join("")}</select></td><td class="kts ${lv?lv[0]:"bad"}">${lv?lv[1]:"nicht gefunden"}</td></tr>`}).join("")}</tbody></table></div>`;
       d.querySelectorAll("[data-lp]").forEach(s=>s.onchange=()=>{pick[+s.dataset.lp]=s.value;draw()});
       const ok=P.filter(p=>p.m.s).length,miss=c.students.length-ok;
       q("#li").textContent=`${ok} von ${P.length} zugeordnet${P.length-ok?` · ${P.length-ok} ohne Zuordnung`:""} · ${miss} in der Klasse ohne Arbeit`};
@@ -1623,7 +1767,8 @@ function lightImportDialog(M,fname){
         if(M.type==="englisch")L.tasks=[Math.min(3,M.nA),M.nA];else L.tasks=[M.nA];KL().unshift(L)}
       for(const p of P){const r=L.rows.find(x=>x.sid===p.m.s.id);if(!r)continue;
         const put=(k,v)=>{if(v===null)return;const o=kGet(r,k);if(o!==null&&o!==undefined){if(Math.abs(o-v)>1e-9)conf++;return}kSet(r,k,v);n++};
-        p.r.a.forEach((v,j)=>put("a"+j,v));put("abz",p.r.abz);put("mdl",p.r.mdl);KK.forEach(k=>put(k,p.r[k]))}
+        if(p.r.miss){if(!r.a.some(x=>x!==null))r.miss=true;continue}
+        p.r.a.forEach((v,j)=>put("a"+j,v));if(r.miss&&r.a.some(x=>x!==null))r.miss=false;put("abz",p.r.abz);put("mdl",p.r.mdl);KK.forEach(k=>put(k,p.r[k]))}
       save();d.close();view.mode="erst";view.ksub=null;view.kid=L.id;render();
       toast(`${P.length} Arbeiten importiert${conf?` · ${conf} abweichende Werte nicht überschrieben`:""}`);
       if(kSends(L).length)kCheckRows(L,L.rows.map((_,i)=>i))};
@@ -1634,10 +1779,11 @@ function lightImportDialog(M,fname){
 function kPrintHTML(L,o){
   const C=kCompute(L),cols=kCols(L),fg=(g,t)=>NR.fmtGrade(g,t);
   const cl=L.cls&&Y().classes.find(c=>c.id===L.cls);
-  const rows=L.rows.map((r,i)=>({r,c:C.rows[i],i})).filter(x=>o.alle||kUsed(x.r)&&(x.r.a.some(v=>v!==null)||x.r.mdl!==null||KK.some(k=>x.r[k]!=null)));
+  const rows=L.rows.map((r,i)=>({r,c:C.rows[i],i})).filter(x=>o.alle||x.r.miss||kUsed(x.r)&&(x.r.a.some(v=>v!==null)||x.r.mdl!==null||KK.some(k=>x.r[k]!=null)));
   const date=new Date().toLocaleDateString("de-DE");
-  const val=(x,k)=>["sum","note","fin","own","tot","noteG"].includes(k)?x.c[k]:kGet(x.r,k);
+  const val=(x,k)=>x.r.miss?null:["sum","note","fin","own","tot","noteG"].includes(k)?x.c[k]:kGet(x.r,k);
   const cell=(x,col)=>{const v=val(x,col.k);
+    if(x.r.miss)return col.k==="a0"?`<td style="font-style:italic;color:#5E6766">fehlt</td>`:`<td></td>`;
     if(col.k==="note")return `<td class="t ${kFail(v,L.schulart,L.tie)?"b":""}">${fg(v,L.schulart)}</td>`;
     if(col.k==="fin")return `<td class="t ${kFail(v,L.schulart,L.tie)?"b":""}">${fg(v,L.schulart)}</td>`;
     if(col.k==="noteG")return `<td class="t ${kFail(v,L.schulartG,L.tie)?"b":""}">${fg(v,L.schulartG)}</td>`;
@@ -1657,7 +1803,7 @@ function kPrintHTML(L,o){
   const T=L.tools;let tools="";
   if(L.type==="deutsch"&&NR.num(T.pages)!==null&&T.pages>0&&NR.num(T.errors)!==null)tools=`Fehler pro Seite: <b>${kf(T.errors/T.pages,1)}</b> (${kf(T.errors)} Fehler / ${kf(T.pages)} Seiten)`;
   if(L.type==="englisch"&&NR.num(T.eng[1])!==null&&NR.num(T.eng[2])!==null){const sp=NR.round((T.eng[1]+T.eng[2])/2,1);tools=`Inhalt ${kf(T.eng[0])} · Sprache ${kf(sp)} · Gesamt <b>${NR.num(T.eng[0])!==null?kf(T.eng[0]+sp):"–"}</b>`}
-  return `<section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">AUSWERTUNG · ${esc(KTYPE[L.type].toUpperCase())}${cl||L.clsName?" · "+esc((cl?cl.name+" "+cl.fach:L.clsName)).toUpperCase():""} · SCHULJAHR ${esc(Y().name)}</div><h3>${esc(L.name)}</h3></div>
+  return `<section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">AUSWERTUNG · ${esc(KTYPE[L.type].toUpperCase())}${cl||L.clsName?" · "+esc((cl?cl.name+" "+cl.fach:L.clsName)).toUpperCase():""}${Y().name?" · SCHULJAHR "+esc(Y().name):""}</div><h3>${esc(L.name)}</h3></div>
   <div class="pm">${esc(DB.teacher||"")}<br>${esc(kScLabel(L))} · ${kf(L.max)} Punkte${kG(L)?`<br>Gesamt: ${esc(kScLabel(L,1))} · ${kf(L.maxG)} Punkte · ${kNK(L)} KuK`:""}<br>Schlüssel-Stand ${new Date(kSc(L).at).toLocaleDateString("de-DE")}<br>${tgt?`Notenbuch: ${esc(tgt.name)} · ${SS.filter(S=>S.cid===tgt.id).map(S=>esc(kKeyLabel(tgt,S.key))).join(", ")}<br>`:""}Stand ${date}</div></div>
   <table${o._zoom&&o._zoom<0.999?` style="zoom:${o._zoom.toFixed(3)}"`:""}><thead><tr><th>Nr.</th><th class="l">Name</th>${th}</tr></thead><tbody>${tb}${avgRow}</tbody></table>
   <div class="foot" style="align-items:flex-start">
@@ -1704,7 +1850,7 @@ function openKPrint(list){
     d.querySelector("#px").onclick=()=>d.close();
     d.querySelector("#pgo").onclick=()=>{const P=plan();
       $("#print").innerHTML=`<style>@page{size:A4 ${P.orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+list.map(L=>kPrintHTML(L,{...o,_zoom:P.ms[L.id].scale})).join("");
-      d.close();setTimeout(()=>window.print(),80)};
+      d.close();doPrint()};
   });
 }
 
@@ -1730,10 +1876,11 @@ function kMatrix(L){
   if(pf){hd(13,"mdl. Note",6);hd(14,"Pkt. KuK 1");hd(15,"Pkt. KuK 2");hd(16,"Einzelwertung (übernommen)");hd(17,"Pkt. gesamt");hd(18,"Note gesamt")}
   const rr=x=>x==null?"":NR.round(x,2);
   for(let i=0;i<Math.max(30,L.rows.length);i++){const R=D0+i,r=L.rows[i],c=C.rows[i];
-    put(R,0,i+1,4);put(R,1,r?r.k:"",5);put(R,2,r?r.v:"",5);for(let j=0;j<8;j++)put(R,3+j,r?r.a[j]:null,3);put(R,11,c?c.sum:"",4);put(R,12,c?rr(c.note):"",4);
-    if(de){put(R,13,r&&L.abz!==false?r.abz:null,3);put(R,14,c?rr(c.fin):"",4);put(R,15,r?r.mdl:null,7)}
-    if(en)put(R,13,r?r.mdl:null,7);
-    if(pf){put(R,13,r?r.mdl:null,7);if(kG(L)){put(R,14,r?r.k1:null,3);put(R,15,r?r.k2:null,3);put(R,16,c?c.own:"",10);put(R,17,c?c.tot:"",4);put(R,18,c?rr(c.noteG):"",4);if(kNK(L)>2){put(R,19,r?r.k3:null,3);if(kNK(L)>3)put(R,20,r?r.k4:null,3)}}}}
+    put(R,0,i+1,4);put(R,1,r?r.k:"",5);put(R,2,r?r.v:"",5);for(let j=0;j<8;j++)put(R,3+j,r?(r.miss?(j===0?"fehlt":null):j<L.nA?r.a[j]:null):null,3);put(R,11,c?c.sum:"",4);put(R,12,c?rr(c.note):"",4);
+    const md=r&&!r.miss?r.mdl:null;
+    if(de){put(R,13,r&&!r.miss&&L.abz!==false?r.abz:null,3);put(R,14,c?rr(c.fin):"",4);put(R,15,md,7)}
+    if(en)put(R,13,md,7);
+    if(pf){put(R,13,md,7);if(kG(L)){put(R,14,r?r.k1:null,3);put(R,15,r?r.k2:null,3);put(R,16,c?c.own:"",10);put(R,17,c?c.tot:"",4);put(R,18,c?rr(c.noteG):"",4);if(kNK(L)>2){put(R,19,r?r.k3:null,3);if(kNK(L)>3)put(R,20,r?r.k4:null,3)}}}}
   if(pf&&kG(L)&&kNK(L)>2){hd(19,"Pkt. KuK 3");if(kNK(L)>3)hd(20,"Pkt. KuK 4")}
   if(de){const T=L.tools;hd(17,"Fehler pro Seite");put(8,17,"Seitenzahl",9);put(8,18,T.pages,3);put(9,17,"Fehler insgesamt",9);put(9,18,T.errors,3);
     put(10,17,"Ø Fehler pro Seite",9);put(10,18,(NR.num(T.pages)!==null&&T.pages>0&&NR.num(T.errors)!==null)?NR.round(T.errors/T.pages,2):"",4)}
@@ -1741,11 +1888,12 @@ function kMatrix(L){
   const widths=pf?[5.5,18,18,9,9,9,9,9,9,9,9,13,11,11,12,12,15,12,12]:de?[5.5,20,20,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,14,12,13,12,12,3,24,14]:[5.5,20,20,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,14,12,12,3,16,12];
   const flat=[["Nr.","Nachname","Vorname",...Array.from({length:8},(_,i)=>"A"+(i+1)),"Gesamtpunkte","Note / NP"]];
   if(de)flat[0].push("Abzug Sprache","Note final","mdl. Note");if(en)flat[0].push("mdl. Note");if(pf)flat[0].push("mdl. Note",...(kG(L)?[...KK.slice(0,kNK(L)).map((k,i)=>"Pkt. KuK "+(i+1)),"Pkt. gesamt","Note gesamt"]:[]));
-  L.rows.forEach((r,i)=>{const c=C.rows[i],row=[i+1,r.k,r.v||"",...r.a,c.sum,c.note];if(de)row.push(r.abz,c.fin,r.mdl);if(en)row.push(r.mdl);if(pf)row.push(r.mdl,...(kG(L)?[...KK.slice(0,kNK(L)).map(k=>r[k]),c.tot,c.noteG]:[]));flat.push(row)});
+  L.rows.forEach((r,i)=>{const c=C.rows[i],m=r.miss,row=[i+1,r.k,r.v||"",...r.a.map((x,j)=>m?(j===0?"fehlt":null):j<L.nA?x:null),c.sum,c.note];if(de)row.push(m?null:r.abz,c.fin,m?null:r.mdl);if(en)row.push(m?null:r.mdl);if(pf)row.push(m?null:r.mdl,...(kG(L)?[...KK.slice(0,kNK(L)).map(k=>r[k]),c.tot,c.noteG]:[]));flat.push(row)});
   return {cells,flat,widths,sheet:dest};
 }
 async function kExport(L,kind){
   const M=kMatrix(L),safe=(L.name||"Auswertung").replace(/[^\wäöüÄÖÜß-]+/g,"_").slice(0,40),dt=new Date().toLocaleDateString("sv");
+  if(LIGHT){L.exportedAt=Date.now();if(!KL().some(x=>x!==L&&!x.exportedAt&&x.rows.some(r=>kUsed(r)||r.miss)))LDIRTY=false}
   if(kind==="csv"){download(new Blob([lightCSV(L)],{type:"text/csv;charset=utf-8"}),`NotiQ_${safe}_${dt}.csv`);return}
   if(kind==="csv-alt"){const qv=v=>v==null?"":typeof v==="number"?String(v).replace(".",","):/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
     download(new Blob(["﻿"+M.flat.map(r=>r.map(qv).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),`NotiQ_${safe}_${dt}.csv`);return}
@@ -1774,6 +1922,18 @@ const riskCfg=()=>({noten:DB&&DB.risk&&num(DB.risk.noten)?DB.risk.noten:4.5,np:D
 function riskOf(st,s,r){const R=riskCfg();if(!R.on)return null;r=r||calc(st,s);const v=num(r.oj)?r.oj:num(r.o2)?r.o2:r.o1;if(!num(v))return null;
   return (s.system==="NP"?v<R.np:v>=R.noten-1e-9)?v:null}
 const missOpen=(st,k)=>st.miss&&st.miss[k]&&!num(st.g[k]);
+/* Tests: 2-aus-3-Regel. Wer bei Test 1 oder 2 fehlt („f“), muss zu Test 3. Sobald 2 der 3 Tests eine Note haben, ist die Person kein Nachschreiber mehr. */
+const isTestKey=k=>/^[12]t\d$/.test(k);
+const testNeed=(st,h)=>{const ks=[1,2,3].map(i=>h+"t"+i);return ks.filter(k=>num(st.g[k])).length<2&&ks.some(k=>st.miss&&st.miss[k])};
+const missList=(st,k)=>isTestKey(k)?missOpen(st,k)&&testNeed(st,k[0]):missOpen(st,k);
+/* Nachschreiber einer Klassenliste: Klassenarbeiten & Co. je Leistung, Tests je Halbjahr gebündelt */
+function missRows(ks){const ka=[],te=[];
+  ks.forEach(k=>{if(!k.set.tests&&!k.students.some(st=>st.miss))return;
+    k.students.forEach(st=>{Object.keys(st.miss||{}).forEach(key=>{if(!isTestKey(key)&&missOpen(st,key))ka.push({k,st,key,m:st.miss[key]})});
+      if(k.set.tests)[1,2].forEach(h=>{if(!testNeed(st,h))return;const ks3=[1,2,3].map(i=>h+"t"+i),miss=ks3.filter(x=>st.miss&&st.miss[x]&&!num(st.g[x]));
+        te.push({k,st,h,miss,at:Math.min(...miss.map(x=>st.miss[x].at||Date.now()),Date.now()),done:ks3.filter(x=>num(st.g[x])).length})})})});
+  return {ka,te}}
+const missCount=c=>{const r=missRows([c]);return r.ka.length+r.te.length};
 function trendOf(r,s){if(!num(r.o1)||!num(r.o2))return "";const d=s.system==="NP"?r.o2-r.o1:r.o1-r.o2,t=s.system==="NP"?1:.25;
   return d>=t?`<span class="trd up" title="2. HJ besser als 1. HJ">↗</span>`:d<=-t?`<span class="trd dn" title="2. HJ schlechter als 1. HJ">↘</span>`:`<span class="trd" title="etwa gleich">→</span>`}
 /* Zahlen am Komma ausrichten: fehlende Nachkommastellen bekommen unsichtbaren Platz */
@@ -1788,7 +1948,7 @@ function renderBook(c){
   const s=c.set;
   const chip=t=>`<button class="chip" data-set>${t}</button>`;
   const sysT={Noten:"Viertelnoten",Dezimal:"Dezimalnoten",NP:"Notenpunkte"}[s.system];
-  const nMiss=c.students.reduce((a,st)=>a+Object.keys(st.miss||{}).filter(k=>missOpen(st,k)).length,0);
+  const nMiss=missCount(c);
   const nRisk=c.students.filter(st=>riskOf(st,s)).length;
   if(!view.mhj)view.mhj=String(hjNowG());
   $("#content").innerHTML=`<div class="head"><div style="min-width:0;flex:1 1 auto">
@@ -1849,7 +2009,7 @@ function renderGrid(c){
   h+=`<th class="bj cr bemh" style="text-align:left">Bemerkung ${anyBem?"":"<span style='text-transform:none;font-weight:400;color:var(--mut)'>(leer – im Export ausgeblendet)</span>"}</th></tr></thead><tbody>`;
   c.students.forEach((st,ri)=>{
     const r=rs[ri],risk=riskOf(st,s,r),more=String(st.v||"").trim().includes(" "),nn=(st.notes||[]).length;
-    h+=`<tr data-sid="${st.id}"><td class="name" title="${esc(st.n)}, ${esc(st.v)} – Einzelansicht öffnen"><span class="nrr">${ri+1}</span><span class="nfull"><span class="nm">${esc(st.n)}</span>, ${esc(firstGiven(st.v))}${more?"…":""}</span><span class="nshort nm">${esc(SN[st.id])}</span>${risk?`<span class="rk" title="gefährdet · Ø ${fmt2(risk)}">!</span>`:""}${nn?`<span class="nn" title="${nn} Notiz${nn>1?"en":""}">${I.note}</span>`:""}</td>`;
+    h+=`<tr data-sid="${st.id}"><td class="name" title="${esc(st.n)}, ${esc(st.v)} – Einzelansicht öffnen"><span class="nrr">${ri+1}</span><span class="nfull"><span class="nm">${esc(st.n)}</span>, ${esc(firstGiven(st.v))}${more?"…":""}</span><span class="nshort nm">${esc(SN[st.id])}</span>${nn?`<span class="nn" title="${nn} Notiz${nn>1?"en":""}">${I.note}</span>`:""}</td>`;
     for(const hj of [1,2])keysH(hj).forEach((k,i)=>{
       const cls=`c${hj} `+(i===0?"sep ":"")+(k.t==="test"?"test":"");
       if(k.t==="vok"){const v=r["vok"+hj];h+=`<td class="${cls}"><span class="v it ${isBad(v,s.system)?"bad":""}" data-dec="2">${fmt2(v)}</span></td>`;return}
@@ -1874,14 +2034,14 @@ function renderGrid(c){
   else h+=`<td class="sep cr"><span class="v" data-dec="2">${A(rs.map(r=>r.o1))}</span></td><td class="cr" style="text-align:center"><span class="v" style="text-align:center">${A(rs.map(r=>r.f1))}</span></td><td class="cr"><span class="v" data-dec="2">${A(rs.map(r=>r.o2))}</span></td><td class="cr" style="text-align:center"><span class="v" style="text-align:center">${A(rs.map(r=>r.f2))}</span></td>`;
   h+=`<td class="cr"></td></tr>`;
   h+=`</tbody></table></div>
-  <div class="note">${c.students.length} Schüler:innen · Eingabe: ${s.system==="NP"?"ganze NP 0–15":s.system==="Dezimal"?"Zehntel- oder Viertelnoten":"Viertelnoten, auch 2- / 2+"} · „f“ = fehlt (Nachschreiben) · ↑ ↓ oder Enter wechseln die Zeile, ← → die Spalte · Name anklicken = Einzelansicht · Plakette mit Honigrand = manuell festgelegt${riskCfg().on?` · <span style="color:var(--red);font-weight:600">!</span> = gefährdet (Ø ${s.system==="NP"?"unter "+riskCfg().np+" NP":"ab "+fmtG(riskCfg().noten)})`:""}</div>`;
+  <div class="note">${c.students.length} Schüler:innen · Eingabe: ${s.system==="NP"?"ganze NP 0–15":s.system==="Dezimal"?"Zehntel- oder Viertelnoten":"Viertelnoten, auch 2- / 2+"} · „f“ = fehlt (Nachschreiben) · ↑ ↓ oder Enter wechseln die Zeile, ← → die Spalte · Name anklicken = Einzelansicht · Plakette mit Honigrand = manuell festgelegt</div>`;
   el.innerHTML=h;alignNums(el);
   el.querySelectorAll("td.name").forEach(td=>{const tr=td.closest("tr");if(!tr.dataset.sid)return;td.onclick=()=>openOne(c,tr.dataset.sid)});
   if(RO()){el.querySelectorAll("input").forEach(i=>i.readOnly=true);el.querySelectorAll("[data-man]").forEach(b=>b.style.cursor="default");return}
   el.querySelectorAll("input.c").forEach(inp=>{
     inp.onchange=()=>{
       const st=c.students.find(x=>x.id===inp.closest("tr").dataset.sid),f=inp.dataset.f;
-      if(/^\s*(f|fehlt|n|ns)\s*$/i.test(inp.value)){delete st.g[f];st.miss=st.miss||{};if(!st.miss[f])st.miss[f]={at:Date.now(),d:""};save();toast(`${st.v} ${st.n}: fehlt – steht in der Nachschreiber-Liste`)}
+      if(/^\s*(f|fehlt|n|ns)\s*$/i.test(inp.value)){delete st.g[f];st.miss=st.miss||{};if(!st.miss[f])st.miss[f]={at:Date.now(),d:""};save();toast(isTestKey(f)?(testNeed(st,f[0])?`${st.v} ${st.n}: fehlt – muss zu Test 3 (Nachschreiber)`:`${st.v} ${st.n}: fehlt – 2 von 3 Tests vorhanden, kein Nachschreiben nötig`):`${st.v} ${st.n}: fehlt – steht in der Nachschreiber-Liste`)}
       else{const p=parseGrade(inp.value,s.system);
         if(!p.ok){inp.classList.add("err");toast("Ungültige Note (oder „f“ für fehlt)");return}
         inp.classList.remove("err");
@@ -1933,25 +2093,35 @@ function needFor(c,st,target){
   if(need===worstFirst[0])return {key,lab,msg:`${what} ${fmtG(target)} ist schon sicher – egal, wie ${lab} ausfällt.`,cls:"ok"};
   return {key,lab,need,msg:`In <b>${esc(lab)}</b> reicht eine <b>${fmtG(need)}</b>${s.system==="NP"?" NP":""} für ${what} ${fmtG(target)}.`,cls:"ok"};
 }
-function sparkSVG(pts,sys,w,h){ // pts:[{v,t,l}]
+function gradePts(s,st){const pts=[];for(const hj of [1,2])for(const k of KEYS(s,hj)){if(k.t==="vok")continue;const v=st.g[hj+k.k];if(num(v))pts.push({v,t:k.t==="m"?"m":"ka",l:`${k.l} · ${hj}. HJ`})}return pts}
+/* Tabelle „Was wird noch gebraucht?“ für den Druck */
+function needTable(c,st){const s=c.set,jahr=s.ausgabe==="Jahresschnitt";
+  const T=s.system==="NP"?[15,13,10,7,5]:[1,2,3,4];
+  const rs=T.map(t=>({t,r:needFor(c,st,t)}));
+  if(!rs[0].r.key)return `<div style="font-size:9pt;color:#5E6766">Keine offene Klassenarbeit-Spalte mehr – die Endnote hängt nur noch an den vorhandenen Noten.</div>`;
+  const lab=rs[0].r.lab,what=jahr?"Zeugnis":`Note ${rs[0].r.key[0]}. HJ`;
+  return `<table style="width:auto;min-width:60%"><thead><tr><th class="l">${what}</th><th class="l">nötig in ${esc(lab)}</th></tr></thead><tbody>${rs.map(({t,r})=>`<tr><td class="l"><b>${fmtG(t)}</b>${s.system==="NP"?" NP":""}</td><td class="l">${r.need!==undefined&&r.need!==null?`mindestens <b>${fmtG(r.need)}</b>${s.system==="NP"?" NP":""}`:/sicher/.test(r.msg)?"schon sicher":"nicht mehr erreichbar"}</td></tr>`).join("")}</tbody></table>
+  <div style="font-size:7.5pt;color:#5E6766;margin-top:3pt">Annahme: alle übrigen Noten bleiben unverändert.</div>`}
+function sparkSVG(pts,sys,w,h,pr){ // pts:[{v,t,l}] · pr: schwarz-weiß für den Druck
   if(!pts.length)return `<div class="note">Noch keine Noten.</div>`;
+  const C=pr?{line:"#D5DAD9",faint:"#6B7473",pet:"#1E2524",hon:"#1E2524",bg:"#FFFFFF",bad:"#EEEEEE"}:{line:"var(--line)",faint:"var(--faint)",pet:"var(--pet)",hon:"var(--hon-b)",bg:"var(--bg)",bad:"var(--red-l)"};
   const np=sys==="NP",lo=np?0:1,hi=np?15:6,Yp=v=>np?6+(hi-v)/(hi-lo)*(h-16):6+(v-lo)/(hi-lo)*(h-16);
   const X=i=>pts.length===1?w/2:14+i*(w-28)/(pts.length-1);
   let acc=[],run=[];pts.forEach(p=>{acc.push(p.v);run.push(acc.reduce((a,b)=>a+b,0)/acc.length)});
-  const grid=(np?[15,10,5,0]:[1,2,3,4,5,6]).map(g=>`<line x1="0" x2="${w}" y1="${Yp(g)}" y2="${Yp(g)}" stroke="var(--line)" stroke-width="1"/><text x="2" y="${Yp(g)-2}" font-size="9" fill="var(--faint)">${g}</text>`).join("");
+  const grid=(np?[15,10,5,0]:[1,2,3,4,5,6]).map(g=>`<line x1="0" x2="${w}" y1="${Yp(g)}" y2="${Yp(g)}" stroke="${C.line}" stroke-width="1"/><text x="2" y="${Yp(g)-2}" font-size="9" fill="${C.faint}">${g}</text>`).join("");
   const bad=np?Yp(5):Yp(4.5);
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Notenverlauf"><rect x="0" y="${np?bad:bad}" width="${w}" height="${np?h-bad:h-bad}" fill="var(--red-l)" opacity=".55"/>${grid}
-  <polyline fill="none" stroke="var(--hon-b)" stroke-width="2" stroke-dasharray="4 3" points="${run.map((v,i)=>X(i)+","+Yp(v)).join(" ")}"/>
-  <polyline fill="none" stroke="var(--pet)" stroke-width="1.5" points="${pts.map((p,i)=>X(i)+","+Yp(p.v)).join(" ")}"/>
-  ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Yp(p.v)}" r="${p.t==="ka"?4.5:3.5}" fill="${p.t==="ka"?"var(--pet)":"var(--bg)"}" stroke="var(--pet)" stroke-width="1.5"><title>${esc(p.l)}: ${fmtG(p.v)}</title></circle>`).join("")}</svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Notenverlauf"><rect x="0" y="${np?bad:bad}" width="${w}" height="${np?h-bad:h-bad}" fill="${C.bad}" opacity="${pr?1:.55}"/>${grid}
+  <polyline fill="none" stroke="${C.hon}" stroke-width="${pr?1.2:2}" stroke-dasharray="4 3" points="${run.map((v,i)=>X(i)+","+Yp(v)).join(" ")}"/>
+  <polyline fill="none" stroke="${C.pet}" stroke-width="1.5" points="${pts.map((p,i)=>X(i)+","+Yp(p.v)).join(" ")}"/>
+  ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Yp(p.v)}" r="${p.t==="ka"?4.5:3.5}" fill="${p.t==="ka"?C.pet:C.bg}" stroke="${C.pet}" stroke-width="1.5"><title>${esc(p.l)}: ${fmtG(p.v)}</title></circle>`).join("")}</svg>`;
 }
 function openOne(c,sid){
   const s=c.set,jahr=s.ausgabe==="Jahresschnitt";view.oneSid=sid;
   const old=document.getElementById("onedlg");if(old)old.remove();
-  const d=dialog(`<div id="onebox"></div>`,()=>{});d.id="onedlg";d.classList.add("onedlg");
+  const d=dialog(`<div id="onebox"></div>`,()=>{});d.id="onedlg";d.classList.add("onedlg");privacy(d);
   const draw=()=>{
     const i=c.students.findIndex(x=>x.id===view.oneSid),st=c.students[i],r=calc(st,s),risk=riskOf(st,s,r);
-    const pts=[];for(const hj of [1,2])for(const k of KEYS(s,hj)){if(k.t==="vok")continue;const v=st.g[hj+k.k];if(num(v))pts.push({v,t:k.t==="m"?"m":"ka",l:`${k.l} · ${hj}. HJ`})}
+    const pts=gradePts(s,st);
     const tile=(lab,val,cls)=>`<div class="otile ${cls||""}"><span>${lab}</span><b>${val}</b></div>`;
     const tgOpts=(s.system==="NP"?[15,13,10,7,5,4]:[1,2,3,4]);
     const fz=jahr?r.zj:r.n2,dflt=num(fz)?(s.system==="NP"?tgOpts.filter(g=>g>fz).pop():tgOpts.filter(g=>g<fz).pop()):undefined;
@@ -1983,7 +2153,7 @@ function openOne(c,sid){
     const add=()=>{const t=q("#ont").value.trim();if(!t)return;st.notes=st.notes||[];st.notes.push({id:uid(),d:q("#ond").value||new Date().toLocaleDateString("sv"),t});save();draw();setTimeout(()=>q("#ont")&&q("#ont").focus(),0)};
     if(q("#ona")){q("#ona").onclick=add;q("#ont").onkeydown=e=>{if(e.key==="Enter")add()}}
     d.querySelectorAll("[data-nd]").forEach(b=>b.onclick=async()=>{if(!(await askYesNo("Notiz löschen?","Die Notiz wird aus der Schülerakte entfernt.","Ja, löschen")))return;st.notes=st.notes.filter(n=>n.id!==b.dataset.nd);save();draw()});
-    q("#opr").onclick=()=>{$("#print").innerHTML=`<style>@page{size:A4 portrait;margin:12mm}</style>`+printHTML({...c,students:[st]},"eb",{einzel:true,bem:true,sig:true});setTimeout(()=>window.print(),50)};
+    q("#opr").onclick=()=>{$("#print").innerHTML=`<style>@page{size:A4 portrait;margin:12mm}</style>`+printHTML({...c,students:[st]},"eb",{einzel:true,bem:true,sig:true});doPrint()};
   };
   d.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key==="ArrowLeft"){const b=d.querySelector("#op");if(!b.disabled)b.click()}if(e.key==="ArrowRight"){const b=d.querySelector("#on");if(!b.disabled)b.click()}});
   d.addEventListener("close",()=>{if(view.mode==="buch"&&cur()===c)renderBook(c)});
@@ -1991,7 +2161,7 @@ function openOne(c,sid){
 }
 /* ================== Einzelansicht Korrektur ================== */
 function openKOne(L,i0){
-  let i=i0;const d=dialog(`<div id="kobox"></div>`,()=>{});d.classList.add("onedlg");
+  let i=i0;const d=dialog(`<div id="kobox"></div>`,()=>{});d.classList.add("onedlg");privacy(d);
   const draw=()=>{
     const C=kCompute(L),r=L.rows[i],c=C.rows[i],fg=(g,t)=>NR.fmtGrade(g,t),pf=kG(L);
     const nm=(r.v||r.k)?`${esc(r.v)} ${esc(r.k)}`:`Zeile ${i+1}`;
@@ -2000,8 +2170,9 @@ function openKOne(L,i0){
     const mx=[...Array(L.nA)].map((_,j)=>Math.max(1e-9,...L.rows.map(x=>x.a[j]).filter(v=>v!=null)));
     const tile=(lab,val,sub,cls)=>`<div class="otile ${cls||""}"><span>${lab}</span><b>${val}</b>${sub?`<small>${sub}</small>`:""}</div>`;
     d.querySelector("#kobox").innerHTML=`<div class="dlg onewrap">
-     <div class="ohead"><button class="ib onav" id="op" ${i>0?"":"disabled"} aria-label="Vorherige">‹</button><div style="flex:1;min-width:0"><div class="rubric">${esc(L.name)} · ${i+1} von ${L.rows.length}</div><h2 class="oname">${nm}</h2></div>
+     <div class="ohead"><button class="ib onav" id="op" ${i>0?"":"disabled"} aria-label="Vorherige">‹</button><div style="flex:1;min-width:0"><div class="rubric">${esc(L.name)} · ${i+1} von ${L.rows.length}</div><h2 class="oname">${nm}${r.miss?` <span class="obadge">fehlt</span>`:""}</h2></div>
       <button class="ib onav" id="on" ${i<L.rows.length-1?"":"disabled"} aria-label="Nächste">›</button><button class="ib" id="ox" aria-label="Schließen">✕</button></div>
+     ${r.miss?`<div style="background:var(--bg2);border-left:3px solid var(--faint);padding:8px 12px;font-size:13px">Arbeit fehlt – zählt nicht in Ø, Verteilung und Zähler. Sobald sie vorliegt, einfach Punkte eintragen.</div>`:""}
      <div class="otiles">${tile("Punkte",c.sum==null?"–":kf(c.sum),`von ${kf(L.max)}`)}${tile(pf?"Note Einzel":L.type==="deutsch"&&L.abz!==false?"Note":"Note",fg(c.note,L.schulart)||"–",nextUp(C.lim,c.sum,L.schulart),"hon"+(kFail(c.note,L.schulart,L.tie)?" bad":""))}
       ${L.type==="deutsch"&&L.abz!==false?tile("Note final",fg(c.fin,L.schulart)||"–",r.abz!=null?`Abzug ${kf(r.abz)}`:"Abzug fehlt","pet"+(kFail(c.fin,L.schulart,L.tie)?" bad":"")):""}
       ${pf?tile("Note gesamt",fg(c.noteG,L.schulartG)||"–",c.tot!=null?`${kf(c.tot)} von ${kf(L.maxG)} P. · ${nextUp(C.limG,c.tot,L.schulartG)}`:"KuK-Punkte fehlen","pet"+(kFail(c.noteG,L.schulartG,L.tie)?" bad":"")):""}
@@ -2012,7 +2183,7 @@ function openKOne(L,i0){
      <div class="row" style="justify-content:space-between"><span class="note">← → blättern</span><span class="row"><button class="btn" id="opr">${I.print}Einzelblatt drucken</button><button class="btn pri" id="ox2">Fertig</button></span></div></div>`;
     const q=x=>d.querySelector(x);q("#ox").onclick=q("#ox2").onclick=()=>d.close();
     q("#op").onclick=()=>{i--;draw()};q("#on").onclick=()=>{i++;draw()};
-    q("#opr").onclick=()=>{const L1={...L,rows:[L.rows[i]],sus:1,name:L.name+" · "+((r.v||"")+" "+(r.k||"")).trim()};$("#print").innerHTML=`<style>@page{size:A4 portrait;margin:12mm}</style>`+kPrintHTML(L1,{key:true,dist:false,bem:false,sig:false,alle:true});setTimeout(()=>window.print(),50)};
+    q("#opr").onclick=()=>{const L1={...L,rows:[L.rows[i]],sus:1,name:L.name+" · "+((r.v||"")+" "+(r.k||"")).trim()};$("#print").innerHTML=`<style>@page{size:A4 portrait;margin:12mm}</style>`+kPrintHTML(L1,{key:true,dist:false,bem:false,sig:false,alle:true});doPrint()};
   };
   d.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key==="ArrowLeft"&&i>0){i--;draw()}if(e.key==="ArrowRight"&&i<L.rows.length-1){i++;draw()}});
   draw();
@@ -2025,7 +2196,7 @@ function openStats(c){
   let col=view.statCol&&cols.some(x=>x[0]===view.statCol)?view.statCol:"fin",all=false;
   const val=(st,r,k)=>k==="fin"?(jahr?r.fj:r.f2):k==="ten"?r.f1:k==="oj"?r.oj:st.g[k];
   const bin=v=>s.system==="NP"?(v>=13?1:v>=10?2:v>=7?3:v>=4?4:v>=1?5:6):Math.max(1,Math.min(6,Math.round(v+1e-9)));
-  const d=dialog(`<div id="stbox"></div>`,()=>{});d.classList.add("onedlg");
+  const d=dialog(`<div id="stbox"></div>`,()=>{});d.classList.add("onedlg");privacy(d);
   const draw=()=>{
     const rs=c.students.map(st=>({st,r:calc(st,s)})),vals=rs.map(({st,r})=>val(st,r,col)).filter(num);
     const dist=[1,2,3,4,5,6].map(g=>vals.filter(v=>bin(v)===g).length),mx=Math.max(1,...dist);
@@ -2048,28 +2219,48 @@ function openStats(c){
     q("#scol").onchange=()=>{col=view.statCol=q("#scol").value;draw()};q("#sall").onchange=()=>{all=q("#sall").checked;draw()};
     q("#spr").onclick=()=>{const dt=new Date().toLocaleDateString("de-DE");
       $("#print").innerHTML=`<style>@page{size:A4 portrait;margin:14mm}</style><section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">GEFÄHRDUNGSLISTE · SCHULJAHR ${esc(Y().name)}</div><h3>${all?"Alle Klassen":esc(c.name+" "+c.fach)}</h3></div><div class="pm">${esc(DB.teacher||"")}<br>Schwelle Ø ${npC?"unter "+riskCfg().np+" NP":"ab "+fmtG(riskCfg().noten)}<br>Stand ${dt}</div></div>
-      <table><thead><tr><th>Nr.</th><th class="l">Name</th>${all?`<th class="l">Klasse</th>`:""}<th>Ø Jahr</th><th class="l">Bemerkung</th></tr></thead><tbody>${riskList.map((x,j)=>`<tr><td>${j+1}</td><td class="l"><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td>${all?`<td class="l">${esc(x.k.name)} ${esc(x.k.fach)}</td>`:""}<td class="b">${fmt2(x.v)}</td><td class="l bem">${esc(x.st.bem)}</td></tr>`).join("")||`<tr><td colspan="5" class="l">Niemand gefährdet.</td></tr>`}</tbody></table></section>`;setTimeout(()=>window.print(),50)};
+      <table><thead><tr><th>Nr.</th><th class="l">Name</th>${all?`<th class="l">Klasse</th>`:""}<th>Ø Jahr</th><th class="l">Bemerkung</th></tr></thead><tbody>${riskList.map((x,j)=>`<tr><td>${j+1}</td><td class="l"><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td>${all?`<td class="l">${esc(x.k.name)} ${esc(x.k.fach)}</td>`:""}<td class="b">${fmt2(x.v)}</td><td class="l bem">${esc(x.st.bem)}</td></tr>`).join("")||`<tr><td colspan="5" class="l">Niemand gefährdet.</td></tr>`}</tbody></table></section>`;doPrint()};
   };
   draw();
 }
 /* ================== Nachschreiber ================== */
 function openMissing(c){
-  let all=false;const d=dialog(`<div id="msbox"></div>`,()=>{});
+  let all=false;const d=dialog(`<div id="msbox"></div>`,()=>{});d.classList.add("wide");
   const draw=()=>{
-    const ks=all?Y().classes:[c],rows=[];
-    ks.forEach(k=>k.students.forEach(st=>Object.keys(st.miss||{}).forEach(key=>{if(missOpen(st,key))rows.push({k,st,key,m:st.miss[key]})})));
-    rows.sort((a,b)=>(a.m.d||"9").localeCompare(b.m.d||"9")||a.st.n.localeCompare(b.st.n,"de"));
-    d.querySelector("#msbox").innerHTML=`<div class="dlg"><div class="ohead"><div style="flex:1"><div class="rubric">Nachschreiber · ${all?"alle Klassen":esc(c.name+" "+c.fach)}</div><h2 style="margin:0">${rows.length} offen</h2></div><button class="ib" id="mx" aria-label="Schließen">✕</button></div>
-     <p class="note" style="margin:0">Im Notenbuch „f“ in eine Zelle tippen = fehlt. Sobald dort eine Note steht, ist der Eintrag erledigt.</p>
+    const ks=all?Y().classes:[c],{ka,te}=missRows(ks);
+    const lab=x=>{const t=KEYS(x.k.set,+x.key[0]).find(k=>k.k===x.key.slice(1));return `${t?t.l:x.key.slice(1)} · ${x.key[0]}. HJ`};
+    const today=new Date().toLocaleDateString("sv");
+    // Klassenarbeiten gruppiert nach Leistung
+    const groups=[];ka.forEach(x=>{const g=(all?x.k.name+" · ":"")+lab(x);let G=groups.find(y=>y.g===g);if(!G)groups.push(G={g,rows:[],ord:(all?x.k.name:"")+x.key[0]+(x.key.includes("ka")?"0":"1")+x.key});G.rows.push(x)});
+    groups.sort((a,b)=>a.ord.localeCompare(b.ord,"de",{numeric:true}));groups.forEach(G=>G.rows.sort((a,b)=>a.st.n.localeCompare(b.st.n,"de")));
+    const tgroups=[];te.forEach(x=>{const g=(all?x.k.name+" · ":"")+x.h+". HJ";let G=tgroups.find(y=>y.g===g);if(!G)tgroups.push(G={g,k:x.k,h:x.h,rows:[]});G.rows.push(x)});
+    tgroups.sort((a,b)=>a.g.localeCompare(b.g,"de",{numeric:true}));tgroups.forEach(G=>G.rows.sort((a,b)=>a.st.n.localeCompare(b.st.n,"de")));
+    let j=0;const R=[];
+    const kaHTML=groups.map(G=>`<div class="msg"><div class="msgh">${esc(G.g)}<span>${G.rows.length}</span></div><table class="mst"><tbody>${G.rows.map(x=>{R[j]=x;const late=x.m.d&&x.m.d<today;
+      return `<tr><td><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td><td class="note">fehlt seit ${new Date(x.m.at).toLocaleDateString("de-DE")}</td><td><label class="msd">Nachtermin <input type="date" data-md="${j}" value="${x.m.d||""}" style="${late?"border-color:var(--red)":""}"></label></td><td><button class="btn ghost" data-mo="${j++}" style="padding:3px 6px">ohne Note erledigt</button></td></tr>`}).join("")}</tbody></table></div>`).join("");
+    const T3=(k,h)=>(k.t3d||{})[h]||"";
+    const teHTML=tgroups.map(G=>`<div class="msg"><div class="msgh">${esc(G.g)} · Pflicht bei Test 3<span>${G.rows.length}</span><label class="msd" style="margin-left:auto">Termin Test 3 <input type="date" data-t3="${G.k.id}|${G.h}" value="${T3(G.k,G.h)}"></label></div><table class="mst"><tbody>${G.rows.map(x=>{R[j]=x;
+      return `<tr><td><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td><td>fehlt bei ${x.miss.map(m=>"Test "+m.slice(-1)).join(" und ")||"–"}</td><td class="note">${x.done} von 3 Tests mit Note</td><td><button class="btn ghost" data-to="${j++}" style="padding:3px 6px">ohne Note erledigt</button></td></tr>`}).join("")}</tbody></table></div>`).join("");
+    const n=ka.length+te.length;
+    d.querySelector("#msbox").innerHTML=`<div class="dlg"><div class="ohead"><div style="flex:1"><div class="rubric">Nachschreiber · ${all?"alle Klassen":esc(c.name+" "+c.fach)}</div><h2 style="margin:0">${n} offen</h2></div><button class="ib" id="mx" aria-label="Schließen">✕</button></div>
+     <p class="note" style="margin:0">Im Notenbuch „f“ in eine Zelle tippen = fehlt. Sobald dort eine Note steht, ist der Eintrag erledigt. Tests: Wer bei Test 1 oder 2 fehlt, muss zu Test 3 – sobald 2 von 3 Tests eine Note haben, fällt die Person heraus.</p>
      <label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="mall" ${all?"checked":""}> alle Klassen ${esc(Y().name)}</label>
-     ${rows.length?`<div class="prev" style="max-height:380px"><table style="width:100%"><thead><tr><th style="text-align:left">Name</th>${all?`<th style="text-align:left">Klasse</th>`:""}<th style="text-align:left">Leistung</th><th style="text-align:left">fehlt seit</th><th style="text-align:left">Nachtermin</th><th></th></tr></thead><tbody>${rows.map((x,j)=>{const t=KEYS(x.k.set,+x.key[0]).find(k=>k.k===x.key.slice(1));const late=x.m.d&&x.m.d<new Date().toLocaleDateString("sv");
-       return `<tr><td><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td>${all?`<td>${esc(x.k.name)}</td>`:""}<td>${t?t.l:x.key.slice(1)} · ${x.key[0]}. HJ</td><td class="note">${new Date(x.m.at).toLocaleDateString("de-DE")}</td><td><input type="date" data-md="${j}" value="${x.m.d||""}" style="${late?"border-color:var(--red)":""}"></td><td><button class="btn ghost" data-mo="${j}" style="padding:3px 6px">ohne Note erledigt</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty" style="padding:16px">Keine offenen Nachschreiber.</div>`}
-     <div class="row" style="justify-content:flex-end">${rows.length?`<button class="btn" id="mpr">${I.print}Liste drucken</button>`:""}<button class="btn pri" id="mx2">Fertig</button></div></div>`;
+     <div class="prev" style="max-height:min(60vh,560px);display:flex;flex-direction:column;gap:14px;padding:2px">
+      <div class="mss"><div class="rubric">Klassenarbeiten${ka.some(x=>!/ka/.test(x.key))?" und weitere Leistungen":""}<b>${ka.length}</b></div>${kaHTML||`<div class="note">Niemand muss eine Klassenarbeit nachschreiben.</div>`}</div>
+      ${ks.some(k=>k.set.tests)?`<div class="mss"><div class="rubric">Tests · Pflichttermin Test 3<b>${te.length}</b></div>${teHTML||`<div class="note">Alle haben Test 1 und 2 – niemand muss zu Test 3.</div>`}</div>`:""}
+     </div>
+     <div class="row" style="justify-content:flex-end">${n?`<button class="btn" id="mpr">${I.print}Liste drucken</button>`:""}<button class="btn pri" id="mx2">Fertig</button></div></div>`;
     const q=x=>d.querySelector(x);q("#mx").onclick=q("#mx2").onclick=()=>d.close();q("#mall").onchange=()=>{all=q("#mall").checked;draw()};
-    d.querySelectorAll("[data-md]").forEach(inp=>inp.onchange=()=>{if(RO())return;rows[+inp.dataset.md].m.d=inp.value;save();draw()});
-    d.querySelectorAll("[data-mo]").forEach(b=>b.onclick=async()=>{if(RO())return;const x=rows[+b.dataset.mo];if(!(await askYesNo("Eintrag entfernen?",`${esc(x.st.v)} ${esc(x.st.n)} schreibt diese Leistung nicht nach – der Eintrag „fehlt“ wird entfernt.`,"Ja, entfernen",false)))return;delete x.st.miss[x.key];save();draw()});
-    const pr=q("#mpr");if(pr)pr.onclick=()=>{$("#print").innerHTML=`<style>@page{size:A4 portrait;margin:14mm}</style><section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">NACHSCHREIBER · SCHULJAHR ${esc(Y().name)}</div><h3>${all?"Alle Klassen":esc(c.name+" "+c.fach)}</h3></div><div class="pm">${esc(DB.teacher||"")}<br>Stand ${new Date().toLocaleDateString("de-DE")}</div></div>
-      <table><thead><tr><th>Nr.</th><th class="l">Name</th>${all?`<th class="l">Klasse</th>`:""}<th class="l">Leistung</th><th class="l">fehlt seit</th><th class="l">Nachtermin</th></tr></thead><tbody>${rows.map((x,j)=>{const t=KEYS(x.k.set,+x.key[0]).find(k=>k.k===x.key.slice(1));return `<tr><td>${j+1}</td><td class="l"><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td>${all?`<td class="l">${esc(x.k.name)}</td>`:""}<td class="l">${t?t.l:x.key.slice(1)} · ${x.key[0]}. HJ</td><td class="l">${new Date(x.m.at).toLocaleDateString("de-DE")}</td><td class="l">${x.m.d?new Date(x.m.d).toLocaleDateString("de-DE"):""}</td></tr>`}).join("")}</tbody></table></section>`;setTimeout(()=>window.print(),50)};
+    d.querySelectorAll("[data-md]").forEach(inp=>inp.onchange=()=>{if(RO())return;R[+inp.dataset.md].m.d=inp.value;save();draw()});
+    d.querySelectorAll("[data-t3]").forEach(inp=>inp.onchange=()=>{if(RO())return;const [cid,h]=inp.dataset.t3.split("|"),k=Y().classes.find(x=>x.id===cid);k.t3d=k.t3d||{};k.t3d[h]=inp.value;save()});
+    d.querySelectorAll("[data-mo]").forEach(b=>b.onclick=async()=>{if(RO())return;const x=R[+b.dataset.mo];if(!(await askYesNo("Eintrag entfernen?",`${esc(x.st.v)} ${esc(x.st.n)} schreibt diese Leistung nicht nach – der Eintrag „fehlt“ wird entfernt.`,"Ja, entfernen",false)))return;delete x.st.miss[x.key];save();draw()});
+    d.querySelectorAll("[data-to]").forEach(b=>b.onclick=async()=>{if(RO())return;const x=R[+b.dataset.to];if(!(await askYesNo("Kein Nachschreiben?",`${esc(x.st.v)} ${esc(x.st.n)} muss im ${x.h}. Halbjahr nicht zu Test 3. Der Test-Schnitt rechnet mit den vorhandenen Tests.`,"Ja, entfernen",false)))return;[1,2,3].forEach(i=>{if(x.st.miss)delete x.st.miss[x.h+"t"+i]});save();draw()});
+    const pr=q("#mpr");if(pr)pr.onclick=()=>{
+      const tbl=(head,rows)=>`<table style="margin-bottom:10pt"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+      const kaP=groups.map(G=>`<div class="pr" style="margin:10pt 0 3pt">${esc(G.g)} · ${G.rows.length}</div>`+tbl(`<th>Nr.</th><th class="l">Name</th><th class="l">fehlt seit</th><th class="l">Nachtermin</th>`,G.rows.map((x,i)=>`<tr><td>${i+1}</td><td class="l"><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td><td class="l">${new Date(x.m.at).toLocaleDateString("de-DE")}</td><td class="l">${x.m.d?new Date(x.m.d).toLocaleDateString("de-DE"):""}</td></tr>`).join(""))).join("");
+      const teP=tgroups.map(G=>`<div class="pr" style="margin:10pt 0 3pt">${esc(G.g)} · Pflicht bei Test 3${T3(G.k,G.h)?" am "+new Date(T3(G.k,G.h)).toLocaleDateString("de-DE"):""} · ${G.rows.length}</div>`+tbl(`<th>Nr.</th><th class="l">Name</th><th class="l">fehlt bei</th><th class="l">anwesend</th>`,G.rows.map((x,i)=>`<tr><td>${i+1}</td><td class="l"><b>${esc(x.st.n)}</b>, ${esc(x.st.v)}</td><td class="l">${x.miss.map(m=>"Test "+m.slice(-1)).join(", ")}</td><td class="l" style="width:22mm"></td></tr>`).join(""))).join("");
+      $("#print").innerHTML=`<style>@page{size:A4 portrait;margin:14mm}</style><section class="pp"><div class="pl"></div><div class="ph"><div><div class="pr">NACHSCHREIBER · SCHULJAHR ${esc(Y().name)}</div><h3>${all?"Alle Klassen":esc(c.name+" "+c.fach)}</h3></div><div class="pm">${esc(DB.teacher||"")}<br>Stand ${new Date().toLocaleDateString("de-DE")}</div></div>
+      ${groups.length?`<h4 style="margin:6pt 0 0;font-size:11pt">Klassenarbeiten</h4>${kaP}`:""}${tgroups.length?`<h4 style="margin:10pt 0 0;font-size:11pt">Tests – Pflichttermin Test 3</h4>${teP}`:""}</section>`;doPrint()};
   };
   d.addEventListener("close",()=>{if(view.mode==="buch"&&cur())renderBook(cur())});
   draw();
@@ -2153,7 +2344,7 @@ function oBindTop(c){const q=x=>document.querySelector(x);
 function oSheet(c,u,sid,eid,date){
   const np=oNP(c);let cur=sid,edit=eid,base=null,mod="",d0=date||todayISO(),moreOpen=false,nt0="";
   const prevU=()=>{const us=ORAL(c).units;const i=us.indexOf(u);return us.slice(0,i).reverse().find(x=>x.closed)};
-  const d=dialog(`<div id="osbox"></div>`,()=>{});d.classList.add("osheet");
+  const d=dialog(`<div id="osbox"></div>`,()=>{});d.classList.add("osheet");privacy(d);
   const load=()=>{nt0="";const e=edit&&u.e.find(x=>x.id===edit);if(e){d0=e.d;if(np){base=e.v;mod=""}else{const b=Math.round(e.v),f=Math.round((e.v-Math.floor(e.v+1e-9))*100);if(f===75){base=Math.floor(e.v)+1;mod="+"}else if(f===25){base=Math.floor(e.v);mod="-"}else if(f===50){base=Math.floor(e.v);mod="5"}else{base=b;mod=""}}}else{base=null;mod=""}};
   const val=()=>base==null?null:np?base:base+(mod==="+"?-.25:mod==="-"?.25:mod==="5"?.5:0);
   const okMod=m=>!(base===1&&m==="+")&&!(base===6&&(m==="-"||m==="5"));
@@ -2213,7 +2404,7 @@ function oClose(c,u){
   const korr=KL().filter(L=>L.cls===c.id);
   const usedK=new Set(ORAL(c).units.filter(x=>x!==u&&x.sent&&x.sent.to==="buch").map(x=>x.sent.key));
   let to=u.sent?u.sent.to:"buch",key=u.sent&&u.sent.key||(mKeys.find(t=>+t[0][0]===hj&&!usedK.has(t[0])&&!c.students.some(s=>num(s.g[t[0]])))||mKeys.find(t=>+t[0][0]===hj&&!usedK.has(t[0]))||mKeys.find(t=>!usedK.has(t[0]))||mKeys[0]||[])[0],kid=u.sent&&u.sent.kid||(korr[0]&&korr[0].id);
-  const d=dialog(`<div id="ocbox"></div>`,()=>{});d.classList.add("onedlg");
+  const d=dialog(`<div id="ocbox"></div>`,()=>{});d.classList.add("onedlg");privacy(d);
   const draw=()=>{
     const rows=c.students.map(st=>{const E=oEntries(u,st.id),a=avg(E.map(x=>x.v));return {st,E,a}});
     d.querySelector("#ocbox").innerHTML=`<div class="dlg">
@@ -2319,7 +2510,7 @@ function oPrintDlg(c){
     const chosen=()=>us.filter(u=>sel.has(u.id));
     q("#pgo").onclick=()=>{const L=chosen();if(!L.length)return toast("Keine Einheit gewählt");const html=oPrintHTML(c,L,q("#pe").checked);
       const m=measureHTML(html,"hoch"),orient=m.scale<0.9?"quer":"hoch",m2=orient==="quer"?measureHTML(html,"quer"):m;
-      $("#print").innerHTML=`<style>@page{size:A4 ${orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+oPrintHTML(c,L,q("#pe").checked,m2.scale);d.close();setTimeout(()=>window.print(),60)};
+      $("#print").innerHTML=`<style>@page{size:A4 ${orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+oPrintHTML(c,L,q("#pe").checked,m2.scale);d.close();doPrint()};
     q("#pxl").onclick=()=>{const L=chosen();if(!L.length)return toast("Keine Einheit gewählt");oExcel(c,L)};
   });
 }
@@ -2439,6 +2630,10 @@ function lostGrades(c,ns){const keys=[],cols=[];let n=0;
   return {keys,cols,n}}
 
 function openAppSettings(){
+  if(LIGHT)return dialog(`<h2>Einstellungen</h2><label>Kürzel auf Ausdrucken<input type="text" id="lt" value="${esc(DB.teacher||"")}" placeholder="z. B. Wil – EvBS"></label>
+    <p class="note" style="margin:0">Kürzel, Timer-Einstellungen und Hell/Dunkel merkt sich dieses Gerät.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="lx">Abbrechen</button><button class="btn pri" id="lok">Speichern</button></div>`,d=>{d.classList.add("narrow");
+    d.querySelector("#lx").onclick=()=>d.close();d.querySelector("#lok").onclick=()=>{DB.teacher=d.querySelector("#lt").value.trim();lightPersist();d.close();toast("Gespeichert")}});
   const l=lockCfg();
   dialog(`<h2>App-Einstellungen</h2>
   <div class="grid2">
@@ -2456,7 +2651,7 @@ function openAppSettings(){
     const sync=()=>{d.querySelector("#lm").disabled=d.querySelector("#lo").value==="0"};sync();d.querySelector("#lo").onchange=sync;
     d.querySelector("#biob").onclick=()=>{if(DEMO)return toast("In der Demo nicht verfügbar");d.close();openBio()};
     if(!bioData())bioAvailable().then(ok=>{const st=d.querySelector("#biost");if(!st)return;if(DEMO){st.textContent="in der Demo nicht verfügbar";return}
-      if(!ok){st.textContent="auf diesem Gerät oder in diesem Browser nicht verfügbar";d.querySelector("#biob").disabled=true}else st.textContent="Gesicht oder Fingerabdruck statt Passwort"});
+      if(!ok){st.textContent=window.PublicKeyCredential?"Gerät meldet keine Biometrie – Einrichten trotzdem möglich, sonst siehe Diagnose":"in diesem Browser nicht verfügbar";d.querySelector("#biob").disabled=!window.PublicKeyCredential}else st.textContent="Gesicht oder Fingerabdruck statt Passwort"});
     d.querySelector("#lx").onclick=()=>d.close();
     d.querySelector("#lok").onclick=()=>{DB.lock={on:d.querySelector("#lo").value==="1",min:+d.querySelector("#lm").value};
       Y().name=d.querySelector("#ly").value.trim()||Y().name;DB.teacher=d.querySelector("#lt").value.trim();DB.remind=+d.querySelector("#lr").value;const rk=d.querySelector("#rk").value;DB.risk={on:rk!=="off",noten:rk==="off"?riskCfg().noten:+rk,np:+d.querySelector("#rkn").value};save();bumpLock();d.close();render();
@@ -2635,7 +2830,7 @@ function openExport(c){
     opts();
     d.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tpl=b.dataset.t;fmt=FMTDEF[tpl]||"hoch";d.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));opts()});
     d.querySelector("#ex").onclick=()=>d.close();
-    d.querySelector("#pdf").onclick=()=>{const o=getO();buildPrint(c,tpl,o,fmt);setTimeout(()=>window.print(),50)};
+    d.querySelector("#pdf").onclick=()=>{const o=getO();buildPrint(c,tpl,o,fmt);doPrint()};
     d.querySelector("#xl").onclick=()=>exportXlsx(c);
   });
 }
@@ -2664,8 +2859,10 @@ function printHTML(c,tpl,o){
        <div style="flex:1;background:#3E5C5A;color:#fff;padding:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="font-size:8pt;font-weight:600;letter-spacing:.14em">${jahr?"ZEUGNIS":"NOTE 2. HJ"}</div><div style="font-size:20pt;font-weight:700">${fmtG(fin)}${s.system==="Dezimal"&&jahr?` <span style="font-size:11pt">(${fmtG(r.zjHalf)})</span>`:""}</div></div>
       </div>
       <div style="display:flex;gap:16pt">${o.einzel?`<div style="flex:1">${part(1)}</div><div style="flex:1">${part(2)}</div>`:""}</div>
-      ${st.bem&&o.bem!==false?`<div style="margin-top:12pt;background:#FBF6EA;padding:8pt;font-size:9.5pt"><b>Bemerkung:</b> ${esc(st.bem)}</div>`:""}
-      <div style="margin-top:16pt" class="pr">GESPRÄCHSNOTIZEN</div>${'<div style="height:20pt;border-bottom:.75pt solid #C9D0CF"></div>'.repeat(8)}
+      <div style="margin-top:10pt;break-inside:avoid"><div class="pr">NOTENVERLAUF <span style="letter-spacing:0;font-weight:400;color:#5E6766">· ● Klassenarbeit ○ mündlich · gestrichelt: laufender Schnitt</span></div>${sparkSVG(gradePts(s,st),s.system,700,105,true)}</div>
+      <div style="margin-top:8pt;break-inside:avoid"><div class="pr" style="margin-bottom:3pt">WAS WIRD NOCH GEBRAUCHT?</div>${needTable(c,st)}</div>
+      ${st.bem&&o.bem!==false?`<div style="margin-top:10pt;background:#FBF6EA;padding:8pt;font-size:9.5pt"><b>Bemerkung:</b> ${esc(st.bem)}</div>`:""}
+      <div style="margin-top:12pt" class="pr">GESPRÄCHSNOTIZEN</div>${'<div style="height:18pt;border-bottom:.75pt solid #C9D0CF"></div>'.repeat(4)}
       ${o.sig?`<div class="foot"><div class="sig">Datum, Unterschrift Lehrkraft</div><div class="sig">Kenntnisnahme Erziehungsberechtigte</div></div>`:""}</section>`}).join("");
   }else{
     let th=`<th>Nr.</th><th class="l">Name</th>`;
@@ -2766,7 +2963,51 @@ async function addSheet(wb,c){
   }
   await ws.protect("",{formatColumns:true,formatRows:true,selectLockedCells:true,selectUnlockedCells:true});
 }
-function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* Datenschutz: Während Einzelansichten offen sind, ist der Hintergrund unscharf (auch wo ::backdrop-Filter fehlen, z. B. ältere iPads) */
+function privacy(d){document.body.classList.add("privacy");
+  d.addEventListener("close",()=>{setTimeout(()=>{if(!document.querySelector("dialog.onedlg[open],dialog.osheet[open]"))document.body.classList.remove("privacy")},0)})}
+/* ---------- Drucken und Dateien – auch am iPad/iPhone (Safari und Home-Bildschirm-App) ---------- */
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isStandalone=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+/* Druckansicht als eigene Seite: für die Home-Bildschirm-App am iPhone/iPad (dort ist window.print gesperrt) und als Notlösung */
+function printWindow(html){
+  const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  const doc=`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${location.href.replace(/[^/]*$/,"")}"><title>NotiQ – Druckansicht</title>
+<style>${css}</style><style>body{background:#e9ecec;margin:0}#print{display:block!important;background:#fff;max-width:210mm;margin:0 auto;padding:12mm}
+.pbar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#3E5C5A;color:#fff;padding:10px 16px;font:14px "IBM Plex Sans",system-ui,sans-serif}
+.pbar button{border:none;background:#E7B44F;color:#1E2524;font:600 14px "IBM Plex Sans",system-ui,sans-serif;border-radius:4px;padding:8px 14px}
+@media print{.pbar{display:none}body{background:#fff}#print{padding:0;max-width:none}}</style></head><body>
+<div class="pbar"><span>Druckansicht · über <b>Teilen → Drucken</b> drucken oder mit <b>„In Dateien sichern“</b> als PDF ablegen.</span><button onclick="window.print()">Drucken</button></div>
+<div id="print">${html}</div></body></html>`;
+  const url=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
+  const w=window.open(url,"_blank");
+  if(!w){location.href=url}
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
+/* Drucken direkt im Klick (ohne Verzögerung), damit iOS die Geste anerkennt */
+function doPrint(){
+  const html=$("#print").innerHTML;
+  if(isIOS()&&isStandalone()){printWindow(html);return}
+  try{window.print()}catch(e){printWindow(html)}
+}
+/* Datei speichern: am iPad/iPhone über das Teilen-Menü („In Dateien sichern“), sonst als Download */
+function download(blob,name){
+  const iosShare=isIOS()&&navigator.canShare&&typeof File==="function";
+  if(iosShare){const f=new File([blob],name,{type:blob.type||"application/octet-stream"});
+    if(navigator.canShare({files:[f]})){
+      const tryShare=()=>navigator.share({files:[f],title:name}).then(()=>toast("Gespeichert bzw. geteilt")).catch(e=>{if(e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError")return askShare();plainDownload(blob,name)});
+      const askShare=()=>dialog(`<h2>Datei ist fertig</h2><p style="margin:0;color:var(--mut)">„${esc(name)}“ – über das Teilen-Menü in „Dateien“ sichern, per Mail senden oder AirDrop.</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn" id="dsx">Abbrechen</button><button class="btn pri" id="dsg">${I.exp}Teilen / Sichern</button></div>`,d=>{d.classList.add("narrow");
+        d.querySelector("#dsx").onclick=()=>d.close();d.querySelector("#dsg").onclick=()=>{d.close();navigator.share({files:[f],title:name}).then(()=>toast("Gespeichert bzw. geteilt")).catch(e=>{if(e&&e.name!=="AbortError")plainDownload(blob,name)})}});
+      if(navigator.userActivation&&!navigator.userActivation.isActive)return askShare();
+      return tryShare();
+    }
+  }
+  plainDownload(blob,name);
+}
+function plainDownload(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},60000);
+  if(isIOS()&&isStandalone())toast("Falls nichts passiert: NotiQ in Safari öffnen und erneut speichern")}
 
 /* ================== Sicherung ================== */
 function openBackup(fromLock){
@@ -2778,14 +3019,15 @@ function openBackup(fromLock){
   <div class="rubric">Sicherungsdatei</div>`:`<p class="note" style="margin:0;line-height:1.5">Dieser Browser kann keine Datei dauerhaft verbinden (z. B. Safari, Firefox, iPad/iPhone). Mit „Sicherung teilen“ legst du sie über „In Dateien sichern“ in OneDrive ab.</p>`}
   <p style="margin:0;color:var(--mut);line-height:1.5">Die Sicherungsdatei ist mit deinem Passwort verschlüsselt – in der Cloud ist sie ohne Passwort unlesbar.</p>
   <div class="row">${fromLock?"":`<button class="btn ${fsSupported()?"":"pri"}" id="bs">${I.exp}${fsSupported()?"Sicherung herunterladen":"Sicherung teilen / sichern"}</button>`}
-  <label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung öffnen …<input type="file" id="bf" accept=".notiq,.notenwerk,application/json" hidden></label></div>
+  <label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung öffnen …<input type="file" id="bf" hidden></label></div>
   <div id="bpw"></div><div class="err" id="be"></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="bx">Schließen</button></div>`,d=>{
     d.querySelector("#bx").onclick=()=>d.close();
     const bs=d.querySelector("#bs");if(bs)bs.onclick=async()=>{if(DEMO){toast("In der Demo gibt es keine Sicherung");return}if(!fsSupported())return shareBackup();const s=await encryptObj(DB,KEY,SALT);download(new Blob([s],{type:"application/json"}),`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`);markBackup()};
     const on=(id,f)=>{const b=d.querySelector(id);if(b)b.onclick=()=>{if(DEMO)return toast("In der Demo nicht verfügbar");d.close();f()}};
     on("#fnew",()=>fileConnect(false));on("#fold",()=>fileConnect(true));on("#fallow",fileAllow);on("#fchk",()=>fileCheckNewer(true));on("#fdis",fileDisconnect);
-    d.querySelector("#bf").onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();
+    d.querySelector("#bf").onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();d.querySelector("#be").textContent="";
+      if(!isNotiqFile(txt)){d.querySelector("#bpw").innerHTML="";d.querySelector("#be").textContent=`„${f.name}“ ist keine NotiQ-Sicherung. Gesucht ist eine Datei wie NotiQ_2026-12-17.notiq (oder .json).`;e.target.value="";return}
       d.querySelector("#bpw").innerHTML=`<label>Passwort der Sicherung<input type="password" id="bp"></label><button class="btn pri" id="bo" style="margin-top:8px">Öffnen und übernehmen</button>`;
       d.querySelector("#bo").onclick=async()=>{try{const r=await decryptStr(txt,d.querySelector("#bp").value);
         if(!fromLock&&!confirm("Aktuelle Daten in diesem Browser durch die Sicherung ersetzen?"))return;
@@ -2800,6 +3042,7 @@ function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("notiq-fs",
 async function idbGet(k){const db=await idb();return new Promise(res=>{const t=db.transaction("h").objectStore("h").get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>res(null)})}
 async function idbSet(k,v){const db=await idb();return new Promise(res=>{const t=db.transaction("h","readwrite").objectStore("h");(v==null?t.delete(k):t.put(v,k)).onsuccess=()=>res()})}
 const markBackup=()=>ls.set("notiq.lastBackup",String(Date.now()));
+const isNotiqFile=txt=>{try{const o=JSON.parse(txt);return !!(o&&o.app==="NotiQ"&&o.data&&o.salt)}catch(e){return false}};
 let fileT=null;
 function fileWrite(str){if(!FS.h||!FS.perm||DEMO)return;clearTimeout(fileT);fileT=setTimeout(async()=>{try{const w=await FS.h.createWritable();await w.write(str);await w.close();FS.last=new Date();FS.err="";markBackup();renderStatus()}catch(e){FS.err="Speichern in die Datei fehlgeschlagen";FS.perm=false;renderStatus()}},1500)}
 async function decryptWithKey(str){const o=JSON.parse(str);if(!SALT||o.salt!==b64(SALT))return null;
@@ -2840,8 +3083,7 @@ async function fileConnect(existing){
 }
 async function fileDisconnect(){await idbSet("main",null);FS.h=null;FS.perm=false;FS.name="";FS.last=null;renderStatus();render();toast("Dateiverbindung getrennt")}
 async function shareBackup(){const s=await encryptObj(DB,KEY,SALT),name=`NotiQ_${new Date().toLocaleDateString("sv")}.notiq`;
-  try{const f=new File([s],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});markBackup();toast("Sicherung geteilt");return}}catch(e){if(e&&e.name==="AbortError")return}
-  download(new Blob([s],{type:"application/json"}),name);markBackup();toast("Sicherung heruntergeladen")}
+  download(new Blob([s],{type:"application/json"}),name);markBackup();if(!isIOS())toast("Sicherung heruntergeladen")}
 
 /* ---------- Erinnerung zum Sichern ---------- */
 const remindMin=()=>DB&&DB.remind!==undefined?DB.remind:60;
@@ -2912,7 +3154,7 @@ function renderExport(){
   const chosen=()=>cls.filter(c=>XS.sel.has(c.id));
   $("#xp").onclick=()=>{const l=chosen();if(!l.length)return toast("Keine Klasse ausgewählt");
     const P=plan();
-    $("#print").innerHTML=`<style>@page{size:A4 ${P&&P.orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+l.map(c=>printHTML(c,XS.tpl,{...XS.o,_zoom:P?P.ms[c.id].scale:1})).join("");setTimeout(()=>window.print(),50)};
+    $("#print").innerHTML=`<style>@page{size:A4 ${P&&P.orient==="quer"?"landscape":"portrait"};margin:12mm}</style>`+l.map(c=>printHTML(c,XS.tpl,{...XS.o,_zoom:P?P.ms[c.id].scale:1})).join("");doPrint()};
   $("#xx").onclick=async()=>{const l=chosen();if(!l.length)return toast("Keine Klasse ausgewählt");if(!window.ExcelJS)return toast("Excel-Modul lädt noch …");
     const wb=new ExcelJS.Workbook();wb.creator="NotiQ";for(const c of l)await addSheet(wb,c);
     const buf=await wb.xlsx.writeBuffer();download(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),`NotiQ_${y.name.replace(/\W+/g,"-")}_${l.length}_Klassen.xlsx`)};
@@ -3130,8 +3372,8 @@ function demo(c){
 }
 
 /* ================== Start ================== */
-renderLock();
-if(location.hash==="#demo")startDemo();
+if(LIGHT)startLight();else{renderLock();
+if(location.hash==="#demo")startDemo();}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
