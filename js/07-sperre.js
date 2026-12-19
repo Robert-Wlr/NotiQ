@@ -16,8 +16,10 @@ function renderLock(){
   ${exists&&bioData()?`<button class="btn" id="bioGo" style="justify-content:center;padding:10px;border-color:var(--pet);color:var(--pet);font-weight:600">${I.face}Mit ${bioLabel()} entsperren</button>`:""}
   ${exists?`<details class="lother"><summary>Anderes Notenbuch laden</summary>
     <div class="lotherin"><p class="note" style="margin:0">Ersetzt den Stand auf diesem Gerät durch ein anderes Notenbuch.</p>
-    ${obCard("obCloud",I.cloud,"Cloud-Datei einbinden",fsSupported()?"Die .notiq-Datei im OneDrive-, Google-Drive- oder Dropbox-Ordner.":"Geht in diesem Browser nicht (z. B. iPad, Safari) – nimm „Sicherung einlesen“.",false,!fsSupported())}
-    ${obCard("obFile",I.exp,"Sicherung einlesen","Eine .notiq-Datei, z. B. aus Dateien, Downloads oder OneDrive.")}${cloudCards()}</div></details>
+    ${cloudCards()}
+    ${obCard("obCloud",I.cloud,"Cloud-Datei einbinden",fsSupported()?"Praktisch ohne Mobilgeräte: speichert am Computer in eine Datei im OneDrive-, Dropbox- oder Google-Drive-Ordner.":"Nur am Computer mit Chrome oder Edge – auf diesem Gerät nicht möglich.",false,!fsSupported())}
+    ${obCard("obFile",I.exp,"Sicherung einlesen","Eine .notiq-Datei einmalig öffnen – danach wird nur auf diesem Gerät gespeichert.")}
+    ${cloudDiffHTML()}</div></details>
   <div class="lfoot"><button class="btn ghost" id="demoGo">Demo ansehen</button><a data-about href="${CFG.ueberSeite}" class="btn ghost">Was ist ${NAME}?</a>
     <span class="lrm"><button class="btn ghost" id="reset">Von diesem Gerät entfernen</button><span class="linfo" tabindex="0" title="Löscht ${NAME} nur auf diesem Gerät. Cloud-Datei, Sicherungen und andere Geräte bleiben unberührt.">i</span></span></div>`
   :`<button class="btn ghost" id="obBack" style="padding-left:0;color:var(--mut)">← zurück zur Auswahl</button>`}
@@ -81,9 +83,10 @@ function renderOnboard(){
    ${obCard("obNew",I.plus,"Neues Notenbuch anlegen","Passwort festlegen, Klassen anlegen, loslegen.",true)}
    <button class="btn ghost obsmall" id="obDemo">Erst mal ansehen – Demo mit Musterdaten ›</button></div>
   <div class="obgrp"><div class="rubric">Schon in Benutzung</div>
-   ${obCard("obCloud",I.cloud,"Cloud-Datei einbinden",fsOk?`Die .notiq-Datei in deinem OneDrive-, Google-Drive- oder Dropbox-Ordner. ${NAME} speichert ab jetzt automatisch hinein.`:"Geht in diesem Browser nicht (z. B. iPad, iPhone, Safari, Firefox). Nimm „Sicherung einlesen“ – über Dateien kommst du auch an OneDrive.",false,!fsOk)}
    ${cloudCards()}
-   ${obCard("obFile",I.exp,"Sicherung einlesen","Eine .notiq-Sicherung einmalig öffnen, z. B. aus Dateien, Downloads oder OneDrive.")}
+   ${obCard("obCloud",I.cloud,"Cloud-Datei einbinden",fsOk?`Praktisch ohne Mobilgeräte: ${NAME} speichert am Computer automatisch in eine Datei in deinem OneDrive-, Dropbox- oder Google-Drive-Ordner.`:"Nur am Computer mit Chrome oder Edge – auf diesem Gerät nicht möglich.",false,!fsOk)}
+   ${obCard("obFile",I.exp,"Sicherung einlesen","Eine .notiq-Sicherung einmalig öffnen – danach wird nur auf diesem Gerät gespeichert.")}
+   ${cloudDiffHTML()}
    <div class="err" id="oberr"></div></div>
   <p class="note" style="margin:0;text-align:center"><a data-about href="${CFG.ueberSeite}" style="color:var(--pet);font-weight:600">Was ist ${NAME}?</a></p>
   </div></div></div>`;
@@ -111,7 +114,9 @@ function timerHint(){const t=T();if(!BEREICH.timer||!t||!t.cur||t.cur.run||docum
   el.innerHTML=`<div class="rubric">Korrektur-Timer</div><div>Timer wurde beim Sperren angehalten – fortsetzen?</div><div class="note">Stand: ${fmtMS(t.min*60-tNow())} übrig · Arbeit ${Math.min(t.total,t.done+1)} von ${t.total}</div>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="thl">Später</button><button class="btn pri" id="thy">Fortsetzen</button></div>`;document.body.appendChild(el);
   el.querySelector("#thl").onclick=()=>el.remove();el.querySelector("#thy").onclick=()=>{el.remove();if(!T().on)openTimer();timerAct("resume")}}
-function lock(auto){clearTimeout(saveT);if(DB&&!DEMO)timerOnLock(auto===true?"auto":auto==="logout"?"logout":"manual");if(KEY&&DB&&!DEMO){const k=KEY,sa=SALT,db=DB;encryptObj(db,k,sa).then(s=>{ls.set(STORE,s);if(typeof fileWrite==="function")fileWrite(s);if(typeof cloudPush==="function")cloudPush(s)})}
+function lock(auto){const pend=SAVE_PENDING;clearTimeout(saveT);SAVE_PENDING=false;if(DB&&!DEMO)timerOnLock(auto===true?"auto":auto==="logout"?"logout":"manual");if(KEY&&DB&&!DEMO){const k=KEY,sa=SALT,db=DB;encryptObj(db,k,sa).then(s=>{ls.set(STORE,s);if(pend)ls.set(`${KENNUNG}.savedAt`,String(Date.now()));if(typeof fileWrite==="function")fileWrite(s);
+    /* in die Cloud nur, wenn wirklich etwas offen ist – sonst entstünde ohne Änderung ein neuer Stand */
+    if(typeof cloudOn==="function"&&cloudOn()&&(pend||C.st.dirty))cloudPush(s)})}
   document.querySelectorAll("dialog").forEach(d=>{try{d.close()}catch(e){}d.remove()});["ksync","thint","kremind","msheet"].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});
   unmountTimer();KEY=null;DB=null;DEMO=false;renderLock()}
 /* Sperre nach Nichtnutzung: jede Bewegung, jeder Klick, jedes Tippen oder Scrollen setzt die Zeit zurück */

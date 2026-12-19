@@ -19,6 +19,13 @@
 > Die Vorstellungsseite mit allen Funktionen findest du unter **`about.html`** – auf GitHub Pages z. B. `https://<dein-name>.github.io/NotiQ/about.html`.
 
 
+## Neu in Version 22 – weniger Rückfragen, klarere Auswahl
+
+- Mit Dropbox oder Google Drive zählt für alle Speicher-Hinweise nur noch, ob die Änderungen dort angekommen sind. Erinnerungen und Rückfragen beim Sperren/Abmelden erscheinen nur, wenn wirklich etwas nicht hochgeladen werden konnte.
+- Sperren ohne Änderung erzeugt keinen neuen Stand in der Cloud mehr (vermeidet unnötige Rückfragen auf anderen Geräten).
+- Einstieg nach Komfort geordnet: Dropbox („am bequemsten“), Google Drive, Cloud-Datei, Sicherung – mit aufklappbarem „Was ist der Unterschied?“.
+- About-Seite: Cloud-Nutzung kurz zusammengefasst.
+
 ## Neu in Version 20 – Google Drive
 
 - Google Drive steht neben Dropbox zur Auswahl (`cloud.google.clientId` in `config.js`). Die Datei `NotiQ.notiq` liegt sichtbar in „Meine Ablage“; NotiQ sieht nur Dateien, die es selbst angelegt hat (Bereich `drive.file`).

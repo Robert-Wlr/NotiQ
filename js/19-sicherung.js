@@ -91,17 +91,27 @@ async function shareBackup(){const s=await encryptObj(DB,KEY,SALT),name=`${DATEI
 /* ---------- Erinnerung zum Sichern ---------- */
 const remindMin=()=>DB&&DB.remind!==undefined?DB.remind:60;
 /* Gibt es Änderungen, die noch nirgends außerhalb des Geräts liegen (Cloud-Konto, Cloud-Datei, Sicherungsdatei)? */
-const unsynced=()=>SAVE_PENDING||(+ls.get(`${KENNUNG}.savedAt`)||0)>(+ls.get(`${KENNUNG}.lastBackup`)||0)+3000;
+/* Mit Cloud-Konto zählt allein, ob dort alles angekommen ist – die lokale Sicherungszeit spielt dann keine Rolle */
+const unsynced=()=>{if(SAVE_PENDING)return true;
+  if(typeof cloudOn==="function"&&cloudOn())return !!C.st.dirty;
+  return (+ls.get(`${KENNUNG}.savedAt`)||0)>(+ls.get(`${KENNUNG}.lastBackup`)||0)+3000};
+const cloudLabel=()=>typeof cloudOn==="function"&&cloudOn()?cloudName():"";
 /* noch wartende Cloud-Speicherung sofort ausführen */
 async function flushCloud(){if(typeof cloudOn!=="function"||!cloudOn()||DEMO)return;
   if(SAVE_PENDING){clearTimeout(saveT);SAVE_PENDING=false;const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);ls.set(`${KENNUNG}.savedAt`,String(Date.now()));C.st.dirty=true;cloudSave()}
   if(C.st.dirty&&C.st.at&&Date.now()<C.st.exp||C.st.dirty&&C.st.rt){clearTimeout(C.pushT);await cloudPushNow(ls.get(STORE))}
   else if(C.st.dirty&&C.st.p==="google"){C.needLogin=true;C.err="Google Drive: Anmeldung abgelaufen";renderStatus()}}
-const backupDue=()=>{const m=remindMin();if(!m||DEMO||!KEY)return false;const last=+ls.get(`${KENNUNG}.lastBackup`)||0;return unsynced()&&Date.now()-last>m*60000};
+const backupDue=()=>{const m=remindMin();if(!m||DEMO||!KEY)return false;
+  /* Cloud-Konto: erinnern nur, wenn Änderungen seit über m Minuten nicht hochgeladen werden konnten */
+  if(cloudLabel())return !!C.st.dirty&&Date.now()-(C.st.last||+ls.get(`${KENNUNG}.lastBackup`)||0)>m*60000;
+  /* eingebundene Cloud-Datei am Computer: speichert selbst, solange sie erreichbar ist */
+  if(FS.h&&FS.perm&&!FS.err)return false;
+  const last=+ls.get(`${KENNUNG}.lastBackup`)||0;return unsynced()&&Date.now()-last>m*60000};
 let remindSnooze=0;
 setInterval(()=>{if(!KEY||DEMO||!backupDue()||Date.now()<remindSnooze||document.getElementById("kremind"))return;
   const el=document.createElement("div");el.id="kremind";el.className="ksync";el.style.borderTopColor="var(--pet)";
-  const last=+ls.get(`${KENNUNG}.lastBackup`);el.innerHTML=`<div class="rubric">Sicherung</div><div>Seit <b>${last?Math.round((Date.now()-last)/60000)+" Minuten":"Beginn der Sitzung"}</b> nicht in der Cloud bzw. als Datei gesichert.</div>
+  const cl=cloudLabel(),last=cl?(C.st.last||+ls.get(`${KENNUNG}.lastBackup`)):+ls.get(`${KENNUNG}.lastBackup`);
+  el.innerHTML=`<div class="rubric">Sicherung</div><div>${cl?`Änderungen seit <b>${Math.round((Date.now()-last)/60000)} Minuten</b> nicht in ${cl} gespeichert.${C.err?` <b>${esc(C.err)}.</b>`:""} Auf diesem Gerät ist alles da.`:`Seit <b>${last?Math.round((Date.now()-last)/60000)+" Minuten":"Beginn der Sitzung"}</b> nicht in der Cloud bzw. als Datei gesichert.`}</div>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="krl">Später</button><button class="btn pri" id="krs">Jetzt sichern</button></div>`;document.body.appendChild(el);
   el.querySelector("#krl").onclick=()=>{remindSnooze=Date.now()+remindMin()*60000;el.remove()};
   el.querySelector("#krs").onclick=()=>{el.remove();quickBackup()};
@@ -111,7 +121,8 @@ async function quickBackup(){if(typeof cloudOn==="function"&&cloudOn()){return s
 async function requestLock(){
   await flushCloud();
   if(!backupDue()||FS.perm){lock();return}
-  dialog(`<h2>Vor dem Sperren sichern?</h2><p style="margin:0;color:var(--mut)">Deine Daten sind auf diesem Gerät gespeichert, aber seit über ${remindMin()} Minuten nicht in der Cloud bzw. als Sicherungsdatei.${typeof cloudOn==="function"&&cloudOn()&&C.err?`<br><b>${esc(C.err)}.</b>`:""}</p>
+  const cl=cloudLabel();
+  dialog(`<h2>Vor dem Sperren sichern?</h2><p style="margin:0;color:var(--mut)">${cl?`Deine letzten Änderungen sind auf diesem Gerät gespeichert, aber noch nicht in ${cl}.${C.err?`<br><b>${esc(C.err)}.</b>`:""}`:`Deine Daten sind auf diesem Gerät gespeichert, aber seit über ${remindMin()} Minuten nicht in der Cloud bzw. als Sicherungsdatei.`}</p>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="ql">Ohne Sicherung sperren</button><button class="btn pri" id="qs">Jetzt sichern</button></div>`,d=>{
     d.querySelector("#ql").onclick=()=>{d.close();lock()};d.querySelector("#qs").onclick=()=>{d.close();quickBackup()}});
 }

@@ -142,7 +142,7 @@ async function cloudSync(conflict){if(DEMO||LIGHT||!cloudOn()||!KEY||C.busy)retu
   let d;try{d=await cloudDownload()}catch(e){C.err=`${cloudName()} nicht erreichbar`;renderStatus();return}
   if(!d)return;
   let obj=null;try{obj=await cloudDecrypt(d.txt)}catch(e){obj=null}
-  const useRemote=async()=>{DB=obj;migrate();const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);C.st.rev=d.rev;C.st.dirty=false;C.st.last=Date.now();cloudSave();C.err="";render();renderStatus();toast(`Neuester Stand aus ${cloudName()} geladen`)};
+  const useRemote=async()=>{DB=obj;migrate();const s=await encryptObj(DB,KEY,SALT);ls.set(STORE,s);C.st.rev=d.rev;C.st.dirty=false;C.st.last=Date.now();cloudSave();markBackup();C.err="";render();renderStatus();toast(`Neuester Stand aus ${cloudName()} geladen`)};
   if(!obj){C.err=`Datei in ${cloudName()} hat ein anderes Passwort`;renderStatus();
     const ok=await askYesNo(`Anderes Passwort in ${cloudName()}`,`Die Datei „${esc(CLOUD_FILE)}“ in ${cloudName()} ist mit einem anderen Passwort verschlüsselt als dieses Notenbuch. Mit dem Stand dieses Geräts überschreiben?`,"Ja, überschreiben",true,"Nein, so lassen");
     if(ok){await cloudPushNow(ls.get(STORE),true)}return}
@@ -161,8 +161,17 @@ function cloudStatusHTML(){if(DEMO||LIGHT||!cloudLoad())return "";
   const t=C.busy?"speichert …":C.err?esc(C.err.replace(cloudName()+": ","").replace(cloudName()+" ","")):C.st.last?`gespeichert ${hm(new Date(C.st.last))}`:"verbunden";
   return `<span class="bks" style="color:${C.err?"var(--red)":"var(--pet)"}">${I.cloud}${cloudName()} · ${t}</span>${C.needLogin||/Anmeldung abgelaufen/.test(C.err)?`<button class="btn" id="crel" style="justify-content:center;font-size:12px;padding:5px 8px;background:var(--hon-l);border-color:var(--hon-b);color:var(--ink);font-weight:600">Neu anmelden</button>`:""}`}
 function cloudBindStatus(){const b=document.getElementById("crel");if(b)b.onclick=e=>{e.stopPropagation();cloudLogin(C.st.p,"relogin")}}
-const CLOUD_DESC={dropbox:"Anmelden, fertig. Gespeichert wird in „Apps/…“ deiner Dropbox.",google:"Anmelden mit dem Google-Konto. Gespeichert wird als „NotiQ.notiq“ in deiner Ablage.",onedrive:"Anmelden mit dem Microsoft-Konto. Gespeichert wird im App-Ordner deines OneDrive."};
-function cloudCards(){if(LIGHT)return "";return CLOUD_ORDER.filter(k=>PROV[k].key()).map(k=>[k,PROV[k]]).map(([k,P])=>`<button class="obc${P.key()?"":" off"}" data-cl="${k}" ${P.key()?"":'aria-disabled="true"'}><span class="obi">${I.cloud}</span><span><b>Mit ${P.name} verbinden</b><small>${CLOUD_DESC[k]}</small></span><span class="obarr">›</span></button>`).join("")}
+const CLOUD_DESC={dropbox:"Einmal anmelden – speichert auf Computer, iPad und Handy automatisch und holt überall den neuesten Stand.",
+  google:"Speichert ebenso auf allen Geräten automatisch. Google bittet gelegentlich um eine kurze neue Anmeldung.",
+  onedrive:"Speichert auf allen Geräten automatisch. Microsoft bittet täglich um eine kurze neue Anmeldung."};
+/* Erklärung zum Aufklappen: was bedeutet welche Variante für den Komfort? */
+function cloudDiffHTML(){const pv=CLOUD_ORDER.filter(k=>PROV[k].key()).map(k=>PROV[k].name).join(" / ");
+  return `<details class="obdiff"><summary>Was ist der Unterschied?</summary><div class="obdiffin">
+   ${pv?`<p><b>${pv}</b> – am bequemsten, wenn du mehrere Geräte nutzt. Du meldest dich beim Dienst an; ${NAME} speichert jede Änderung verschlüsselt dort und holt beim Öffnen automatisch den neuesten Stand. Funktioniert auf Computer, iPad und Handy.</p>`:""}
+   <p><b>Cloud-Datei einbinden</b> – praktisch, wenn du ${NAME} nur am Computer nutzt (Chrome oder Edge). ${NAME} speichert in eine Datei in deinem OneDrive-, Dropbox- oder Google-Drive-Ordner. Auf iPad und Handy geht das nicht.</p>
+   <p><b>Sicherung einlesen</b> – öffnet eine Sicherungsdatei einmalig. Danach speichert ${NAME} nur auf diesem Gerät, bis du eine neue Sicherung anlegst oder ein Konto verbindest.</p>
+   <p class="note" style="margin:0">In allen Fällen ist alles mit deinem Passwort verschlüsselt.</p></div></details>`}
+function cloudCards(){if(LIGHT)return "";const ks=CLOUD_ORDER.filter(k=>PROV[k].key());return ks.map(k=>[k,PROV[k]]).map(([k,P],i)=>`<button class="obc${i===0?" best":""}" data-cl="${k}" ${P.key()?"":'aria-disabled="true"'}><span class="obi">${I.cloud}</span><span><b>Mit ${P.name} verbinden${i===0?` <em class="obtag">am bequemsten</em>`:""}</b><small>${CLOUD_DESC[k]}</small></span><span class="obarr">›</span></button>`).join("")}
 function openCloud(){
   cloudLoad();
   dialog(`<h2>Cloud-Konto</h2>
