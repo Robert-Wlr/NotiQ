@@ -1,6 +1,6 @@
 // NotiQ – Service Worker: hält die App offline verfügbar. Daten liegen nie hier, sondern verschlüsselt im Browser-Speicher.
 // Alles wird zuerst aus dem Netz geholt (Updates kommen sofort an), offline aus dem Speicher.
-const CACHE = "notiq-v23";
+const CACHE = "notiq-v24";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html"])));
   // Konzentrationsklänge im Hintergrund vorladen, damit der Timer auch offline klingt
   caches.open(CACHE).then(c => c.addAll(["rain","fireplace","clock","birds","brown-noise"].map(n => `./sounds/${n}.mp3`))).catch(() => {}); self.skipWaiting(); });
