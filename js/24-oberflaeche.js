@@ -16,7 +16,7 @@ function uiBuch(c){const root=$("#content");
   if(!isMobile()){if(!UI.leiste)return;root.classList.add("ruhig");
     const t=root.querySelector(".head .tools"),ch=root.querySelector(".chips"),p=document.createElement("p");p.className="uz";p.textContent=[...ch.querySelectorAll(".chip")].slice(0,-1).map(x=>x.textContent).join(" · ");ch.replaceWith(p);
     const set=mkBtn(I.cog+"Einstellungen der Klasse",()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openSettings(c)});
-    t.insertBefore(menue("Klasse verwalten ▾",[$("#stud"),$("#paste"),$("#trans"),set,mkBtn(I.paste+"Klassen-Vorlagen",()=>openVorlagen("k"))]),$("#exp"));return}
+    t.insertBefore(menue("Klasse verwalten ▾",[$("#stud"),$("#ncopy"),$("#paste"),$("#trans"),set,mkBtn(I.paste+"Klassen-Vorlagen",()=>openVorlagen("k"))]),$("#exp"));return}
   if(UI.spalte&&c.students.length&&!RO()){const r=root.querySelector(".mhjrow"),b=mkBtn(I.plus+"Noten eintragen",()=>openSpalte(c),"pri breit");r.before(b)}}
 
 /* ---------- Korrektur: Liste und Editor ---------- */

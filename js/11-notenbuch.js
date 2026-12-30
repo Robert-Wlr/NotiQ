@@ -55,6 +55,7 @@ function renderBook(c){
     <button class="btn" id="miss">${I.flag}Nachschreiber${nMiss?` <span class="cnt">${nMiss}</span>`:""}</button>
     <button class="btn" id="paste">${I.paste}Aus Excel einfügen</button>
     <button class="btn" id="stud">${I.users}Schüler:innen</button>
+    <button class="btn" id="ncopy" title="Namensliste in die Zwischenablage – verschiedene Formate">${I.paste}Namen kopieren</button>
     <button class="btn" id="trans">${I.next}Ins nächste Schuljahr</button>
     ${s.tests?`<button class="btn" id="tt">${view.showTests?"Tests ausblenden":"Tests einblenden"}</button>`:""}
     <button class="btn pri" id="exp">${I.exp}Export</button>
@@ -68,6 +69,7 @@ function renderBook(c){
   document.querySelectorAll("[data-mhj]").forEach(b=>b.onclick=()=>{view.mhj=b.dataset.mhj;document.querySelectorAll("[data-mhj]").forEach(x=>x.classList.toggle("on",x===b));const t=document.querySelector("table.g");if(t)t.dataset.mhj=view.mhj});
   $("#paste").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openPaste(c)};
   $("#stud").onclick=()=>{if(RO())return toast("Archiv – erst Bearbeitung freigeben");openStudents(c)};
+  $("#ncopy").onclick=()=>openNameCopy(c.students,`${c.name} ${c.fach}`);
   $("#trans").onclick=()=>openTransfer(c);
   if($("#mone"))$("#mone").onclick=()=>$("#one").click();
   $("#one").onclick=()=>{if(c.students.length)openOne(c,view.oneSid&&c.students.some(x=>x.id===view.oneSid)?view.oneSid:c.students[0].id)};

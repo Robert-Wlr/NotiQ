@@ -426,12 +426,14 @@ function openKMore(L){
   dialog(`<h2>${esc(L.name)}</h2>
   <div class="grid2" style="grid-template-columns:1fr 1fr">
    ${LIGHT?`<button class="tpl" id="mxl"><b>Excel exportieren</b><span class="note">Werte als .xlsx – zum Weiterarbeiten in der eigenen Excel</span></button>`:`<button class="tpl" id="mcsv"><b>CSV exportieren</b><span class="note">Mit Excel-Formeln, im NotiQ-light-Format – lässt sich wieder importieren</span></button>`}
+   <button class="tpl" id="mnames"><b>Namen kopieren</b><span class="note">Namensliste in die Zwischenablage – verschiedene Formate</span></button>
    <button class="tpl" id="mdup"><b>Duplizieren</b><span class="note">Gleiche Einstellungen und Namen, ohne Punkte</span></button>
    <button class="tpl" id="mvor"><b>Als Vorlage speichern</b><span class="note">Einstellungen für künftige Korrekturen merken</span></button>
    <button class="tpl" id="mkey"><b>Notenschlüssel drucken</b><span class="note">Punktegrenzen dieser Arbeit, z. B. für die Rückgabe</span></button>
    <button class="tpl" id="mdel"><b style="color:var(--red)">Auswertung löschen</b><span class="note">Mit Sicherheitsfrage; Noten im Notenbuch bleiben</span></button>
   </div><div class="row" style="justify-content:flex-end"><button class="btn" id="mx">Schließen</button></div>`,d=>{
     const q=s=>d.querySelector(s);q("#mx").onclick=()=>d.close();
+    q("#mnames").onclick=()=>{d.close();openNameCopy(L.rows,L.name)};
     if(q("#mcsv"))q("#mcsv").onclick=()=>{d.close();kExport(L,"csv")};if(q("#mxl"))q("#mxl").onclick=()=>{d.close();kExport(L,"xlsx")};
     q("#mvor").onclick=async()=>{d.close();const nm=await askText("Als Vorlage speichern","Name der Vorlage",vFrei("a",kArt(L)));if(!nm)return;VL("a").push({id:uid(),name:vFrei("a",nm),cfg:{art:L.art,artN:L.artN||"",sa:kSc(L).name,saG:kSc(L,kG(L)).name,max:L.max,maxG:kG(L)?L.maxG:L.max,nA:L.nA,st:L.step,mdl:!!L.mdl,abz:kAbz(L),abzN:kAbzN(L),nK:kNK(L),einzel:L.einzel!==false}});save();toast(`Vorlage „${nm}“ gespeichert`)};
     q("#mkey").onclick=()=>{d.close();const a={label:kG(L)?"EINZEL · ":"",name:kScLabel(L),type:L.schulart,rows:kSc(L).rows,max:L.max,step:L.step};printKey(kG(L)?[...(kEinz(L)?[a]:[]),{label:"GESAMT · ",name:kScLabel(L,1),type:L.schulartG,rows:kSc(L,1).rows,max:L.maxG,step:L.stepG}]:[a],L.name)};

@@ -14,11 +14,12 @@ function openStudents(c){
   dialog(`<h2>Schüler:innen · ${esc(c.name)} ${esc(c.fach)}</h2>
   <p class="note" style="margin:0">Namen korrigieren, Abgänge entfernen, Neuzugänge ergänzen. Entfernte Schüler:innen verlieren ihre Noten in dieser Klasse – im Archiv früherer Schuljahre bleiben sie erhalten.</p>
   <div class="prev" style="max-height:380px"><table><thead><tr><th>Nr.</th><th style="text-align:left">Nachname</th><th style="text-align:left">Vorname</th><th style="text-align:left">Noten</th><th></th></tr></thead><tbody id="sl"></tbody></table></div>
-  <div class="row"><button class="btn" id="sa">${I.plus} Schüler:in hinzufügen</button><span class="note">Mehrere auf einmal: „Aus Excel einfügen“.</span></div>
+  <div class="row"><button class="btn" id="sa">${I.plus} Schüler:in hinzufügen</button><button class="btn" id="scp">${I.paste}Namen kopieren …</button><span class="note">Mehrere auf einmal: „Aus Excel einfügen“.</span></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="sx">Abbrechen</button><button class="btn pri" id="so">Übernehmen</button></div>`,d=>{
     d.querySelectorAll(".prev input").forEach(()=>{});draw(d);
     d.querySelector("#sa").onclick=()=>{rows.push({id:null,n:"",v:"",del:false});draw(d);const ins=d.querySelectorAll('[data-k="n"]');ins[ins.length-1].focus()};
     d.querySelector("#sx").onclick=()=>d.close();
+    d.querySelector("#scp").onclick=()=>openNameCopy(rows.filter(r=>!r.del),`${c.name} ${c.fach}`);
     d.querySelector("#so").onclick=async()=>{
       const gone=rows.filter(r=>r.del);
       if(gone.length&&!(await askYesNo(`${gone.length} Schüler:in${gone.length>1?"nen":""} entfernen?`,`${gone.map(g=>esc(g.n+", "+g.v)).join("<br>")}<br><br>Alle Noten dieser Person${gone.length>1?"en":""} in dieser Klasse werden gelöscht. Ausgewertete Arbeiten unter <b>Korrektur</b> bleiben erhalten.`,"Ja, entfernen")))return;

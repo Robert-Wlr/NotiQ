@@ -478,3 +478,13 @@ dialog.voll{width:100vw;max-width:520px;height:100dvh;max-height:100dvh;margin:0
 /* Passwortfelder in Dialogen nicht über die volle Breite ziehen */
 dialog input[type=password]{width:100%;max-width:340px;box-sizing:border-box}
 dialog label:has(> input[type=password]){max-width:340px}
+
+/* Namen kopieren */
+.ncfmt{display:flex;flex-direction:column;gap:6px}
+.ncopt{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid var(--line2);border-radius:5px;cursor:pointer;color:var(--ink)}
+.ncopt:has(input:checked){border-color:var(--pet);background:var(--pet-l)}
+.ncopt input{margin-top:3px;accent-color:var(--pet)}
+.ncopt span{display:flex;flex-direction:column;gap:2px}.ncopt b{font-weight:600;font-size:14px}.ncopt small{color:var(--mut);font-size:12px}
+.ncchk{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;color:var(--ink);padding-bottom:8px}
+.ncprev{width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:20;border:1px solid var(--line2);border-radius:4px;padding:8px 10px;background:var(--inp);color:var(--ink);resize:vertical}
+.nchide{display:none!important}
